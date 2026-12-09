@@ -48,3 +48,7 @@ build.cmd
 ## 버전 기록
 
 [CHANGELOG.md](CHANGELOG.md) 참고.
+
+## 라이선스
+
+[MIT](LICENSE)
