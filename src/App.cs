@@ -35,7 +35,7 @@ namespace GhostDrivers
         static List<string> excludeClass = new List<string>();
         static List<string> excludeName = new List<string>();
         static string currentPage;
-        static string language = Loc.English;
+        static string language;   // ini 에 없으면 Windows 표시 언어
 
         // ── 시작 ─────────────────────────────────────────
 
@@ -51,7 +51,7 @@ namespace GhostDrivers
             };
 
             LoadConfig();
-            Loc.Use(language, null);
+            Loc.Use(language ?? Loc.FromWindows(), null);
             try
             {
                 window = LoadWindow();
@@ -63,7 +63,7 @@ namespace GhostDrivers
                 return 1;
             }
             window.DataContext = model;
-            Loc.Use(language, window);
+            Loc.Use(Loc.Language, window);
             Fluent.Attach(window);
             AppIcon.Attach(window, "TitleIcon", "StartIcon", "AboutIcon");
             Wire();
@@ -106,7 +106,7 @@ namespace GhostDrivers
                     case "excludename": excludeName.AddRange(list); break;
                     case "restorepoint": model.RestorePoint = flag; break;
                     case "log": model.WriteLog = flag; break;
-                    case "language": language = value.ToLowerInvariant(); break;
+                    case "language": if (value.Length > 0) language = value; break;
                 }
             }
         }

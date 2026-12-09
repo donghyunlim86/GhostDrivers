@@ -111,17 +111,17 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">기타</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle">유령 드라이버 정리</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">유령 드라이버 정리</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">더 이상 쓰지 않는 하드웨어가 남긴 장치, 드라이버, 앱을 찾습니다.</sys:String>
-  <sys:String x:Key="Scan">검사</sys:String>
-  <sys:String x:Key="StartNote">확인하기 전에는 아무것도 지우지 않습니다.</sys:String>
+  <sys:String x:Key="Scan" xml:space="preserve">검사</sys:String>
+  <sys:String x:Key="StartNote" xml:space="preserve">확인하기 전에는 아무것도 지우지 않습니다.</sys:String>
 
   <!-- 검사 진행 -->
-  <sys:String x:Key="ScanningDevices">장치 확인 중…</sys:String>
-  <sys:String x:Key="ScanningDrivers">드라이버 패키지 확인 중…</sys:String>
-  <sys:String x:Key="ScanningApps">앱 연결 중…</sys:String>
-  <sys:String x:Key="ScanWaiting">대기 중</sys:String>
-  <sys:String x:Key="ScanFound">{0}개 찾음</sys:String>
+  <sys:String x:Key="ScanningDevices" xml:space="preserve">장치 확인 중…</sys:String>
+  <sys:String x:Key="ScanningDrivers" xml:space="preserve">드라이버 패키지 확인 중…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">앱 연결 중…</sys:String>
+  <sys:String x:Key="ScanWaiting" xml:space="preserve">대기 중</sys:String>
+  <sys:String x:Key="ScanFound" xml:space="preserve">{0}개 찾음</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">유령 장치 {0}개 · 함께 지워짐</sys:String>
@@ -129,4 +129,40 @@
   <sys:String x:Key="ConfirmLinkedDrivers" xml:space="preserve">다른 장치가 쓰지 않는 드라이버 패키지 {0}개도 함께 삭제합니다.</sys:String>
   <sys:String x:Key="ConfirmNoNewer" xml:space="preserve">이 중 {0}개는 새 버전이 설치돼 있지 않습니다. 그 하드웨어를 다시 연결하면 보통 Windows 업데이트가 드라이버를 다시 설치합니다.</sys:String>
   <sys:String x:Key="Delete" xml:space="preserve">삭제</sys:String>
+
+  <!-- 장치 종류 (Windows 장치 클래스) -->
+  <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">오디오 입출력</sys:String>
+  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">오디오 효과</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">사운드·비디오 컨트롤러</sys:String>
+  <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
+  <sys:String x:Key="Class.Bluetooth" xml:space="preserve">블루투스</sys:String>
+  <sys:String x:Key="Class.CDROM" xml:space="preserve">CD/DVD 드라이브</sys:String>
+  <sys:String x:Key="Class.Camera" xml:space="preserve">카메라</sys:String>
+  <sys:String x:Key="Class.Image" xml:space="preserve">이미징 장치</sys:String>
+  <sys:String x:Key="Class.Computer" xml:space="preserve">컴퓨터</sys:String>
+  <sys:String x:Key="Class.DigitalMediaDevices" xml:space="preserve">디지털 미디어 장치</sys:String>
+  <sys:String x:Key="Class.DiskDrive" xml:space="preserve">디스크 드라이브</sys:String>
+  <sys:String x:Key="Class.Display" xml:space="preserve">디스플레이 어댑터</sys:String>
+  <sys:String x:Key="Class.Firmware" xml:space="preserve">펌웨어</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">저장소 컨트롤러</sys:String>
+  <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">저장소 컨트롤러</sys:String>
+  <sys:String x:Key="Class.HIDClass" xml:space="preserve">휴먼 인터페이스 장치</sys:String>
+  <sys:String x:Key="Class.Keyboard" xml:space="preserve">키보드</sys:String>
+  <sys:String x:Key="Class.Mouse" xml:space="preserve">마우스</sys:String>
+  <sys:String x:Key="Class.Monitor" xml:space="preserve">모니터</sys:String>
+  <sys:String x:Key="Class.Net" xml:space="preserve">네트워크 어댑터</sys:String>
+  <sys:String x:Key="Class.Ports" xml:space="preserve">포트 (COM/LPT)</sys:String>
+  <sys:String x:Key="Class.Printer" xml:space="preserve">프린터</sys:String>
+  <sys:String x:Key="Class.PrintQueue" xml:space="preserve">인쇄 대기열</sys:String>
+  <sys:String x:Key="Class.Processor" xml:space="preserve">프로세서</sys:String>
+  <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">소프트웨어 구성 요소</sys:String>
+  <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">소프트웨어 장치</sys:String>
+  <sys:String x:Key="Class.System" xml:space="preserve">시스템 장치</sys:String>
+  <sys:String x:Key="Class.USB" xml:space="preserve">USB 컨트롤러</sys:String>
+  <sys:String x:Key="Class.USBDevice" xml:space="preserve">USB 장치</sys:String>
+  <sys:String x:Key="Class.Volume" xml:space="preserve">볼륨</sys:String>
+  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">볼륨 섀도 복사본</sys:String>
+  <sys:String x:Key="Class.WPD" xml:space="preserve">휴대용 장치</sys:String>
+  <sys:String x:Key="Class.Biometric" xml:space="preserve">생체 인식</sys:String>
+  <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">스마트 카드 판독기</sys:String>
 </ResourceDictionary>

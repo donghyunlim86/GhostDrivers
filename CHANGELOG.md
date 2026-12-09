@@ -8,7 +8,7 @@
 - Scan progress: a progress bar, the item being checked, and three steps (devices, driver packages, apps) with live counts
 - Start screen: the app no longer scans on launch. Press **Scan** to begin; nothing is removed until you confirm
 - More breathing room in the navigation pane
-- English and Korean interface, English by default. Pick the language in Settings; it's saved to `GhostDrivers.ini`
+- 10 languages: English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The first run follows the Windows display language (English if it isn't one of these). Pick another in Settings; it's saved to `GhostDrivers.ini`
 - Less text on screen: long notes moved into info (ⓘ) tooltips or next to the item they're about
 - Settings: new Language option
 - Nothing is selected at start (old versions are no longer pre-selected)

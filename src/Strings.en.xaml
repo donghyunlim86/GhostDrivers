@@ -111,17 +111,17 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Other</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle">Clean up ghost drivers</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Clean up ghost drivers</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Find devices, drivers and apps left behind by hardware&#10;you no longer use.</sys:String>
-  <sys:String x:Key="Scan">Scan</sys:String>
-  <sys:String x:Key="StartNote">Nothing is removed until you confirm.</sys:String>
+  <sys:String x:Key="Scan" xml:space="preserve">Scan</sys:String>
+  <sys:String x:Key="StartNote" xml:space="preserve">Nothing is removed until you confirm.</sys:String>
 
   <!-- 검사 진행 -->
-  <sys:String x:Key="ScanningDevices">Checking devices…</sys:String>
-  <sys:String x:Key="ScanningDrivers">Checking driver packages…</sys:String>
-  <sys:String x:Key="ScanningApps">Matching apps…</sys:String>
-  <sys:String x:Key="ScanWaiting">Waiting</sys:String>
-  <sys:String x:Key="ScanFound">{0} found</sys:String>
+  <sys:String x:Key="ScanningDevices" xml:space="preserve">Checking devices…</sys:String>
+  <sys:String x:Key="ScanningDrivers" xml:space="preserve">Checking driver packages…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">Matching apps…</sys:String>
+  <sys:String x:Key="ScanWaiting" xml:space="preserve">Waiting</sys:String>
+  <sys:String x:Key="ScanFound" xml:space="preserve">{0} found</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} ghost device · removed with it|{0} ghost devices · removed with it</sys:String>
@@ -129,4 +129,40 @@
   <sys:String x:Key="ConfirmLinkedDrivers" xml:space="preserve">Also deletes {0} driver package no other device uses.|Also deletes {0} driver packages no other device uses.</sys:String>
   <sys:String x:Key="ConfirmNoNewer" xml:space="preserve">No newer version is installed for {0} of these drivers. If you plug that hardware in again, Windows Update usually reinstalls the driver.</sys:String>
   <sys:String x:Key="Delete" xml:space="preserve">Delete</sys:String>
+
+  <!-- 장치 종류 (Windows 장치 클래스) -->
+  <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">Audio inputs and outputs</sys:String>
+  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Audio effects</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Sound and video controllers</sys:String>
+  <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
+  <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
+  <sys:String x:Key="Class.CDROM" xml:space="preserve">CD/DVD drives</sys:String>
+  <sys:String x:Key="Class.Camera" xml:space="preserve">Cameras</sys:String>
+  <sys:String x:Key="Class.Image" xml:space="preserve">Imaging devices</sys:String>
+  <sys:String x:Key="Class.Computer" xml:space="preserve">Computer</sys:String>
+  <sys:String x:Key="Class.DigitalMediaDevices" xml:space="preserve">Digital media devices</sys:String>
+  <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Disk drives</sys:String>
+  <sys:String x:Key="Class.Display" xml:space="preserve">Display adapters</sys:String>
+  <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Storage controllers</sys:String>
+  <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Storage controllers</sys:String>
+  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Human interface devices</sys:String>
+  <sys:String x:Key="Class.Keyboard" xml:space="preserve">Keyboards</sys:String>
+  <sys:String x:Key="Class.Mouse" xml:space="preserve">Mice</sys:String>
+  <sys:String x:Key="Class.Monitor" xml:space="preserve">Monitors</sys:String>
+  <sys:String x:Key="Class.Net" xml:space="preserve">Network adapters</sys:String>
+  <sys:String x:Key="Class.Ports" xml:space="preserve">Ports (COM/LPT)</sys:String>
+  <sys:String x:Key="Class.Printer" xml:space="preserve">Printers</sys:String>
+  <sys:String x:Key="Class.PrintQueue" xml:space="preserve">Print queues</sys:String>
+  <sys:String x:Key="Class.Processor" xml:space="preserve">Processors</sys:String>
+  <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Software components</sys:String>
+  <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Software devices</sys:String>
+  <sys:String x:Key="Class.System" xml:space="preserve">System devices</sys:String>
+  <sys:String x:Key="Class.USB" xml:space="preserve">USB controllers</sys:String>
+  <sys:String x:Key="Class.USBDevice" xml:space="preserve">USB devices</sys:String>
+  <sys:String x:Key="Class.Volume" xml:space="preserve">Volumes</sys:String>
+  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">Volume shadow copies</sys:String>
+  <sys:String x:Key="Class.WPD" xml:space="preserve">Portable devices</sys:String>
+  <sys:String x:Key="Class.Biometric" xml:space="preserve">Biometric devices</sys:String>
+  <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">Smart card readers</sys:String>
 </ResourceDictionary>

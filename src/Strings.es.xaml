@@ -1,0 +1,168 @@
+﻿<!--
+  Ghost Drivers text · Español
+  · Each key is used from MainWindow.xaml ({DynamicResource Key}) or from code (Loc.T / Loc.N).
+  · {0}, {1} are filled in by the code.
+  · "one|many": English plural forms, picked by the count. A single form is used for every count.
+  · Missing keys fall back to Strings.en.xaml. To add a language, copy this file as Strings.<code>.xaml.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="AppErrorTitle" xml:space="preserve">Error de Ghost Drivers</sys:String>
+  <sys:String x:Key="XamlLoadFailed" xml:space="preserve">No se pudo leer MainWindow.xaml.&#10;&#10;{0}</sys:String>
+  <sys:String x:Key="SearchPlaceholder" xml:space="preserve">Buscar dispositivos y controladores</sys:String>
+  <sys:String x:Key="NavDevices" xml:space="preserve">Dispositivos</sys:String>
+  <sys:String x:Key="NavApps" xml:space="preserve">Aplicaciones</sys:String>
+  <sys:String x:Key="NavDrivers" xml:space="preserve">Paquetes de controladores</sys:String>
+  <sys:String x:Key="NavSettings" xml:space="preserve">Configuración</sys:String>
+  <sys:String x:Key="Rescan" xml:space="preserve">Volver a examinar</sys:String>
+  <sys:String x:Key="SelectAll" xml:space="preserve">Seleccionar todo</sys:String>
+  <sys:String x:Key="SelectNone" xml:space="preserve">Borrar selección</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Omite las exclusiones de GhostDrivers.ini, como los dispositivos Bluetooth.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Dispositivos que Windows recuerda, pero que ahora no están conectados. El Administrador de dispositivos los muestra atenuados con Mostrar dispositivos ocultos. Al quitar uno, solo se elimina su entrada. Si vuelves a conectar el dispositivo, Windows lo configura de nuevo.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">Aplicaciones que instalaron los controladores de la pestaña Paquetes de controladores. No se muestran las aplicaciones que también instalaron controladores para dispositivos conectados.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">Controladores de terceros (oem*.inf) que no usa ningún dispositivo conectado. No se muestran los controladores integrados de Windows.</sys:String>
+  <sys:String x:Key="OldVersion" xml:space="preserve">Hay versión más reciente</sys:String>
+  <sys:String x:Key="OldVersionTip" xml:space="preserve">Hay instalada una versión más reciente de este controlador, así que esta ya no es necesaria.</sys:String>
+  <sys:String x:Key="DriverApp" xml:space="preserve">Instalado por {0}</sys:String>
+  <sys:String x:Key="DriverAppRemovableTip" xml:space="preserve">Puedes desinstalar esta aplicación en la pestaña Aplicaciones.</sys:String>
+  <sys:String x:Key="DriverAppSharedTip" xml:space="preserve">No aparece en la pestaña Aplicaciones: esta aplicación también instaló controladores que usan dispositivos conectados.</sys:String>
+  <sys:String x:Key="DriverNoUsers" xml:space="preserve">No lo usa ningún dispositivo</sys:String>
+  <sys:String x:Key="UsersMore" xml:space="preserve"> y otros</sys:String>
+  <sys:String x:Key="AppUninstaller" xml:space="preserve">Ejecuta su desinstalador</sys:String>
+  <sys:String x:Key="AppDrivers" xml:space="preserve">Controladores: {0}</sys:String>
+  <sys:String x:Key="SettingsTitle" xml:space="preserve">Configuración</sys:String>
+  <sys:String x:Key="SectionGeneral" xml:space="preserve">General</sys:String>
+  <sys:String x:Key="Language" xml:space="preserve">Idioma</sys:String>
+  <sys:String x:Key="LanguageDesc" xml:space="preserve">Idioma del texto de la aplicación</sys:String>
+  <sys:String x:Key="SectionRemoval" xml:space="preserve">Eliminación</sys:String>
+  <sys:String x:Key="RestorePoint" xml:space="preserve">Crear antes un punto de restauración</sys:String>
+  <sys:String x:Key="RestorePointDesc" xml:space="preserve">Te permite deshacer los cambios con Restaurar sistema</sys:String>
+  <sys:String x:Key="RestorePointTip" xml:space="preserve">Añade alrededor de un minuto antes de que empiece la eliminación.</sys:String>
+  <sys:String x:Key="WriteLog" xml:space="preserve">Guardar un registro de eliminación</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Se guarda junto a GhostDrivers.exe</sys:String>
+  <sys:String x:Key="WriteLogTip" xml:space="preserve">Nombre de archivo: GhostDrivers_fecha_hora.log</sys:String>
+  <sys:String x:Key="SectionAbout" xml:space="preserve">Acerca de</sys:String>
+  <sys:String x:Key="Version" xml:space="preserve">Versión {0}</sys:String>
+  <sys:String x:Key="On" xml:space="preserve">Activado</sys:String>
+  <sys:String x:Key="Off" xml:space="preserve">Desactivado</sys:String>
+  <sys:String x:Key="Scanning" xml:space="preserve">Examinando dispositivos…</sys:String>
+  <sys:String x:Key="NoGhosts" xml:space="preserve">No hay dispositivos fantasma</sys:String>
+  <sys:String x:Key="ScanFailed" xml:space="preserve">Error al examinar: {0}</sys:String>
+  <sys:String x:Key="DeviceSummary" xml:space="preserve">Se encontró {0} dispositivo desconectado|Se encontraron {0} dispositivos desconectados</sys:String>
+  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} paquete de controladores sin usar|{0} paquetes de controladores sin usar</sys:String>
+  <sys:String x:Key="AppSummary" xml:space="preserve">{0} aplicación instaló estos controladores|{0} aplicaciones instalaron estos controladores</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">No hay paquetes de controladores sin usar.</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">Ninguna aplicación instaló estos controladores.</sys:String>
+  <sys:String x:Key="GroupNoClass" xml:space="preserve">Sin clase</sys:String>
+  <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
+  <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
+  <sys:String x:Key="Selection" xml:space="preserve">{1} de {0} seleccionados</sys:String>
+  <sys:String x:Key="ActionNone" xml:space="preserve">No hay nada seleccionado</sys:String>
+  <sys:String x:Key="ActionDevices" xml:space="preserve">Quitar {0} dispositivo|Quitar {0} dispositivos</sys:String>
+  <sys:String x:Key="ActionApps" xml:space="preserve">Desinstalar {0} aplicación|Desinstalar {0} aplicaciones</sys:String>
+  <sys:String x:Key="ActionDrivers" xml:space="preserve">Eliminar {0} controlador|Eliminar {0} controladores</sys:String>
+  <sys:String x:Key="ConfirmTitle" xml:space="preserve">¿{0}?</sys:String>
+  <sys:String x:Key="ConfirmDevices" xml:space="preserve">Elimina la entrada de {0} dispositivo fantasma.|Elimina las entradas de {0} dispositivos fantasma.</sys:String>
+  <sys:String x:Key="ConfirmApps" xml:space="preserve">Se ejecutará el desinstalador de {1}. Si no termina, se te preguntará si quieres forzar una limpieza.</sys:String>
+  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">Elimina {0} paquete de controladores del almacén de controladores.|Elimina {0} paquetes de controladores del almacén de controladores.</sys:String>
+  <sys:String x:Key="ConfirmIrreversible" xml:space="preserve">Esta acción no se puede deshacer.</sys:String>
+  <sys:String x:Key="ConfirmRestorePoint" xml:space="preserve"> Antes se creará un punto de restauración.</sys:String>
+  <sys:String x:Key="Remove" xml:space="preserve">Quitar</sys:String>
+  <sys:String x:Key="Cancel" xml:space="preserve">Cancelar</sys:String>
+  <sys:String x:Key="CreatingRestorePoint" xml:space="preserve">Creando un punto de restauración… (puede tardar alrededor de un minuto)</sys:String>
+  <sys:String x:Key="ContinueWithoutRestorePoint" xml:space="preserve">{0}&#10;&#10;¿Quieres continuar sin un punto de restauración?</sys:String>
+  <sys:String x:Key="Cancelled" xml:space="preserve">Cancelado.</sys:String>
+  <sys:String x:Key="RemovingDevice" xml:space="preserve">Quitando: {0}</sys:String>
+  <sys:String x:Key="RemovingApp" xml:space="preserve">Desinstalando: {0}  (si se abre el desinstalador, sigue sus pasos)</sys:String>
+  <sys:String x:Key="ForceCleaning" xml:space="preserve">Forzando la limpieza: {0}</sys:String>
+  <sys:String x:Key="DeletingDriver" xml:space="preserve">Eliminando controlador: {0}</sys:String>
+  <sys:String x:Key="StatusRemoved" xml:space="preserve">Quitado</sys:String>
+  <sys:String x:Key="StatusNotRemoved" xml:space="preserve">No se quitó</sys:String>
+  <sys:String x:Key="StatusForceCleaned" xml:space="preserve">Limpieza forzada</sys:String>
+  <sys:String x:Key="StatusDeletedWithApp" xml:space="preserve">Eliminado con la aplicación</sys:String>
+  <sys:String x:Key="StatusSkippedInUse" xml:space="preserve">Omitido: el dispositivo sigue presente</sys:String>
+  <sys:String x:Key="StatusAlreadyDeleted" xml:space="preserve">Ya se había eliminado</sys:String>
+  <sys:String x:Key="StatusDeleted" xml:space="preserve">Eliminado</sys:String>
+  <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">La desinstalación de '{0}' no terminó.{1}&#10;&#10;¿Quieres forzar una limpieza?&#10;· Eliminar la carpeta y el desinstalador de esta aplicación&#10;· Quitarla de la lista de aplicaciones instaladas&#10;· Eliminar los paquetes de controladores que instaló&#10;&#10;Esta acción no se puede deshacer.</sys:String>
+  <sys:String x:Key="Done" xml:space="preserve">Listo — {0}</sys:String>
+  <sys:String x:Key="DoneDevices" xml:space="preserve">{0} dispositivo quitado|{0} dispositivos quitados</sys:String>
+  <sys:String x:Key="DoneApps" xml:space="preserve">{0} aplicación desinstalada|{0} aplicaciones desinstaladas</sys:String>
+  <sys:String x:Key="DoneDrivers" xml:space="preserve">{0} controlador eliminado|{0} controladores eliminados</sys:String>
+  <sys:String x:Key="DoneFailed" xml:space="preserve">, {0} con errores</sys:String>
+  <sys:String x:Key="DoneLog" xml:space="preserve">   Registro: {0}</sys:String>
+  <sys:String x:Key="ErrNowPresent" xml:space="preserve">Conectado ahora</sys:String>
+  <sys:String x:Key="ErrNotFound" xml:space="preserve">No se encontró</sys:String>
+  <sys:String x:Key="ErrAccessDenied" xml:space="preserve">Acceso denegado</sys:String>
+  <sys:String x:Key="ErrInUse" xml:space="preserve">Lo usa otro dispositivo</sys:String>
+  <sys:String x:Key="ErrCode" xml:space="preserve">Error 0x{0}</sys:String>
+  <sys:String x:Key="ScanListFailed" xml:space="preserve">No se pudo obtener la lista de dispositivos. (Error de Win32 {0})</sys:String>
+  <sys:String x:Key="RestorePointFailedCode" xml:space="preserve">No se pudo crear un punto de restauración (código {0}). Puede que Protección del sistema esté desactivada.</sys:String>
+  <sys:String x:Key="RestorePointFailed" xml:space="preserve">No se pudo crear un punto de restauración: {0}</sys:String>
+  <sys:String x:Key="MsiExitCode" xml:space="preserve">Código de salida de msiexec: {0}</sys:String>
+  <sys:String x:Key="UninstallNotFinished" xml:space="preserve">La desinstalación no terminó</sys:String>
+  <sys:String x:Key="NoUninstallCommand" xml:space="preserve">No hay comando de desinstalación</sys:String>
+  <sys:String x:Key="UninstallerMissing" xml:space="preserve">No se encontró el archivo del desinstalador</sys:String>
+  <sys:String x:Key="LogFolderKept" xml:space="preserve">Carpeta conservada (compartida con otras aplicaciones): {0}</sys:String>
+  <sys:String x:Key="LogFolderDeleted" xml:space="preserve">Carpeta eliminada: {0}</sys:String>
+  <sys:String x:Key="LogFolderPartial" xml:space="preserve">No se pudo eliminar la carpeta por completo: {0} ({1})</sys:String>
+  <sys:String x:Key="LogAppEntryDeleted" xml:space="preserve">Quitada de las aplicaciones instaladas: {0}</sys:String>
+  <sys:String x:Key="LogAppEntryFailed" xml:space="preserve">No se pudo quitar de las aplicaciones instaladas: {0}</sys:String>
+  <sys:String x:Key="ClassOther" xml:space="preserve">Otros</sys:String>
+
+  <!-- 시작 화면 -->
+  <sys:String x:Key="StartTitle" xml:space="preserve">Limpia los controladores fantasma</sys:String>
+  <sys:String x:Key="StartDesc" xml:space="preserve">Encuentra dispositivos, controladores y aplicaciones que dejó&#10;el hardware que ya no usas.</sys:String>
+  <sys:String x:Key="Scan" xml:space="preserve">Examinar</sys:String>
+  <sys:String x:Key="StartNote" xml:space="preserve">No se quita nada hasta que lo confirmes.</sys:String>
+
+  <!-- 검사 진행 -->
+  <sys:String x:Key="ScanningDevices" xml:space="preserve">Comprobando dispositivos…</sys:String>
+  <sys:String x:Key="ScanningDrivers" xml:space="preserve">Comprobando paquetes de controladores…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">Buscando las aplicaciones…</sys:String>
+  <sys:String x:Key="ScanWaiting" xml:space="preserve">En espera</sys:String>
+  <sys:String x:Key="ScanFound" xml:space="preserve">Encontrados: {0}</sys:String>
+
+  <!-- 함께 지워지는 것 -->
+  <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} dispositivo fantasma · se quita con él|{0} dispositivos fantasma · se quitan con él</sys:String>
+  <sys:String x:Key="ConfirmLinkedDevices" xml:space="preserve">También quita {0} dispositivo fantasma que los usa.|También quita {0} dispositivos fantasma que los usan.</sys:String>
+  <sys:String x:Key="ConfirmLinkedDrivers" xml:space="preserve">También elimina {0} paquete de controladores que no usa ningún otro dispositivo.|También elimina {0} paquetes de controladores que no usa ningún otro dispositivo.</sys:String>
+  <sys:String x:Key="ConfirmNoNewer" xml:space="preserve">Para {0} de estos controladores no hay instalada una versión más reciente. Si vuelves a conectar ese hardware, Windows Update suele reinstalar el controlador.</sys:String>
+  <sys:String x:Key="Delete" xml:space="preserve">Eliminar</sys:String>
+
+  <!-- 장치 종류 (Windows 장치 클래스) -->
+  <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">Entradas y salidas de audio</sys:String>
+  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Efectos de audio</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Controladoras de sonido y vídeo</sys:String>
+  <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
+  <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
+  <sys:String x:Key="Class.CDROM" xml:space="preserve">Unidades de DVD o CD-ROM</sys:String>
+  <sys:String x:Key="Class.Camera" xml:space="preserve">Cámaras</sys:String>
+  <sys:String x:Key="Class.Image" xml:space="preserve">Dispositivos de imágenes</sys:String>
+  <sys:String x:Key="Class.Computer" xml:space="preserve">Equipo</sys:String>
+  <sys:String x:Key="Class.DigitalMediaDevices" xml:space="preserve">Dispositivos multimedia digitales</sys:String>
+  <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Unidades de disco</sys:String>
+  <sys:String x:Key="Class.Display" xml:space="preserve">Adaptadores de pantalla</sys:String>
+  <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Controladoras de almacenamiento</sys:String>
+  <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Controladoras de almacenamiento</sys:String>
+  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Dispositivos de interfaz humana (HID)</sys:String>
+  <sys:String x:Key="Class.Keyboard" xml:space="preserve">Teclados</sys:String>
+  <sys:String x:Key="Class.Mouse" xml:space="preserve">Mouse y otros dispositivos señaladores</sys:String>
+  <sys:String x:Key="Class.Monitor" xml:space="preserve">Monitores</sys:String>
+  <sys:String x:Key="Class.Net" xml:space="preserve">Adaptadores de red</sys:String>
+  <sys:String x:Key="Class.Ports" xml:space="preserve">Puertos (COM y LPT)</sys:String>
+  <sys:String x:Key="Class.Printer" xml:space="preserve">Impresoras</sys:String>
+  <sys:String x:Key="Class.PrintQueue" xml:space="preserve">Colas de impresión</sys:String>
+  <sys:String x:Key="Class.Processor" xml:space="preserve">Procesadores</sys:String>
+  <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Componentes de software</sys:String>
+  <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Dispositivos de software</sys:String>
+  <sys:String x:Key="Class.System" xml:space="preserve">Dispositivos del sistema</sys:String>
+  <sys:String x:Key="Class.USB" xml:space="preserve">Controladoras de bus serie universal</sys:String>
+  <sys:String x:Key="Class.USBDevice" xml:space="preserve">Dispositivos USB</sys:String>
+  <sys:String x:Key="Class.Volume" xml:space="preserve">Volúmenes de almacenamiento</sys:String>
+  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">Instantáneas de volumen de almacenamiento</sys:String>
+  <sys:String x:Key="Class.WPD" xml:space="preserve">Dispositivos portátiles</sys:String>
+  <sys:String x:Key="Class.Biometric" xml:space="preserve">Dispositivos biométricos</sys:String>
+  <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">Lectores de tarjetas inteligentes</sys:String>
+</ResourceDictionary>
