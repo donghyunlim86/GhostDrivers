@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RemoveGhosts 앱 아이콘 원본 (256×256, 라인아트)
+  · 유령 + 앞에 떠 있는 운전대(= 드라이버)
+  · 수정 후 tools\make-icon.ps1 실행 → src\app.ico 생성, build.cmd 로 exe 에 반영
+  · make-icon.ps1 은 아래 id 들을 읽습니다: ghost, eye-l, eye-r, gap, wheel-rim, wheel-hub, wheel-spokes
+    (id 이름과 도형 종류(path/circle/ellipse)는 유지해 주세요. 좌표·색·선 두께는 자유롭게)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"
+     data-stroke="#0F6CBD" data-stroke-width="16">
+  <defs>
+    <!-- 운전대 둘레를 유령 선에서 비워 주는 마스크 -->
+    <mask id="cut">
+      <rect width="256" height="256" fill="white"/>
+      <circle id="gap" cx="182" cy="188" r="68" fill="black"/>
+    </mask>
+  </defs>
+
+  <g fill="none" stroke="#0F6CBD" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 유령: 둥근 머리 + 물결 밑단 -->
+    <g mask="url(#cut)">
+      <path id="ghost" d="M44,110 A76,76 0 0 1 196,110 L196,206 A25.33,25.33 0 0 1 145.33,206 A25.33,25.33 0 0 1 94.67,206 A25.33,25.33 0 0 1 44,206 Z"/>
+      <ellipse id="eye-l" cx="92" cy="108" rx="10" ry="15" fill="#0F6CBD" stroke="none"/>
+      <ellipse id="eye-r" cx="140" cy="108" rx="10" ry="15" fill="#0F6CBD" stroke="none"/>
+    </g>
+
+    <!-- 운전대 -->
+    <circle id="wheel-rim" cx="182" cy="188" r="50"/>
+    <circle id="wheel-hub" cx="182" cy="188" r="12"/>
+    <path id="wheel-spokes" d="M170,188 L132,188 M194,188 L232,188 M182,200 L182,238"/>
+  </g>
+</svg>

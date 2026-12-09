@@ -1,0 +1,7 @@
+# 빌드 결과물 — GitHub Releases 에 올림 (예전 버전 exe 는 versions/ 에 보관하므로 제외)
+/GhostDrivers.exe
+/src/*.exe
+# 실행 로그 (PC 이름 등 포함)
+*.log
+# 참고용으로만 보관 (남이 만든 스크립트 등, 공개 안 함)
+/_archive/
