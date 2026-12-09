@@ -114,7 +114,7 @@
 
   <!-- 시작 화면 -->
   <sys:String x:Key="StartTitle">유령 드라이버 정리</sys:String>
-  <sys:String x:Key="StartDesc">더 이상 쓰지 않는 하드웨어가 남긴 장치, 드라이버, 앱을 찾습니다.</sys:String>
+  <sys:String x:Key="StartDesc" xml:space="preserve">더 이상 쓰지 않는 하드웨어가 남긴 장치, 드라이버, 앱을 찾습니다.</sys:String>
   <sys:String x:Key="Scan">검사</sys:String>
   <sys:String x:Key="StartNote">확인하기 전에는 아무것도 지우지 않습니다.</sys:String>
 </ResourceDictionary>

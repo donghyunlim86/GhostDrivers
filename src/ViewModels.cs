@@ -392,7 +392,7 @@ namespace GhostDrivers
         string summary;
         string statusText = "";
         double progress;
-        bool isBusy = true;
+        bool isBusy;
         string contentState = "Loading";   // "Loading" | "Empty" | "List"
         bool restorePoint;
         bool writeLog = true;
