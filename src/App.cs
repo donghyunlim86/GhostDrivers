@@ -394,7 +394,7 @@ namespace GhostDrivers
                 if (run.Log != null) run.Log.Dispose();
                 model.Progress = 0;
                 model.IsBusy = false;
-                model.OnSelectionChanged();
+                model.DropRemoved();
             }
         }
 
@@ -732,6 +732,7 @@ namespace GhostDrivers
                     index++;
                     device.SetStatus(failed ? "Failed" : "Removed", failed ? Loc.T("ErrInUse") : Loc.T("StatusRemoved"));
                 }
+                model.DropRemoved();   // 실제 제거 후와 같이: 지운 건 빠지고 실패한 것만 남음
                 model.StatusText = Loc.T("Done", Loc.N("DoneDevices", 4) + Loc.T("DoneFailed", 2)) + Loc.T("DoneLog", "GhostDrivers_20261209_120000.log");
             }
         }

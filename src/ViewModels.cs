@@ -742,6 +742,34 @@ namespace GhostDrivers
             Raise("ActionText", "CanRemove", "Summary");
         }
 
+        // ── 제거 후 정리 ─────────────────────────────────
+
+        // 지운 항목은 목록에서 뺌 (실패한 항목은 사유와 함께 남김). 다시 검사하지 않아도 목록이 맞게 보이도록.
+        public void DropRemoved()
+        {
+            AllDevices.RemoveAll(d => d.Status == "Removed");
+            foreach (GroupItem group in Groups.ToList())
+            {
+                group.Devices.RemoveAll(d => d.Status == "Removed");
+                if (group.Devices.Count == 0) Groups.Remove(group);
+                else group.Refresh();
+            }
+            foreach (DriverItem driver in Drivers.Where(d => d.Status == "Removed").ToList())
+                Drivers.Remove(driver);
+            foreach (AppItem app in Apps.ToList())
+            {
+                app.Drivers.RemoveAll(d => d.Status == "Removed");
+                // 앱을 지웠거나, 그 앱이 설치한 드라이버가 다른 탭에서 모두 지워졌으면 목록에서 뺌
+                if (app.Status == "Removed" || app.Drivers.Count == 0) Apps.Remove(app);
+            }
+
+            ContentState = AllDevices.Count == 0 ? "Empty" : "List";
+            Summary = Loc.N("DeviceSummary", AllDevices.Count);
+            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary");
+            foreach (AppItem app in Apps) app.RefreshAll();
+            OnSelectionChanged();
+        }
+
         // ── 데이터 채우기 ────────────────────────────────
 
         public void Load(ScanResult result, IList<string> excludeClass, IList<string> excludeName)

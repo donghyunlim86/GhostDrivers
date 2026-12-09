@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed items now leave the list right away, and the counts update. Items that failed stay, with the reason
+
 ## v1.1.0
 
 - Devices and driver packages are removed together: deleting a driver package also removes the ghost devices that use it, and removing devices also deletes the driver packages no other device uses. No more "remove it on the Devices tab first"
