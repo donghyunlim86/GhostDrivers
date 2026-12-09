@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RemoveGhosts 앱 아이콘 (256×256 라인아트) · 운전대 잡은 유령
+  선 두께 16, 선 중심을 8px 격자에 맞춤 → 32px·16px 에서도 선명
+  운전대는 아래 가운데(128,208) 기준. tools\make-icon.ps1 규칙: fill 있으면 채우기 / 없으면 선, mask 그룹은 id="gap" 원 부분을 비움
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" data-stroke="#0F6CBD" data-stroke-width="16">
+  <defs>
+    <mask id="cut">
+      <rect width="256" height="256" fill="white"/>
+      <circle id="gap" cx="128" cy="152" r="76" fill="black"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#0F6CBD" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 유령: 둥근 머리 + 물결 밑단 -->
+    <g mask="url(#cut)">
+      <path id="ghost" d="M48,104 A80,80 0 0 1 208,104 L208,208 A26.67,26.67 0 0 1 154.67,208 A26.67,26.67 0 0 1 101.33,208 A26.67,26.67 0 0 1 48,208 Z"/>
+      <ellipse id="eye-l" cx="104" cy="80" rx="10" ry="16" fill="#0F6CBD" stroke="none"/>
+      <ellipse id="eye-r" cx="152" cy="80" rx="10" ry="16" fill="#0F6CBD" stroke="none"/>
+    </g>
+    <!-- 운전대 -->
+    <circle id="wheel-rim" cx="128" cy="152" r="56"/>
+    <circle id="wheel-hub" cx="128" cy="152" r="12" fill="#0F6CBD" stroke="none"/>
+    <path id="wheel-spokes" d="M72,152 L184,152 M128,152 L128,208"/>
+  </g>
+</svg>
