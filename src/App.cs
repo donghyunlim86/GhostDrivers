@@ -353,10 +353,7 @@ namespace GhostDrivers
             int started = changeCount;
             try
             {
-                // 순식간에 끝나면 검사한 줄 모르므로 화살표가 한 바퀴는 돌게 함
-                Task turn = Task.Delay(1000);
                 ScanResult result = await Task.Run(() => DeviceScanner.Scan(null, searchFolders));
-                await turn;
                 if (started == changeCount && CanApplyResult()) ApplyResult(result, false);
                 else RefreshSoon();
             }
