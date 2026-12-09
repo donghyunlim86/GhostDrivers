@@ -3,6 +3,7 @@
 // exe 옆에 같은 이름의 .xaml 파일이 있으면 그 파일을 우선 사용합니다(빌드 없이 디자인 수정 가능).
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -295,8 +296,10 @@ namespace GhostDrivers
             try
             {
                 model.ResetScan();
-                Progress<ScanProgress> progress = new Progress<ScanProgress>(model.ApplyScanProgress);
-                ScanResult result = await Task.Run(() => DeviceScanner.Scan(progress));
+                ScanReporter reporter = new ScanReporter(true);
+                Task<ScanResult> scan = Task.Run(() => DeviceScanner.Scan(reporter));
+                await ShowScan(reporter, scan);
+                ScanResult result = await scan;
                 model.Load(result, excludeClass, excludeName);
                 model.ApplyFilter(Find<TextBox>("SearchBox").Text);
             }
@@ -314,6 +317,28 @@ namespace GhostDrivers
             }
         }
 
+        // 뒤에서 도는 검사의 기록을 단계마다 같은 시간에 걸쳐 보여 줌. 검사가 더 느리면 거기에 맞춰 기다림.
+        static async Task ShowScan(ScanReporter reporter, Task scan)
+        {
+            const double StepSeconds = 1.8;
+            for (int step = ScanProgress.Devices; step <= ScanProgress.Apps; step++)
+            {
+                Stopwatch clock = Stopwatch.StartNew();
+                while (true)
+                {
+                    // 도중에 검사가 실패하면 이 단계는 끝나지 않음
+                    bool done = reporter.IsFinished(step);
+                    if (!done && scan.IsCompleted && !reporter.IsFinished(step)) return;
+
+                    double position = Math.Min(1, clock.Elapsed.TotalSeconds / StepSeconds);
+                    ScanProgress progress = reporter.At(step, position);
+                    if (progress != null) model.ApplyScanProgress(progress);
+                    if (done && position >= 1) break;
+                    await Task.Delay(30);
+                }
+            }
+        }
+
         // ── 다시 검사 · 자동 업데이트 ─────────────────────
         // 하던 일을 막지 않고 뒤에서 검사한 뒤 달라진 것만 반영함.
 
@@ -328,7 +353,10 @@ namespace GhostDrivers
             int started = changeCount;
             try
             {
+                // 순식간에 끝나면 검사한 줄 모르므로 화살표가 한 바퀴는 돌게 함
+                Task turn = Task.Delay(1000);
                 ScanResult result = await Task.Run(() => DeviceScanner.Scan(null, searchFolders));
+                await turn;
                 if (started == changeCount && CanApplyResult()) ApplyResult(result, false);
                 else RefreshSoon();
             }

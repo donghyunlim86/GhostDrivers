@@ -647,7 +647,7 @@ namespace GhostDrivers
         public string ScanTitle { get { return Loc.T(ScanTitleKeys[scan.Step]); } }
         public string ScanCount { get { return scan.Total > 1 ? scan.Done + " / " + scan.Total : ""; } }
         public string ScanCurrent { get { return scan.Current ?? ""; } }
-        public double ScanPercent { get { return scan.Total == 0 ? 0 : 100.0 * scan.Done / scan.Total; } }
+        public double ScanPercent { get { return scan.Percent ?? 100 * scan.Fraction; } }
 
         public void ResetScan()
         {

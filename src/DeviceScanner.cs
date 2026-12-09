@@ -74,37 +74,35 @@ namespace GhostDrivers
         public int Total;
         public int Found;
         public string Current;     // 지금 확인 중인 것의 이름
+        public double? Percent;    // 막대 위치 (없으면 Done / Total)
+
+        public double Fraction { get { return Total == 0 ? 0 : (double)Done / Total; } }
+        public ScanProgress Copy() { return (ScanProgress)MemberwiseClone(); }
     }
 
-    // 진행 상황을 화면으로 보냄. 너무 자주 보내면 화면이 버벅이므로 일정 간격으로만.
-    // 순식간에 끝나는 단계도 눈에 보이도록 단계마다 최소 시간을 둠.
+    // 검사하면서 있었던 일을 적어 둠. 화면은 이 기록을 단계마다 같은 시간에 걸쳐 보여 줌 (App.ShowScan).
+    // 단계별 실제 시간은 크게 다르지만, 앞 단계를 보여 주는 동안 뒤 단계가 이미 진행되므로 검사가 느려지지 않음.
     class ScanReporter
     {
-        const int IntervalMs = 30;
-        const int MinStepMs = 600;
-        readonly IProgress<ScanProgress> target;
+        const int IntervalMs = 5;   // 너무 촘촘한 기록은 건너뜀
+        readonly bool recording;
+        readonly List<ScanProgress>[] steps = { new List<ScanProgress>(), new List<ScanProgress>(), new List<ScanProgress>() };
+        readonly bool[] finished = new bool[3];
         readonly Stopwatch clock = Stopwatch.StartNew();
         long last = -IntervalMs;
-        int step = -1;
-        long stepStart;
 
-        public ScanReporter(IProgress<ScanProgress> target)
+        public ScanReporter(bool recording)
         {
-            this.target = target;
+            this.recording = recording;
         }
 
-        // 이름은 실제로 보낼 때만 구함 (장치 이름 읽기는 비용이 있음)
+        // 이름은 실제로 적을 때만 구함 (장치 이름 읽기는 비용이 있음)
         public void Report(int step, int done, int total, int found, Func<string> current, bool force = false)
         {
-            if (target == null) return;
+            if (!recording) return;
+            // 드라이버 패키지는 수가 적으니 모두 적음
             long now = clock.ElapsedMilliseconds;
-            if (step != this.step)
-            {
-                this.step = step;
-                stepStart = now;
-                force = true;
-            }
-            if (!force && now - last < IntervalMs) return;
+            if (!force && step == ScanProgress.Apps && now - last < IntervalMs) return;
             last = now;
 
             ScanProgress progress = new ScanProgress();
@@ -113,16 +111,33 @@ namespace GhostDrivers
             progress.Total = total;
             progress.Found = found;
             progress.Current = current == null ? null : current();
-            target.Report(progress);
+            lock (steps) steps[step].Add(progress);
         }
 
-        // 단계 끝: 완료 상태를 보내고, 너무 빨리 끝났으면 잠깐 머묾 (검사 스레드에서 호출)
         public void Finish(int step, int total, int found)
         {
-            if (target == null) return;
+            if (!recording) return;
             Report(step, total, total, found, null, true);
-            long remaining = MinStepMs - (clock.ElapsedMilliseconds - stepStart);
-            if (remaining > 0) System.Threading.Thread.Sleep((int)remaining);
+            lock (steps) finished[step] = true;
+        }
+
+        public bool IsFinished(int step)
+        {
+            lock (steps) return finished[step];
+        }
+
+        // position(0~1)까지 온 기록 중 가장 나중 것. 아직 거기까지 검사하지 못했으면 지금 하고 있는 것. 없으면 null.
+        public ScanProgress At(int step, double position)
+        {
+            lock (steps)
+            {
+                ScanProgress found = steps[step].LastOrDefault(p => p.Fraction <= position);
+                if (found == null) return null;
+                ScanProgress shown = found.Copy();
+                // 막대는 부드럽게 움직이되 실제 진행보다 앞서지 않음
+                shown.Percent = 100 * (finished[step] ? position : Math.Min(position, steps[step].Last().Fraction));
+                return shown;
+            }
         }
     }
 
@@ -135,10 +150,10 @@ namespace GhostDrivers
         // ── 검사 ─────────────────────────────────────────
 
         // searchFolders: 앱 폴더까지 새로 뒤짐 (느림). false 면 지난번에 찾은 파일로 빠르게.
-        public static ScanResult Scan(IProgress<ScanProgress> progress = null, bool searchFolders = true)
+        public static ScanResult Scan(ScanReporter reporter = null, bool searchFolders = true)
         {
             ScanResult result = new ScanResult();
-            ScanReporter reporter = new ScanReporter(progress);
+            if (reporter == null) reporter = new ScanReporter(false);
 
             IntPtr deviceSet = Native.SetupDiGetClassDevs(IntPtr.Zero, null, IntPtr.Zero, Native.DIGCF_ALLCLASSES);
             if (deviceSet == Native.INVALID_HANDLE_VALUE)
