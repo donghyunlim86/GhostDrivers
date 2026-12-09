@@ -616,8 +616,18 @@ namespace GhostDrivers
         public bool IsBusy
         {
             get { return isBusy; }
-            set { Set(ref isBusy, value, "IsBusy", "IsIdle", "ProgressVisibility", "CanRemove"); }
+            set { Set(ref isBusy, value, "IsBusy", "IsIdle", "ProgressVisibility", "CanRemove", "CanRescan"); }
         }
+
+        // 탭의 '다시 검사'를 눌러 검사하는 중
+        bool isRefreshing;
+        public bool IsRefreshing
+        {
+            get { return isRefreshing; }
+            set { Set(ref isRefreshing, value, "IsRefreshing", "CanRescan"); }
+        }
+
+        public bool CanRescan { get { return !isBusy && !isRefreshing; } }
 
         public bool IsIdle { get { return !isBusy; } }
 
@@ -671,7 +681,30 @@ namespace GhostDrivers
         public bool HasScanned
         {
             get { return hasScanned; }
-            set { Set(ref hasScanned, value, "HasScanned"); }
+            set { Set(ref hasScanned, value, "HasScanned", "IntroVisibility", "ScanVisibility", "HomeVisibility", "CountsVisibility"); }
+        }
+
+        bool isScanning;
+        public bool IsScanning
+        {
+            get { return isScanning; }
+            set { Set(ref isScanning, value, "IsScanning", "ScanVisibility", "HomeVisibility", "CountsVisibility"); }
+        }
+
+        string scanError;
+        public string ScanError
+        {
+            get { return scanError; }
+            set { Set(ref scanError, value, "ScanError", "CountsVisibility"); }
+        }
+
+        // 홈: 첫 검사 전엔 소개 + 검사 버튼, 검사 후엔 탭별 개수 + 다시 검사 버튼 (검사 중엔 진행 표시만)
+        public Visibility IntroVisibility { get { return hasScanned ? Visibility.Collapsed : Visibility.Visible; } }
+        public Visibility ScanVisibility { get { return !hasScanned && !isScanning ? Visibility.Visible : Visibility.Collapsed; } }
+        public Visibility HomeVisibility { get { return hasScanned && !isScanning ? Visibility.Visible : Visibility.Collapsed; } }
+        public Visibility CountsVisibility
+        {
+            get { return scanError == null ? HomeVisibility : Visibility.Collapsed; }
         }
 
         public Visibility ProgressVisibility
@@ -902,6 +935,7 @@ namespace GhostDrivers
         // 지운 항목은 목록에서 뺌 (실패한 항목은 사유와 함께 남김). 다시 검사하지 않아도 목록이 맞게 보이도록.
         public void DropRemoved()
         {
+            loaded = null;
             AllDevices.RemoveAll(d => d.Status == "Removed");
             foreach (GroupItem group in Groups.ToList())
             {
@@ -933,6 +967,7 @@ namespace GhostDrivers
 
         public void Load(ScanResult result, IList<string> excludeClass, IList<string> excludeName)
         {
+            loaded = Signature(result);
             Groups.Clear();
             Drivers.Clear();
             Apps.Clear();
@@ -949,6 +984,90 @@ namespace GhostDrivers
             Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary",
                   "RenumberCount", "RenumberSummary", "RenumberEmptyText");
             OnSelectionChanged();
+        }
+
+        // 다시 검사한 결과로 바꾸되 체크·접은 묶음은 그대로 둠. 달라진 게 없으면 목록을 건드리지 않음.
+        // keepFailed: 제거에 실패한 항목의 사유도 그대로 둠 (자동 업데이트). false 면 다시 시도할 수 있게 지움.
+        public void Reload(ScanResult result, IList<string> excludeClass, IList<string> excludeName, bool keepFailed)
+        {
+            if (keepFailed && Signature(result) == loaded) return;
+
+            HashSet<string> devices = Keys(AllDevices.Where(d => d.IsChecked), DeviceKey);
+            HashSet<string> drivers = Keys(Drivers.Where(d => d.IsChecked), DriverKey);
+            HashSet<string> apps = Keys(Apps.Where(a => a.IsChecked), AppKey);
+            HashSet<string> renumbers = Keys(Renumbers.Where(r => r.IsChecked), RenumberKey);
+            HashSet<string> keepConnection = Keys(Renumbers.Where(r => !r.RenameConnection), RenumberKey);
+            HashSet<string> collapsed = Keys(Groups.Where(g => !g.IsExpanded), g => g.ClassName);
+
+            Dictionary<string, string> failedDevices = Failed(AllDevices, d => d.Status, DeviceKey, d => d.StatusText);
+            Dictionary<string, string> failedDrivers = Failed(Drivers, d => d.Status, DriverKey, d => d.StatusText);
+            Dictionary<string, string> failedApps = Failed(Apps, a => a.Status, AppKey, a => a.StatusText);
+            Dictionary<string, string> failedRenumbers = Failed(Renumbers, r => r.Status, RenumberKey, r => r.StatusText);
+
+            Load(result, excludeClass, excludeName);
+
+            string reason;
+            foreach (DeviceItem device in AllDevices)
+            {
+                if (keepFailed && failedDevices.TryGetValue(DeviceKey(device), out reason)) device.SetStatus("Failed", reason);
+                if (devices.Contains(DeviceKey(device))) device.SetCheckedSilently(true);
+            }
+            foreach (DriverItem driver in Drivers)
+            {
+                if (keepFailed && failedDrivers.TryGetValue(DriverKey(driver), out reason)) driver.SetStatus("Failed", reason);
+                if (drivers.Contains(DriverKey(driver))) driver.SetCheckedSilently(true);
+            }
+            foreach (AppItem app in Apps)
+            {
+                if (keepFailed && failedApps.TryGetValue(AppKey(app), out reason)) app.SetStatus("Failed", reason);
+                if (apps.Contains(AppKey(app))) app.SetCheckedSilently(true);
+            }
+            foreach (RenumberItem item in Renumbers)
+            {
+                if (keepFailed && failedRenumbers.TryGetValue(RenumberKey(item), out reason)) item.SetStatus("Failed", reason);
+                if (renumbers.Contains(RenumberKey(item))) item.SetCheckedSilently(true);
+                if (keepConnection.Contains(RenumberKey(item))) item.RenameConnection = false;
+            }
+            foreach (GroupItem group in Groups)
+            {
+                if (collapsed.Contains(group.ClassName)) group.IsExpanded = false;
+                group.Refresh();
+            }
+            OnSelectionChanged();
+        }
+
+        static string DeviceKey(DeviceItem device) { return device.InstanceId; }
+        static string DriverKey(DriverItem driver) { return driver.InfName + "|" + driver.OriginalInf + "|" + driver.Version; }
+        static string AppKey(AppItem app) { return app.App.Id; }
+        static string RenumberKey(RenumberItem item) { return item.Source.InstanceId; }
+
+        static HashSet<string> Keys<T>(IEnumerable<T> items, Func<T, string> key)
+        {
+            return new HashSet<string>(items.Select(key), StringComparer.OrdinalIgnoreCase);
+        }
+
+        static Dictionary<string, string> Failed<T>(IEnumerable<T> items, Func<T, string> status, Func<T, string> key, Func<T, string> text)
+        {
+            Dictionary<string, string> failed = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (T item in items.Where(x => status(x) == "Failed")) failed[key(item)] = text(item);
+            return failed;
+        }
+
+        // 검사 결과를 한 줄로 요약한 것. 지난번과 같으면 화면을 바꿀 필요가 없음 (제거한 뒤에는 null).
+        string loaded;
+
+        static string Signature(ScanResult result)
+        {
+            List<string> parts = new List<string>();
+            foreach (GhostDevice g in result.Ghosts)
+                parts.Add(string.Join("|", "D", g.InstanceId, g.Name, g.ClassName, g.InfName));
+            foreach (OemPackage p in result.Candidates)
+                parts.Add(string.Join("|", "P", p.InfName, p.Version, p.IsOldVersion, p.App == null ? "" : p.App.Id, p.AppShared,
+                                      string.Join(",", p.GhostUsers)));
+            foreach (NumberedDevice n in result.Numbered)
+                parts.Add(string.Join("|", "N", n.InstanceId, n.Name, n.NewNumber, n.ConnectionName, string.Join(",", n.GhostIds)));
+            parts.Sort(StringComparer.Ordinal);
+            return string.Join("\n", parts);
         }
 
         void LoadRenumbers(ScanResult result)

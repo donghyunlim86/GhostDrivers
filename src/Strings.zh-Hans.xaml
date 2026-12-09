@@ -11,6 +11,7 @@
   <sys:String x:Key="AppErrorTitle" xml:space="preserve">Ghost Drivers 错误</sys:String>
   <sys:String x:Key="XamlLoadFailed" xml:space="preserve">无法读取 MainWindow.xaml。&#10;&#10;{0}</sys:String>
   <sys:String x:Key="SearchPlaceholder" xml:space="preserve">搜索设备和驱动程序</sys:String>
+  <sys:String x:Key="NavHome" xml:space="preserve">主页</sys:String>
   <sys:String x:Key="NavDevices" xml:space="preserve">设备</sys:String>
   <sys:String x:Key="NavApps" xml:space="preserve">应用</sys:String>
   <sys:String x:Key="NavDrivers" xml:space="preserve">驱动程序包</sys:String>

@@ -10,9 +10,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 [assembly: AssemblyVersion("1.1.0")]
 [assembly: AssemblyTitle("Ghost Drivers")]
@@ -24,12 +26,13 @@ namespace GhostDrivers
         // ── 상태 ─────────────────────────────────────────
 
         // 화면 이름 (MainWindow.xaml 의 x:Name)
+        const string HomePage = "HomePage";
         const string DevicesPage = "DevicesPage";
         const string AppsPage = "AppsPage";
         const string DriversPage = "DriversPage";
         const string RenumberPage = "RenumberPage";
         const string SettingsPage = "SettingsPage";
-        static readonly string[] AllPages = { DevicesPage, AppsPage, DriversPage, RenumberPage, SettingsPage };
+        static readonly string[] AllPages = { HomePage, DevicesPage, AppsPage, DriversPage, RenumberPage, SettingsPage };
 
         static Window window;
         static MainModel model = new MainModel();
@@ -154,14 +157,15 @@ namespace GhostDrivers
 
         static void Wire()
         {
-            // 검색하면 결과가 보이도록 설정 화면에서 장치 화면으로 돌아감
+            // 검색하면 결과가 보이도록 홈·설정 화면에서 장치 화면으로 넘어감
             Find<TextBox>("SearchBox").TextChanged += (s, e) =>
             {
                 model.ApplyFilter(((TextBox)s).Text);
-                if (Find<RadioButton>("NavSettings").IsChecked == true)
+                if (model.HasScanned && (currentPage == HomePage || currentPage == SettingsPage))
                     Find<RadioButton>("NavDevices").IsChecked = true;
             };
 
+            Find<RadioButton>("NavHome").Checked += (s, e) => ShowPage(HomePage);
             Find<RadioButton>("NavDevices").Checked += (s, e) => ShowPage(DevicesPage);
             Find<RadioButton>("NavApps").Checked += (s, e) => ShowPage(AppsPage);
             Find<RadioButton>("NavDrivers").Checked += (s, e) => ShowPage(DriversPage);
@@ -177,6 +181,15 @@ namespace GhostDrivers
 
             Find<Button>("ScanButton").Click += async (s, e) => await Rescan();
             Find<Button>("RescanButton").Click += async (s, e) => await Rescan();
+            Find<Button>("DevRescan").Click += async (s, e) => await RescanTab(false);
+            Find<Button>("AppRescan").Click += async (s, e) => await RescanTab(true);
+            Find<Button>("DrvRescan").Click += async (s, e) => await RescanTab(false);
+            Find<Button>("NumRescan").Click += async (s, e) => await RescanTab(false);
+            foreach (string tab in new[] { "Devices", "Apps", "Drivers", "Renumber" })
+            {
+                RadioButton nav = Find<RadioButton>("Nav" + tab);
+                Find<Button>("Home" + tab).Click += (s, e) => nav.IsChecked = true;
+            }
             Find<Button>("RemoveButton").Click += (s, e) => AskConfirm();
             Find<Button>("ConfirmCancel").Click += (s, e) => HideConfirm();
             Find<Button>("ConfirmOk").Click += async (s, e) =>
@@ -185,15 +198,16 @@ namespace GhostDrivers
                 await RemoveSelected();
             };
 
+            WatchDevices();
             WireLanguageBox();
             FillExamples();
             window.SizeChanged += (s, e) => FitExamples();
 
             model.PropertyChanged += (s, e) =>
             {
-                if (e.PropertyName == "ContentState" || e.PropertyName == "HasScanned") UpdateStatePanel();
+                if (e.PropertyName == "ContentState") UpdateStatePanel();
             };
-            ShowPage(DevicesPage);
+            ShowPage(HomePage);
         }
 
         // 설정 › 언어: 목록을 채우고, 고르면 바로 바꾼 뒤 ini 에 저장
@@ -255,13 +269,11 @@ namespace GhostDrivers
             UpdateStatePanel();
         }
 
-        // 검사 전엔 시작 화면 (설정 화면 제외).
         // '검사 중'은 장치·앱·드라이버 화면 모두, '유령 장치 없음'은 장치 화면에서만 표시
         static void UpdateStatePanel()
         {
-            bool onSettings = currentPage == SettingsPage;
-            Find<FrameworkElement>("StartPanel").Visibility = !model.HasScanned && !onSettings ? Visibility.Visible : Visibility.Collapsed;
-            Find<FrameworkElement>("ActionBar").Visibility = model.HasScanned && !onSettings ? Visibility.Visible : Visibility.Collapsed;
+            bool isTab = currentPage != HomePage && currentPage != SettingsPage;
+            Find<FrameworkElement>("ActionBar").Visibility = isTab ? Visibility.Visible : Visibility.Collapsed;
 
             bool isLoading = model.ContentState == "Loading";
             bool show = currentPage == DevicesPage
@@ -273,7 +285,10 @@ namespace GhostDrivers
 
         static async Task Rescan()
         {
+            changeCount++;
             model.IsBusy = true;
+            model.IsScanning = true;
+            model.ScanError = null;
             model.ContentState = "Loading";
             model.Summary = Loc.T("Scanning");
             model.StatusText = "";
@@ -287,13 +302,113 @@ namespace GhostDrivers
             }
             catch (Exception ex)
             {
-                model.Summary = Loc.T("ScanFailed", ex.Message);
+                model.ScanError = Loc.T("ScanFailed", ex.Message);
+                model.Summary = model.ScanError;
             }
             finally
             {
                 model.HasScanned = true;
+                model.IsScanning = false;
                 model.IsBusy = false;
+                if (refreshAgain) RefreshSoon();
             }
+        }
+
+        // ── 다시 검사 · 자동 업데이트 ─────────────────────
+        // 하던 일을 막지 않고 뒤에서 검사한 뒤 달라진 것만 반영함.
+
+        static bool isRefreshing, refreshAgain;
+        static int changeCount;   // 제거·전체 검사를 시작할 때마다 커짐. 그 전에 시작한 검사 결과는 버림.
+
+        // 탭의 '다시 검사' 버튼. 앱 폴더까지 뒤지는 느린 검사는 앱 탭에서만.
+        static async Task RescanTab(bool searchFolders)
+        {
+            if (!model.CanRescan) return;
+            model.IsRefreshing = true;
+            int started = changeCount;
+            try
+            {
+                ScanResult result = await Task.Run(() => DeviceScanner.Scan(null, searchFolders));
+                if (started == changeCount && CanApplyResult()) ApplyResult(result, false);
+                else RefreshSoon();
+            }
+            catch (Exception ex)
+            {
+                model.StatusText = Loc.T("ScanFailed", ex.Message);
+            }
+            finally
+            {
+                model.IsRefreshing = false;
+            }
+        }
+
+        // 조용히 다시 검사 (장치를 꽂거나 뺐을 때, 제거를 마쳤을 때)
+        static async Task Refresh()
+        {
+            refreshAgain = true;
+            if (isRefreshing) return;
+            isRefreshing = true;
+            try
+            {
+                while (refreshAgain && model.HasScanned && CanApplyResult())
+                {
+                    refreshAgain = false;
+                    int started = changeCount;
+                    ScanResult result = await Task.Run(() => DeviceScanner.Scan(null, false));
+                    if (started == changeCount && CanApplyResult()) ApplyResult(result, true);
+                    else refreshAgain = true;   // 하던 일이 끝나면 다시 (RefreshSoon)
+                }
+            }
+            catch
+            {
+                // 자동 업데이트 실패는 조용히 넘어감. 다음 변화 때 다시 시도.
+            }
+            finally
+            {
+                isRefreshing = false;
+            }
+        }
+
+        // 제거 중이거나 제거 확인 창이 떠 있을 땐 목록을 바꾸지 않음 (확인한 것과 지우는 것이 달라지지 않도록)
+        static bool CanApplyResult()
+        {
+            return !model.IsBusy && Find<FrameworkElement>("ConfirmOverlay").Visibility != Visibility.Visible;
+        }
+
+        static void ApplyResult(ScanResult result, bool keepFailed)
+        {
+            model.Reload(result, excludeClass, excludeName, keepFailed);
+            model.ApplyFilter(Find<TextBox>("SearchBox").Text);
+        }
+
+        // 장치를 꽂거나 빼면 Windows 가 신호를 여러 번 보내므로, 잠잠해진 뒤 한 번만 검사
+        static DispatcherTimer refreshTimer;
+
+        static void RefreshSoon()
+        {
+            refreshTimer.Stop();
+            refreshTimer.Start();
+        }
+
+        static void WatchDevices()
+        {
+            refreshTimer = new DispatcherTimer();
+            refreshTimer.Interval = TimeSpan.FromSeconds(1.5);
+            refreshTimer.Tick += async (s, e) =>
+            {
+                refreshTimer.Stop();
+                await Refresh();
+            };
+            window.SourceInitialized += (s, e) =>
+                HwndSource.FromHwnd(new WindowInteropHelper(window).Handle).AddHook(OnWindowMessage);
+        }
+
+        static IntPtr OnWindowMessage(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            const int WM_DEVICECHANGE = 0x0219;
+            const int DBT_DEVNODES_CHANGED = 0x0007;
+            if (msg == WM_DEVICECHANGE && wParam.ToInt64() == DBT_DEVNODES_CHANGED && model.HasScanned) RefreshSoon();
+            return IntPtr.Zero;
         }
 
         // ── 제거 확인 ────────────────────────────────────
@@ -389,6 +504,7 @@ namespace GhostDrivers
         static void HideConfirm()
         {
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Collapsed;
+            if (refreshAgain) RefreshSoon();   // 창이 떠 있는 동안 미뤄 둔 업데이트
         }
 
         // ── 제거 실행 ────────────────────────────────────
@@ -420,6 +536,7 @@ namespace GhostDrivers
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
 
+            changeCount++;
             model.IsBusy = true;
             try
             {
@@ -429,7 +546,6 @@ namespace GhostDrivers
                 await RemoveApps(run, apps);
                 await RemoveDrivers(run);
                 await RenumberDevices(run, plan.Renumbers);
-                await MarkVanished(run);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
             }
@@ -439,6 +555,7 @@ namespace GhostDrivers
                 model.Progress = 0;
                 model.IsBusy = false;
                 model.DropRemoved();
+                RefreshSoon();   // 덩달아 사라진 항목까지 반영
             }
         }
 
@@ -548,23 +665,6 @@ namespace GhostDrivers
                 Log(run.Log, "DRIVER_DELETED_WITH_APP", "", driver.Provider ?? "", driver.InfName, "");
                 if (run.Drivers.Remove(driver)) run.Total--;
                 run.DriversDeleted++;
-            }
-        }
-
-        // 제거하면서 덩달아 사라진 다른 탭의 항목을 찾아 목록에서 빠지게 함
-        // (예: 앱 제거 프로그램이 장치까지 지움, 상위 장치를 지워 하위 장치도 사라짐)
-        static async Task MarkVanished(Removal run)
-        {
-            foreach (DeviceItem device in model.AllDevices.Where(d => d.CanEdit).ToList())
-            {
-                string id = device.InstanceId;
-                if (await Task.Run(() => DeviceScanner.IsGone(id)))
-                    device.SetStatus("Removed", Loc.T("StatusRemoved"));
-            }
-            foreach (DriverItem driver in model.Drivers.Where(d => d.CanEdit).ToList())
-            {
-                if (!InfExists(run, driver.InfName))
-                    driver.SetStatus("Removed", Loc.T("StatusAlreadyDeleted"));
             }
         }
 
@@ -750,9 +850,10 @@ namespace GhostDrivers
             model.IsBusy = false;
 
             string mode = args.Length >= 3 ? args[2] : "devices";
-            // start: 검사 전 시작 화면, scanning: 시작 화면에서 검사 중
+            // start: 검사 전 홈, scanning: 첫 검사 중, home: 검사 후 홈, rescanning: 다시 검사 중
             model.HasScanned = mode != "start" && mode != "scanning";
-            model.IsBusy = mode == "scanning";
+            model.IsBusy = model.IsScanning = mode == "scanning" || mode == "rescanning";
+            if (mode == "rescanning") model.ResetScan();
             if (mode == "scanning")
             {
                 model.ResetScan();
@@ -798,6 +899,9 @@ namespace GhostDrivers
 
         static void SetUpMode(Window window, MainModel model, string mode)
         {
+            // start·scanning·home 은 홈 화면, 나머지는 장치 탭에서 시작
+            if (mode != "start" && mode != "scanning" && mode != "rescanning" && mode != "home")
+                ((RadioButton)window.FindName("NavDevices")).IsChecked = true;
             if (mode == "drivers")
                 ((RadioButton)window.FindName("NavDrivers")).IsChecked = true;
             if (mode == "apps")

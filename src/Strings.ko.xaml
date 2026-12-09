@@ -11,6 +11,7 @@
   <sys:String x:Key="AppErrorTitle" xml:space="preserve">Ghost Drivers 오류</sys:String>
   <sys:String x:Key="XamlLoadFailed" xml:space="preserve">MainWindow.xaml 을 읽지 못했습니다.&#10;&#10;{0}</sys:String>
   <sys:String x:Key="SearchPlaceholder" xml:space="preserve">장치, 드라이버 검색</sys:String>
+  <sys:String x:Key="NavHome" xml:space="preserve">홈</sys:String>
   <sys:String x:Key="NavDevices" xml:space="preserve">장치</sys:String>
   <sys:String x:Key="NavApps" xml:space="preserve">앱</sys:String>
   <sys:String x:Key="NavDrivers" xml:space="preserve">드라이버 패키지</sys:String>

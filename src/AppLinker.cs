@@ -35,9 +35,12 @@ namespace GhostDrivers
     {
         const string UninstallKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
+        // 앱 폴더에서 찾은 INF 파일들. 폴더를 모두 뒤지는 게 검사 시간의 대부분이라, 빠른 검사에서는 지난번 것을 다시 씀.
+        static List<string> lastInfFiles;
+
         // ── 연결 ─────────────────────────────────────────
 
-        public static void Link(List<OemPackage> packages, ScanReporter reporter)
+        public static void Link(List<OemPackage> packages, ScanReporter reporter, bool searchFolders)
         {
             reporter.Report(ScanProgress.Apps, 0, 1, 0, null, true);
             List<InstalledApp> apps;
@@ -52,7 +55,7 @@ namespace GhostDrivers
             if (apps.Count == 0) return;
 
             Dictionary<string, List<OemPackage>> byOriginalInf = GroupByOriginalInf(packages);
-            Dictionary<InstalledApp, List<OemPackage>> owned = FindOwnedPackages(apps, byOriginalInf, reporter);
+            Dictionary<InstalledApp, List<OemPackage>> owned = FindOwnedPackages(apps, byOriginalInf, reporter, searchFolders);
 
             foreach (KeyValuePair<InstalledApp, List<OemPackage>> entry in owned)
             {
@@ -88,10 +91,12 @@ namespace GhostDrivers
 
         // 앱 → 그 앱이 설치한 패키지들 (앱 폴더 안 INF의 파일명·버전이 같은 것)
         static Dictionary<InstalledApp, List<OemPackage>> FindOwnedPackages(
-            List<InstalledApp> apps, Dictionary<string, List<OemPackage>> byOriginalInf, ScanReporter reporter)
+            List<InstalledApp> apps, Dictionary<string, List<OemPackage>> byOriginalInf, ScanReporter reporter, bool searchFolders)
         {
             Dictionary<InstalledApp, List<OemPackage>> owned = new Dictionary<InstalledApp, List<OemPackage>>();
-            foreach (string inf in IndexInfFiles(reporter))
+            List<string> infFiles = lastInfFiles;
+            if (searchFolders || infFiles == null) lastInfFiles = infFiles = IndexInfFiles(reporter);
+            foreach (string inf in infFiles)
             {
                 List<OemPackage> sameName;
                 if (!byOriginalInf.TryGetValue(Path.GetFileName(inf), out sameName)) continue;

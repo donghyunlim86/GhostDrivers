@@ -134,7 +134,8 @@ namespace GhostDrivers
 
         // ── 검사 ─────────────────────────────────────────
 
-        public static ScanResult Scan(IProgress<ScanProgress> progress = null)
+        // searchFolders: 앱 폴더까지 새로 뒤짐 (느림). false 면 지난번에 찾은 파일로 빠르게.
+        public static ScanResult Scan(IProgress<ScanProgress> progress = null, bool searchFolders = true)
         {
             ScanResult result = new ScanResult();
             ScanReporter reporter = new ScanReporter(progress);
@@ -153,7 +154,7 @@ namespace GhostDrivers
                     new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
                 result.Total = CollectDevices(deviceSet, result, ghostUsersByInf, reporter);
-                FindRemovablePackages(result, ghostUsersByInf, reporter);
+                FindRemovablePackages(result, ghostUsersByInf, reporter, searchFolders);
                 result.Numbered = Renumber.Find(result.Ghosts);
             }
             finally
@@ -261,7 +262,7 @@ namespace GhostDrivers
         // 2단계: 드라이버 저장소의 oem*.inf 중 연결된 장치·설치된 프린터가 쓰지 않는 것을 찾습니다.
         // (유령 장치만 쓰는 것 + 아무것도 안 쓰고 남은 것)
         static void FindRemovablePackages(ScanResult result, Dictionary<string, List<string>> ghostUsersByInf,
-                                          ScanReporter reporter)
+                                          ScanReporter reporter, bool searchFolders)
         {
             HashSet<string> printerInfs = PrinterDriverInfPaths();
             string infFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
@@ -297,7 +298,7 @@ namespace GhostDrivers
             reporter.Finish(ScanProgress.Drivers, infPaths.Length, removable);
 
             MarkOldVersions(allPackages);
-            AppLinker.Link(allPackages, reporter);
+            AppLinker.Link(allPackages, reporter, searchFolders);
             reporter.Finish(ScanProgress.Apps, 1, CountRemovableApps(allPackages));
 
             foreach (OemPackage package in allPackages)
@@ -409,23 +410,6 @@ namespace GhostDrivers
                     return 0;
                 }
                 return firstError == 0 ? Marshal.GetLastWin32Error() : firstError;
-            }
-            finally
-            {
-                Native.SetupDiDestroyDeviceInfoList(deviceSet);
-            }
-        }
-
-        // 검사한 뒤에 사라진 장치인지 (앱 제거 프로그램이나 상위 장치 제거가 함께 지운 경우)
-        public static bool IsGone(string instanceId)
-        {
-            IntPtr deviceSet = Native.SetupDiCreateDeviceInfoList(IntPtr.Zero, IntPtr.Zero);
-            if (deviceSet == Native.INVALID_HANDLE_VALUE) return false;
-            try
-            {
-                Native.SP_DEVINFO_DATA device = Native.NewData();
-                return !Native.SetupDiOpenDeviceInfo(deviceSet, instanceId, IntPtr.Zero, 0, ref device)
-                    && Marshal.GetLastWin32Error() == ERROR_NO_SUCH_DEVINST;
             }
             finally
             {

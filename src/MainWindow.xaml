@@ -155,6 +155,38 @@
       </Setter>
     </Style>
 
+    <!-- 탭의 '다시 검사' 버튼: 검사 중엔 화살표가 돎 -->
+    <Style x:Key="RescanTabButton" TargetType="Button" BasedOn="{StaticResource FluentButton}">
+      <Setter Property="IsEnabled" Value="{Binding CanRescan}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="16,0,0,0"/>
+      <Setter Property="Content" Value="{DynamicResource Rescan}"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="Arrow" Text="&#xE72C;" FontFamily="{DynamicResource SymbolFont}" FontSize="14" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform><RotateTransform/></TextBlock.RenderTransform>
+              </TextBlock>
+              <TextBlock Text="{Binding}" Margin="8,0,0,0"/>
+            </StackPanel>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding DataContext.IsRefreshing, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                <DataTrigger.EnterActions>
+                  <BeginStoryboard x:Name="Spin">
+                    <Storyboard RepeatBehavior="Forever">
+                      <DoubleAnimation Storyboard.TargetName="Arrow" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="Spin"/></DataTrigger.ExitActions>
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- 강조 버튼 (주 동작) -->
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource FluentButton}">
       <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
@@ -432,6 +464,7 @@
                 <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}"/>
                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
               </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -589,25 +622,29 @@
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavSettings}" Margin="16,0,0,1"/></StackPanel>
         </RadioButton>
         <StackPanel DockPanel.Dock="Top">
-          <RadioButton x:Name="NavDevices" Style="{StaticResource NavItem}" IsChecked="True">
+          <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" IsChecked="True">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE80F;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavHome}" Margin="16,0,0,1"/></StackPanel>
+          </RadioButton>
+          <!-- 아래 탭들은 첫 검사 뒤에 열림 -->
+          <RadioButton x:Name="NavDevices" Style="{StaticResource NavItem}" IsEnabled="{Binding HasScanned}">
             <DockPanel>
               <TextBlock Text="{Binding DeviceCount}" Style="{StaticResource NavCount}"/>
               <TextBlock Text="&#xE772;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavDevices}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
-          <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}">
+          <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" IsEnabled="{Binding HasScanned}">
             <DockPanel>
               <TextBlock Text="{Binding AppCount}" Style="{StaticResource NavCount}"/>
               <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavApps}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
-          <RadioButton x:Name="NavDrivers" Style="{StaticResource NavItem}">
+          <RadioButton x:Name="NavDrivers" Style="{StaticResource NavItem}" IsEnabled="{Binding HasScanned}">
             <DockPanel>
               <TextBlock Text="{Binding DriverCount}" Style="{StaticResource NavCount}"/>
               <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavDrivers}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
-          <RadioButton x:Name="NavRenumber" Style="{StaticResource NavItem}">
+          <RadioButton x:Name="NavRenumber" Style="{StaticResource NavItem}" IsEnabled="{Binding HasScanned}">
             <DockPanel>
               <TextBlock Text="{Binding RenumberCount}" Style="{StaticResource NavCount}"/>
               <!-- # 모양 아이콘 -->
@@ -655,12 +692,7 @@
               </StackPanel>
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <TextBlock Text="{Binding DeviceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
-                <Button x:Name="RescanButton" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}" Margin="16,0,0,0">
-                  <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
-                    <TextBlock Text="{DynamicResource Rescan}" Margin="8,0,0,0"/>
-                  </StackPanel>
-                </Button>
+                <Button x:Name="DevRescan" Style="{StaticResource RescanTabButton}"/>
               </StackPanel>
             </Grid>
 
@@ -802,7 +834,10 @@
                   <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
-              <TextBlock Text="{Binding AppSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="{Binding AppSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <Button x:Name="AppRescan" Style="{StaticResource RescanTabButton}"/>
+              </StackPanel>
             </Grid>
 
             <TextBlock Grid.Row="3" Text="{Binding AppEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
@@ -875,7 +910,10 @@
                   <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
-              <TextBlock Text="{Binding DriverSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="{Binding DriverSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <Button x:Name="DrvRescan" Style="{StaticResource RescanTabButton}"/>
+              </StackPanel>
             </Grid>
 
             <TextBlock Grid.Row="3" Text="{Binding DriverEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
@@ -956,7 +994,10 @@
               </StackPanel>
               <ContentControl x:Name="RenumberExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
-            <TextBlock Grid.Row="1" Text="{Binding RenumberSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" Margin="0,20,0,8"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,8">
+              <TextBlock Text="{Binding RenumberSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+              <Button x:Name="NumRescan" Style="{StaticResource RescanTabButton}"/>
+            </StackPanel>
 
             <TextBlock Grid.Row="2" Text="{Binding RenumberEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
@@ -1168,29 +1209,74 @@
             </Grid>
           </Border>
 
-          <!-- ── 시작 화면 (스캔 전: 소개 + 스캔 버튼, 스캔 중엔 버튼 자리에 진행 표시) ──────────── -->
-          <Grid x:Name="StartPanel" Grid.RowSpan="2" Visibility="Collapsed">
+          <!-- ── 홈 (검사 전: 소개 + 검사 버튼 / 검사 중: 진행 표시 / 검사 후: 탭별 개수 + 다시 검사 버튼) ──────────── -->
+          <Grid x:Name="HomePage" Grid.RowSpan="2">
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0,40,40">
               <Image x:Name="StartIcon" Width="144" Height="144" HorizontalAlignment="Center"/>
               <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
-                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center"/>
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding IntroVisibility}"/>
+              <TextBlock Text="{Binding ScanError}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,8,0,0"
+                         Foreground="{DynamicResource SystemFillColorCriticalBrush}" HorizontalAlignment="Center">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Style.Triggers><DataTrigger Binding="{Binding ScanError}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+              <!-- 검사 결과: 누르면 그 탭으로 -->
+              <UniformGrid Rows="1" Width="516" Margin="0,16,0,0" Visibility="{Binding CountsVisibility}" IsEnabled="{Binding IsIdle}">
+                <Button x:Name="HomeDevices" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
+                  <StackPanel>
+                    <TextBlock Text="&#xE772;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding DeviceCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="HomeApps" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
+                  <StackPanel>
+                    <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding AppCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="HomeDrivers" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
+                  <StackPanel>
+                    <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding DriverCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Button>
+                <Button x:Name="HomeRenumber" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
+                  <StackPanel>
+                    <Border Width="20" Height="20" BorderThickness="1.5" CornerRadius="4" HorizontalAlignment="Center"
+                            BorderBrush="{DynamicResource TextFillColorPrimaryBrush}">
+                      <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                    </Border>
+                    <TextBlock Text="{Binding RenumberCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Button>
+              </UniformGrid>
               <Grid MinHeight="40" Margin="0,32,0,0">
-                <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" HorizontalAlignment="Center" MinWidth="160" Padding="24,0">
-                  <Button.Visibility>
-                    <Binding Path="IsIdle"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
-                  </Button.Visibility>
+                <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" HorizontalAlignment="Center" MinWidth="160" Padding="24,0" Visibility="{Binding ScanVisibility}">
                   <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="14"/>
                     <TextBlock Text="{DynamicResource Scan}" Margin="8,0,0,0" FontSize="16"/>
                   </StackPanel>
                 </Button>
+                <Button x:Name="RescanButton" Style="{StaticResource FluentButton}" HorizontalAlignment="Center" VerticalAlignment="Top" IsEnabled="{Binding IsIdle}" Visibility="{Binding HomeVisibility}">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
+                    <TextBlock Text="{DynamicResource Rescan}" Margin="8,0,0,0"/>
+                  </StackPanel>
+                </Button>
                 <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
                 <StackPanel Width="400" HorizontalAlignment="Center">
                   <StackPanel.Visibility>
-                    <Binding Path="IsBusy"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
+                    <Binding Path="IsScanning"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
                   </StackPanel.Visibility>
                   <DockPanel>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"/>
@@ -1229,7 +1315,7 @@
                   </ItemsControl>
                 </StackPanel>
               </Grid>
-              <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+              <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding IntroVisibility}"/>
             </StackPanel>
           </Grid>        </Grid>
       </Border>

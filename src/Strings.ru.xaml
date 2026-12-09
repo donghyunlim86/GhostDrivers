@@ -11,6 +11,7 @@
   <sys:String x:Key="AppErrorTitle" xml:space="preserve">Ошибка Ghost Drivers</sys:String>
   <sys:String x:Key="XamlLoadFailed" xml:space="preserve">Не удалось прочитать MainWindow.xaml.&#10;&#10;{0}</sys:String>
   <sys:String x:Key="SearchPlaceholder" xml:space="preserve">Поиск устройств и драйверов</sys:String>
+  <sys:String x:Key="NavHome" xml:space="preserve">Главная</sys:String>
   <sys:String x:Key="NavDevices" xml:space="preserve">Устройства</sys:String>
   <sys:String x:Key="NavApps" xml:space="preserve">Приложения</sys:String>
   <sys:String x:Key="NavDrivers" xml:space="preserve">Пакеты драйверов</sys:String>

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New **Home** tab: scan everything, see the counts and jump to a tab
+- Each tab can be scanned on its own. The lists also update by themselves when you plug in or unplug a device, and after a removal. Your selection is kept
 - Each tab shows what it cleans up, as a small picture of the Windows screen it comes from: Device Manager, Installed apps or the driver store
 - Device class names now match Device Manager's own wording in each language
 - New **Numbered names** tab: devices Windows renamed with #2, #3… because an old one was left behind. Pick a device to remove its same-name ghosts and reinstall it, so it gets the lowest free number. Network adapters can also get their connection name back ("Ethernet 2" → "Ethernet"). Nothing is selected for you, and devices Windows needs are never touched
