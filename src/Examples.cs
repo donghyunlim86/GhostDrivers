@@ -18,6 +18,7 @@ namespace GhostDrivers
     {
         public const double MinWidth = 400;
         public const double MaxWidth = 600;
+        const double MinTitleWidth = 240;   // 제목 아래 설명이 너무 좁게 꺾이지 않도록
         const double Height = 184;
 
         static readonly Brush Text = Rgb(0x1B, 0x1B, 0x1B);
@@ -207,18 +208,32 @@ namespace GhostDrivers
             return Window(null, page);
         }
 
-        // 제목 옆 빈 공간에 맞춰 폭 조절 (MinWidth 보다 좁으면 숨김)
-        public static void Fit(ContentControl slot)
+        // 모든 탭의 예시를 같은 폭으로: 가장 긴 제목 옆에 남는 공간에 맞춤 (MinWidth 보다 좁으면 모두 숨김).
+        // 제목 아래 설명은 개수에 따라 길이가 바뀌므로 계산에 넣지 않고, 길면 줄을 바꿈.
+        public static void Fit(IList<ContentControl> slots)
         {
-            Grid header = slot.Parent as Grid;
-            Border holder = slot.Content as Border;
-            if (header == null || holder == null || header.ActualWidth == 0) return;
-            FrameworkElement title = (FrameworkElement)header.Children[0];
-            title.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            double room = header.ActualWidth - title.DesiredSize.Width - slot.Margin.Left - 16;
-            double width = Math.Min(MaxWidth, room);
-            slot.Visibility = width >= MinWidth ? Visibility.Visible : Visibility.Collapsed;
-            if (width >= MinWidth) ((FrameworkElement)holder.Child).Width = Math.Floor(width);
+            double titleWidth = MinTitleWidth, pageWidth = 0, gap = 0;
+            foreach (ContentControl slot in slots)
+            {
+                Grid header = (Grid)slot.Parent;
+                FrameworkElement page = (FrameworkElement)header.Parent;
+                FrameworkElement area = (FrameworkElement)page.Parent;
+                pageWidth = area.ActualWidth - page.Margin.Left - page.Margin.Right;   // 숨은 탭도 폭은 같음
+                gap = slot.Margin.Left + 16;
+
+                UIElement title = ((StackPanel)header.Children[0]).Children[0];
+                title.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                titleWidth = Math.Max(titleWidth, title.DesiredSize.Width);
+            }
+            if (pageWidth <= 0) return;
+
+            double width = Math.Floor(Math.Min(MaxWidth, pageWidth - titleWidth - gap));
+            foreach (ContentControl slot in slots)
+            {
+                Border holder = slot.Content as Border;
+                slot.Visibility = width >= MinWidth ? Visibility.Visible : Visibility.Collapsed;
+                if (holder != null && width >= MinWidth) ((FrameworkElement)holder.Child).Width = width;
+            }
         }
 
         // ── 창 틀 ────────────────────────────────────────

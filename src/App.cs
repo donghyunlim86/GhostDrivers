@@ -232,13 +232,12 @@ namespace GhostDrivers
             FitExamples();
         }
 
-        // 제목과 겹치지 않는 만큼 넓게 (레이아웃이 끝난 뒤 계산)
+        // 창 크기·언어에 맞춰 폭 계산 (레이아웃이 끝난 뒤)
         static void FitExamples()
         {
             window.Dispatcher.BeginInvoke(new Action(() =>
             {
-                foreach (string name in ExampleSlots)
-                    Examples.Fit(Find<ContentControl>(name));
+                Examples.Fit(ExampleSlots.Select(name => Find<ContentControl>(name)).ToList());
             }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
@@ -253,7 +252,6 @@ namespace GhostDrivers
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
             if (page == RenumberPage) model.ActiveTab = MainModel.RenumberTab;
-            FitExamples();   // 숨겨져 있던 페이지는 폭이 0 이었음
             UpdateStatePanel();
         }
 

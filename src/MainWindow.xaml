@@ -640,7 +640,7 @@
                 <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource TitleText}"/>
                 <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DevicesInfo}" Margin="10,6,0,0"/>
               </StackPanel>
-                <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
               </StackPanel>
               <ContentControl x:Name="DevicesExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -789,7 +789,7 @@
                   <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}"/>
                   <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource AppsInfo}" Margin="10,6,0,0"/>
                 </StackPanel>
-                <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
               </StackPanel>
               <ContentControl x:Name="AppsExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -862,7 +862,7 @@
                   <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}"/>
                   <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DriversInfo}" Margin="10,6,0,0"/>
                 </StackPanel>
-                <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
               </StackPanel>
               <ContentControl x:Name="DriversExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -952,7 +952,7 @@
                   <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}"/>
                   <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource RenumberInfo}" Margin="10,6,0,0"/>
                 </StackPanel>
-                <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
               </StackPanel>
               <ContentControl x:Name="RenumberExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
