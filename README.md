@@ -14,7 +14,7 @@ Clean up disconnected devices that show up greyed out in Device Manager, apps th
 - Writes a removal log to `GhostDrivers_date_time.log`
 - `GhostDrivers.ini` lets you exclude device types or names from **Select all** (e.g. Bluetooth)
 - Windows 11 Fluent design, light and dark mode
-- The app's interface is in Korean
+- English and Korean interface (English by default; switch in **Settings › Language**)
 
 ## Usage
 

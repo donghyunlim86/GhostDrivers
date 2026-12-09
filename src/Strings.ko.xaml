@@ -1,0 +1,114 @@
+﻿<!--
+  Ghost Drivers text · 한국어
+  · Each key is used from MainWindow.xaml ({DynamicResource Key}) or from code (Loc.T / Loc.N).
+  · {0}, {1} are filled in by the code.
+  · "one|many": English plural forms, picked by the count. A single form is used for every count.
+  · Missing keys fall back to Strings.en.xaml. To add a language, copy this file as Strings.<code>.xaml.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="AppErrorTitle" xml:space="preserve">Ghost Drivers 오류</sys:String>
+  <sys:String x:Key="XamlLoadFailed" xml:space="preserve">MainWindow.xaml 을 읽지 못했습니다.&#10;&#10;{0}</sys:String>
+  <sys:String x:Key="SearchPlaceholder" xml:space="preserve">장치, 드라이버 검색</sys:String>
+  <sys:String x:Key="NavDevices" xml:space="preserve">장치</sys:String>
+  <sys:String x:Key="NavApps" xml:space="preserve">앱</sys:String>
+  <sys:String x:Key="NavDrivers" xml:space="preserve">드라이버 패키지</sys:String>
+  <sys:String x:Key="NavSettings" xml:space="preserve">설정</sys:String>
+  <sys:String x:Key="Rescan" xml:space="preserve">다시 검사</sys:String>
+  <sys:String x:Key="SelectAll" xml:space="preserve">모두 선택</sys:String>
+  <sys:String x:Key="SelectNone" xml:space="preserve">모두 해제</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">GhostDrivers.ini 의 제외 목록(예: 블루투스)은 건너뜁니다.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Windows 가 기억하지만 지금 연결돼 있지 않은 장치입니다. 장치 관리자에서 '숨김 장치 표시'를 켜면 흐리게 보입니다. 제거하면 등록 정보만 지워지고, 장치를 다시 연결하면 Windows 가 새로 인식합니다.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">드라이버 패키지 탭의 드라이버를 설치한 앱입니다. 연결된 장치가 쓰는 드라이버도 함께 설치한 앱은 나오지 않습니다.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">따로 설치된 드라이버(oem*.inf) 중 연결된 장치가 쓰지 않는 것입니다. Windows 기본 드라이버는 나오지 않습니다.</sys:String>
+  <sys:String x:Key="OldVersion" xml:space="preserve">옛 버전</sys:String>
+  <sys:String x:Key="OldVersionTip" xml:space="preserve">이 드라이버의 더 새 버전이 설치돼 있습니다.</sys:String>
+  <sys:String x:Key="DriverBlocked" xml:space="preserve">유령 장치가 사용 중 · 장치 탭에서 먼저 제거하세요</sys:String>
+  <sys:String x:Key="DriverApp" xml:space="preserve">설치 앱: {0}</sys:String>
+  <sys:String x:Key="DriverAppRemovableTip" xml:space="preserve">앱 탭에서 이 앱을 제거할 수 있습니다.</sys:String>
+  <sys:String x:Key="DriverAppSharedTip" xml:space="preserve">앱 탭에 없음: 이 앱은 연결된 장치가 쓰는 드라이버도 설치했습니다.</sys:String>
+  <sys:String x:Key="DriverNoUsers" xml:space="preserve">사용하는 장치 없음</sys:String>
+  <sys:String x:Key="DriverUsers" xml:space="preserve">유령 장치 {0}개가 사용</sys:String>
+  <sys:String x:Key="UsersMore" xml:space="preserve"> 외</sys:String>
+  <sys:String x:Key="AppUninstaller" xml:space="preserve">제거 프로그램 실행</sys:String>
+  <sys:String x:Key="AppDrivers" xml:space="preserve">설치한 드라이버: {0}</sys:String>
+  <sys:String x:Key="SettingsTitle" xml:space="preserve">설정</sys:String>
+  <sys:String x:Key="SectionGeneral" xml:space="preserve">일반</sys:String>
+  <sys:String x:Key="Language" xml:space="preserve">언어</sys:String>
+  <sys:String x:Key="LanguageDesc" xml:space="preserve">앱에 표시할 언어</sys:String>
+  <sys:String x:Key="SectionRemoval" xml:space="preserve">제거</sys:String>
+  <sys:String x:Key="RestorePoint" xml:space="preserve">제거 전에 복원 지점 만들기</sys:String>
+  <sys:String x:Key="RestorePointDesc" xml:space="preserve">시스템 복원으로 되돌릴 수 있습니다</sys:String>
+  <sys:String x:Key="RestorePointTip" xml:space="preserve">제거를 시작할 때 1분 정도 더 걸립니다.</sys:String>
+  <sys:String x:Key="WriteLog" xml:space="preserve">제거 내역 로그 남기기</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">GhostDrivers.exe 옆에 저장합니다</sys:String>
+  <sys:String x:Key="WriteLogTip" xml:space="preserve">파일 이름: GhostDrivers_날짜_시간.log</sys:String>
+  <sys:String x:Key="SectionAbout" xml:space="preserve">정보</sys:String>
+  <sys:String x:Key="Version" xml:space="preserve">버전 {0}</sys:String>
+  <sys:String x:Key="On" xml:space="preserve">켬</sys:String>
+  <sys:String x:Key="Off" xml:space="preserve">끔</sys:String>
+  <sys:String x:Key="Scanning" xml:space="preserve">장치를 검사하는 중…</sys:String>
+  <sys:String x:Key="NoGhosts" xml:space="preserve">유령 장치가 없습니다</sys:String>
+  <sys:String x:Key="ScanFailed" xml:space="preserve">검사 실패: {0}</sys:String>
+  <sys:String x:Key="DeviceSummary" xml:space="preserve">연결되지 않은 장치 {0}개를 찾았습니다</sys:String>
+  <sys:String x:Key="DriverSummary" xml:space="preserve">쓰지 않는 드라이버 {0}개</sys:String>
+  <sys:String x:Key="AppSummary" xml:space="preserve">이 드라이버를 설치한 앱 {0}개</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">지울 수 있는 드라이버가 없습니다.</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">이 드라이버를 설치한 앱이 없습니다.</sys:String>
+  <sys:String x:Key="GroupNoClass" xml:space="preserve">클래스 없음</sys:String>
+  <sys:String x:Key="GroupCount" xml:space="preserve">{0}개</sys:String>
+  <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}개</sys:String>
+  <sys:String x:Key="Selection" xml:space="preserve">{0}개 중 {1}개 선택됨</sys:String>
+  <sys:String x:Key="ActionNone" xml:space="preserve">선택한 항목 없음</sys:String>
+  <sys:String x:Key="ActionDevices" xml:space="preserve">장치 {0}개 제거</sys:String>
+  <sys:String x:Key="ActionApps" xml:space="preserve">앱 {0}개 제거</sys:String>
+  <sys:String x:Key="ActionDrivers" xml:space="preserve">드라이버 {0}개 제거</sys:String>
+  <sys:String x:Key="ConfirmTitle" xml:space="preserve">{0}할까요?</sys:String>
+  <sys:String x:Key="ConfirmDevices" xml:space="preserve">유령 장치 {0}개의 등록 정보를 삭제합니다.</sys:String>
+  <sys:String x:Key="ConfirmApps" xml:space="preserve">{1} 앱의 제거 프로그램을 실행합니다. 제거가 끝나지 않으면 강제로 정리할지 다시 묻습니다.</sys:String>
+  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">드라이버 패키지 {0}개를 드라이버 저장소에서 삭제합니다. 해당 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.</sys:String>
+  <sys:String x:Key="ConfirmIrreversible" xml:space="preserve">이 작업은 되돌릴 수 없습니다.</sys:String>
+  <sys:String x:Key="ConfirmRestorePoint" xml:space="preserve"> 시작 전에 복원 지점을 만듭니다.</sys:String>
+  <sys:String x:Key="Remove" xml:space="preserve">제거</sys:String>
+  <sys:String x:Key="Cancel" xml:space="preserve">취소</sys:String>
+  <sys:String x:Key="CreatingRestorePoint" xml:space="preserve">시스템 복원 지점을 만드는 중… (1분 정도 걸릴 수 있음)</sys:String>
+  <sys:String x:Key="ContinueWithoutRestorePoint" xml:space="preserve">{0}&#10;&#10;복원 지점 없이 계속할까요?</sys:String>
+  <sys:String x:Key="Cancelled" xml:space="preserve">취소했습니다.</sys:String>
+  <sys:String x:Key="RemovingDevice" xml:space="preserve">제거 중: {0}</sys:String>
+  <sys:String x:Key="RemovingApp" xml:space="preserve">앱 제거 중: {0}  (제거 창이 뜨면 진행해 주세요)</sys:String>
+  <sys:String x:Key="ForceCleaning" xml:space="preserve">강제 정리 중: {0}</sys:String>
+  <sys:String x:Key="DeletingDriver" xml:space="preserve">드라이버 삭제 중: {0}</sys:String>
+  <sys:String x:Key="StatusRemoved" xml:space="preserve">제거됨</sys:String>
+  <sys:String x:Key="StatusNotRemoved" xml:space="preserve">제거 안 됨</sys:String>
+  <sys:String x:Key="StatusForceCleaned" xml:space="preserve">강제 정리됨</sys:String>
+  <sys:String x:Key="StatusDeletedWithApp" xml:space="preserve">앱과 함께 삭제됨</sys:String>
+  <sys:String x:Key="StatusSkippedInUse" xml:space="preserve">장치가 남아 있어 건너뜀</sys:String>
+  <sys:String x:Key="StatusAlreadyDeleted" xml:space="preserve">이미 삭제됨</sys:String>
+  <sys:String x:Key="StatusDeleted" xml:space="preserve">삭제됨</sys:String>
+  <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">'{0}' 앱 제거가 끝나지 않았습니다.{1}&#10;&#10;강제로 정리할까요?&#10;· 이 앱의 폴더와 제거 프로그램 파일 삭제&#10;· 설치된 앱 목록에서 삭제&#10;· 이 앱이 설치한 드라이버 패키지 삭제&#10;&#10;되돌릴 수 없습니다.</sys:String>
+  <sys:String x:Key="Done" xml:space="preserve">완료 — {0}</sys:String>
+  <sys:String x:Key="DoneDevices" xml:space="preserve">장치 {0}개 제거</sys:String>
+  <sys:String x:Key="DoneApps" xml:space="preserve">앱 {0}개 제거</sys:String>
+  <sys:String x:Key="DoneDrivers" xml:space="preserve">드라이버 {0}개 삭제</sys:String>
+  <sys:String x:Key="DoneFailed" xml:space="preserve">, {0}개 실패</sys:String>
+  <sys:String x:Key="DoneLog" xml:space="preserve">   로그: {0}</sys:String>
+  <sys:String x:Key="ErrNowPresent" xml:space="preserve">지금 연결되어 있음</sys:String>
+  <sys:String x:Key="ErrNotFound" xml:space="preserve">찾을 수 없음</sys:String>
+  <sys:String x:Key="ErrAccessDenied" xml:space="preserve">권한 없음</sys:String>
+  <sys:String x:Key="ErrInUse" xml:space="preserve">다른 장치가 사용 중</sys:String>
+  <sys:String x:Key="ErrCode" xml:space="preserve">오류 0x{0}</sys:String>
+  <sys:String x:Key="ScanListFailed" xml:space="preserve">장치 목록을 가져오지 못했습니다. (Win32 오류 {0})</sys:String>
+  <sys:String x:Key="RestorePointFailedCode" xml:space="preserve">복원 지점 생성 실패 (코드 {0}). 시스템 보호가 꺼져 있을 수 있습니다.</sys:String>
+  <sys:String x:Key="RestorePointFailed" xml:space="preserve">복원 지점 생성 실패: {0}</sys:String>
+  <sys:String x:Key="MsiExitCode" xml:space="preserve">msiexec 종료 코드 {0}</sys:String>
+  <sys:String x:Key="UninstallNotFinished" xml:space="preserve">제거가 끝나지 않음</sys:String>
+  <sys:String x:Key="NoUninstallCommand" xml:space="preserve">제거 명령 없음</sys:String>
+  <sys:String x:Key="UninstallerMissing" xml:space="preserve">제거 프로그램 파일 없음</sys:String>
+  <sys:String x:Key="LogFolderKept" xml:space="preserve">폴더 유지(다른 앱과 공유): {0}</sys:String>
+  <sys:String x:Key="LogFolderDeleted" xml:space="preserve">폴더 삭제: {0}</sys:String>
+  <sys:String x:Key="LogFolderPartial" xml:space="preserve">폴더 일부 삭제 실패: {0} ({1})</sys:String>
+  <sys:String x:Key="LogAppEntryDeleted" xml:space="preserve">설치된 앱 목록에서 삭제: {0}</sys:String>
+  <sys:String x:Key="LogAppEntryFailed" xml:space="preserve">앱 목록 삭제 실패: {0}</sys:String>
+  <sys:String x:Key="ClassOther" xml:space="preserve">기타</sys:String>
+</ResourceDictionary>

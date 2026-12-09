@@ -35,6 +35,7 @@ namespace GhostDrivers
         static List<string> excludeClass = new List<string>();
         static List<string> excludeName = new List<string>();
         static string currentPage;
+        static string language = Loc.English;
 
         // ── 시작 ─────────────────────────────────────────
 
@@ -45,22 +46,24 @@ namespace GhostDrivers
             app.ShutdownMode = ShutdownMode.OnMainWindowClose;
             app.DispatcherUnhandledException += (s, e) =>
             {
-                MessageBox.Show(e.Exception.Message, "Ghost Drivers 오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(e.Exception.Message, Loc.T("AppErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
                 e.Handled = true;
             };
 
             LoadConfig();
+            Loc.Use(language, null);
             try
             {
                 window = LoadWindow();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("MainWindow.xaml 을 읽지 못했습니다.\n\n" + ex.Message,
+                MessageBox.Show(Loc.T("XamlLoadFailed", ex.Message),
                                 "Ghost Drivers", MessageBoxButton.OK, MessageBoxImage.Error);
                 return 1;
             }
             window.DataContext = model;
+            Loc.Use(language, window);
             Fluent.Attach(window);
             AppIcon.Attach(window, "TitleIcon", "AboutIcon");
             Wire();
@@ -104,7 +107,37 @@ namespace GhostDrivers
                     case "excludename": excludeName.AddRange(list); break;
                     case "restorepoint": model.RestorePoint = flag; break;
                     case "log": model.WriteLog = flag; break;
+                    case "language": language = value.ToLowerInvariant(); break;
                 }
+            }
+        }
+
+        // ini 의 한 값을 바꿔 저장 (없으면 끝에 추가). 주석과 다른 줄은 그대로 둠.
+        static void SaveConfigValue(string key, string value)
+        {
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GhostDrivers.ini");
+            try
+            {
+                List<string> lines = File.Exists(path)
+                    ? File.ReadAllLines(path, Encoding.UTF8).ToList()
+                    : new List<string>();
+
+                int index = lines.FindIndex(line =>
+                {
+                    string trimmed = line.Trim();
+                    int equalsAt = trimmed.IndexOf('=');
+                    return equalsAt > 0
+                        && trimmed.Substring(0, equalsAt).Trim().Equals(key, StringComparison.OrdinalIgnoreCase);
+                });
+
+                if (index >= 0) lines[index] = key + "=" + value;
+                else lines.Add(key + "=" + value);
+
+                File.WriteAllLines(path, lines, new UTF8Encoding(true));
+            }
+            catch
+            {
+                // 저장할 수 없는 폴더(예: 읽기 전용)여도 언어는 이번 실행 동안 바뀐 상태로 둠
             }
         }
 
@@ -150,11 +183,36 @@ namespace GhostDrivers
                 await RemoveSelected();
             };
 
+            WireLanguageBox();
+
             model.PropertyChanged += (s, e) =>
             {
                 if (e.PropertyName == "ContentState") UpdateStatePanel();
             };
             ShowPage(DevicesPage);
+        }
+
+        // 설정 › 언어: 목록을 채우고, 고르면 바로 바꾼 뒤 ini 에 저장
+        static void WireLanguageBox()
+        {
+            ComboBox box = Find<ComboBox>("LanguageBox");
+            foreach (string[] entry in Loc.Languages)
+            {
+                ComboBoxItem item = new ComboBoxItem();
+                item.Content = entry[1];
+                item.Tag = entry[0];
+                box.Items.Add(item);
+                if (entry[0] == Loc.Language) box.SelectedItem = item;
+            }
+
+            box.SelectionChanged += (s, e) =>
+            {
+                ComboBoxItem chosen = box.SelectedItem as ComboBoxItem;
+                if (chosen == null || (string)chosen.Tag == Loc.Language) return;
+                Loc.Use((string)chosen.Tag, window);
+                model.RefreshTexts();
+                SaveConfigValue("Language", Loc.Language);
+            };
         }
 
         // ── 화면 전환 ────────────────────────────────────
@@ -186,7 +244,7 @@ namespace GhostDrivers
         {
             model.IsBusy = true;
             model.ContentState = "Loading";
-            model.Summary = "장치를 검사하는 중…";
+            model.Summary = Loc.T("Scanning");
             model.StatusText = "";
             try
             {
@@ -196,7 +254,7 @@ namespace GhostDrivers
             }
             catch (Exception ex)
             {
-                model.Summary = "검사 실패: " + ex.Message;
+                model.Summary = Loc.T("ScanFailed", ex.Message);
             }
             finally
             {
@@ -217,19 +275,17 @@ namespace GhostDrivers
 
             List<string> lines = new List<string>();
             if (deviceCount > 0)
-                lines.Add("유령 장치 " + deviceCount + "개의 등록 정보를 삭제합니다.");
+                lines.Add(Loc.N("ConfirmDevices", deviceCount));
             if (appCount > 0)
             {
                 string appNames = string.Join(", ", model.Apps.Where(a => a.IsChecked && a.CanEdit).Select(a => a.Name));
-                lines.Add("앱 " + appCount + "개를 제거합니다: " + appNames +
-                          ". 앱의 제거 창이 뜰 수 있고, 제거가 안 되면 강제로 정리할지 다시 묻습니다.");
+                lines.Add(Loc.N("ConfirmApps", appCount, appNames));
             }
             if (driverCount > 0)
-                lines.Add("드라이버 패키지 " + driverCount + "개를 드라이버 저장소에서 삭제합니다. " +
-                          "해당 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.");
-            lines.Add("이 작업은 되돌릴 수 없습니다." + (model.RestorePoint ? " 시작 전에 복원 지점을 만듭니다." : ""));
+                lines.Add(Loc.N("ConfirmDrivers", driverCount));
+            lines.Add(Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : ""));
 
-            Find<TextBlock>("ConfirmTitle").Text = model.ActionText + "할까요?";
+            Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
             Find<TextBlock>("ConfirmMessage").Text = string.Join("\n\n", lines);
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Visible;
         }
@@ -293,11 +349,11 @@ namespace GhostDrivers
         // 복원 지점을 만들고, 실패하면 그래도 계속할지 묻는다. 그만두면 false.
         static async Task<bool> MakeRestorePoint()
         {
-            model.StatusText = "시스템 복원 지점을 만드는 중… (1분 정도 걸릴 수 있음)";
+            model.StatusText = Loc.T("CreatingRestorePoint");
             string error = await Task.Run(() => DeviceScanner.CreateRestorePoint());
-            if (error != null && !Confirm(error + "\n\n복원 지점 없이 계속할까요?"))
+            if (error != null && !Confirm(Loc.T("ContinueWithoutRestorePoint", error)))
             {
-                model.StatusText = "취소했습니다.";
+                model.StatusText = Loc.T("Cancelled");
                 return false;
             }
             return true;
@@ -307,13 +363,13 @@ namespace GhostDrivers
         {
             foreach (DeviceItem device in devices)
             {
-                model.StatusText = "제거 중: " + device.Name;
+                model.StatusText = Loc.T("RemovingDevice", device.Name);
                 string id = device.InstanceId;
                 int result = await Task.Run(() => DeviceScanner.Remove(id));
                 if (result == 0)
                 {
                     run.DevicesRemoved++;
-                    device.SetStatus("Removed", "제거됨");
+                    device.SetStatus("Removed", Loc.T("StatusRemoved"));
                     Log(run.Log, "REMOVED", device.Source.ClassName, device.Name, id, "");
                 }
                 else
@@ -332,7 +388,7 @@ namespace GhostDrivers
             foreach (AppItem item in apps)
             {
                 InstalledApp app = item.App;
-                model.StatusText = "앱 제거 중: " + app.Name + "  (제거 창이 뜨면 진행해 주세요)";
+                model.StatusText = Loc.T("RemovingApp", app.Name);
                 string detail = null;
                 bool uninstalled = await Task.Run(() => AppLinker.Uninstall(app, out detail));
                 Log(run.Log, uninstalled ? "APP_UNINSTALLED" : "APP_UNINSTALL_FAILED", "", app.Name, app.KeyPath, detail ?? "");
@@ -340,7 +396,7 @@ namespace GhostDrivers
                 if (uninstalled)
                 {
                     run.AppsRemoved++;
-                    item.SetStatus("Removed", "제거됨");
+                    item.SetStatus("Removed", Loc.T("StatusRemoved"));
                 }
                 else if (Confirm(ForceCleanQuestion(app, detail)))
                 {
@@ -349,7 +405,7 @@ namespace GhostDrivers
                 else
                 {
                     run.AppsFailed++;
-                    item.SetStatus("Failed", "제거 안 됨");
+                    item.SetStatus("Failed", Loc.T("StatusNotRemoved"));
                 }
 
                 MarkDriversGoneWithApp(run, item);
@@ -359,23 +415,18 @@ namespace GhostDrivers
 
         static string ForceCleanQuestion(InstalledApp app, string detail)
         {
-            return "'" + app.Name + "' 앱 제거가 끝나지 않았습니다." + (detail != null ? " (" + detail + ")" : "") +
-                   "\n\n강제로 정리할까요?" +
-                   "\n· 이 앱의 폴더와 제거 프로그램 파일 삭제" +
-                   "\n· 설치된 앱 목록에서 삭제" +
-                   "\n· 이 앱이 설치한 드라이버 패키지 삭제" +
-                   "\n\n되돌릴 수 없습니다.";
+            return Loc.T("ForceCleanQuestion", app.Name, detail != null ? " (" + detail + ")" : "");
         }
 
         static async Task ForceClean(Removal run, AppItem item)
         {
             InstalledApp app = item.App;
-            model.StatusText = "강제 정리 중: " + app.Name;
+            model.StatusText = Loc.T("ForceCleaning", app.Name);
             List<string> cleaned = await Task.Run(() => AppLinker.ForceClean(app));
             foreach (string entry in cleaned)
                 Log(run.Log, "APP_FORCE_CLEAN", "", app.Name, entry, "");
             run.AppsRemoved++;
-            item.SetStatus("Removed", "강제 정리됨");
+            item.SetStatus("Removed", Loc.T("StatusForceCleaned"));
 
             // 강제 정리했다면 그 앱의 드라이버도 함께 지운다
             foreach (DriverItem driver in item.Drivers)
@@ -395,7 +446,7 @@ namespace GhostDrivers
             {
                 if (!driver.CanEdit || InfExists(run, driver.InfName)) continue;
 
-                driver.SetStatus("Removed", "앱과 함께 삭제됨");
+                driver.SetStatus("Removed", Loc.T("StatusDeletedWithApp"));
                 Log(run.Log, "DRIVER_DELETED_WITH_APP", "", driver.Provider ?? "", driver.InfName, "");
                 if (run.Drivers.Remove(driver)) run.Total--;
                 run.DriversDeleted++;
@@ -410,7 +461,7 @@ namespace GhostDrivers
                 if (driver.Users.Any(u => u.Status != "Removed"))
                 {
                     run.DriversFailed++;
-                    driver.SetStatus("Failed", "장치가 남아 있어 건너뜀");
+                    driver.SetStatus("Failed", Loc.T("StatusSkippedInUse"));
                     StepProgress(run);
                     continue;
                 }
@@ -419,17 +470,17 @@ namespace GhostDrivers
                 if (!InfExists(run, inf))
                 {
                     run.DriversDeleted++;
-                    driver.SetStatus("Removed", "이미 삭제됨");
+                    driver.SetStatus("Removed", Loc.T("StatusAlreadyDeleted"));
                     StepProgress(run);
                     continue;
                 }
 
-                model.StatusText = "드라이버 삭제 중: " + driver.InfName;
+                model.StatusText = Loc.T("DeletingDriver", driver.InfName);
                 int result = await Task.Run(() => DeviceScanner.DeleteDriverPackage(inf));
                 if (result == 0)
                 {
                     run.DriversDeleted++;
-                    driver.SetStatus("Removed", "삭제됨");
+                    driver.SetStatus("Removed", Loc.T("StatusDeleted"));
                     string infLabel = inf + (driver.OriginalInf != null ? " (" + driver.OriginalInf + ")" : "");
                     Log(run.Log, "DRIVER_DELETED", "", driver.Provider ?? "", infLabel, "");
                 }
@@ -448,21 +499,21 @@ namespace GhostDrivers
         {
             List<string> parts = new List<string>();
             if (deviceCount > 0)
-                parts.Add("장치 " + run.DevicesRemoved + "개 제거" + FailedSuffix(run.DevicesFailed));
+                parts.Add(Loc.N("DoneDevices", run.DevicesRemoved) + FailedSuffix(run.DevicesFailed));
             if (appCount > 0)
-                parts.Add("앱 " + run.AppsRemoved + "개 제거" + FailedSuffix(run.AppsFailed));
+                parts.Add(Loc.N("DoneApps", run.AppsRemoved) + FailedSuffix(run.AppsFailed));
             if (run.DriversDeleted + run.DriversFailed > 0)
-                parts.Add("드라이버 " + run.DriversDeleted + "개 삭제" + FailedSuffix(run.DriversFailed));
+                parts.Add(Loc.N("DoneDrivers", run.DriversDeleted) + FailedSuffix(run.DriversFailed));
 
-            string summary = "완료 — " + string.Join(" · ", parts);
+            string summary = Loc.T("Done", string.Join(" · ", parts));
             if (run.Log != null)
-                summary += "   로그: " + Path.GetFileName(((FileStream)run.Log.BaseStream).Name);
+                summary += Loc.T("DoneLog", Path.GetFileName(((FileStream)run.Log.BaseStream).Name));
             return summary;
         }
 
         static string FailedSuffix(int failed)
         {
-            return failed > 0 ? ", " + failed + "개 실패" : "";
+            return failed > 0 ? Loc.T("DoneFailed", failed) : "";
         }
 
         static void StepProgress(Removal run)
@@ -516,7 +567,7 @@ namespace GhostDrivers
         {
             T element = window.FindName(name) as T;
             if (element == null)
-                throw new InvalidOperationException("MainWindow.xaml 에 x:Name=\"" + name + "\" 요소가 없습니다.");
+                throw new InvalidOperationException("MainWindow.xaml has no element with x:Name=\"" + name + "\".");
             return element;
         }
 
@@ -603,9 +654,9 @@ namespace GhostDrivers
                 {
                     bool failed = index % 3 == 2;
                     index++;
-                    device.SetStatus(failed ? "Failed" : "Removed", failed ? "다른 장치가 사용 중" : "제거됨");
+                    device.SetStatus(failed ? "Failed" : "Removed", failed ? Loc.T("ErrInUse") : Loc.T("StatusRemoved"));
                 }
-                model.StatusText = "완료 — 장치 4개 제거, 2개 실패   로그: GhostDrivers_20261209_120000.log";
+                model.StatusText = Loc.T("Done", Loc.N("DoneDevices", 4) + Loc.T("DoneFailed", 2)) + Loc.T("DoneLog", "GhostDrivers_20261209_120000.log");
             }
         }
 

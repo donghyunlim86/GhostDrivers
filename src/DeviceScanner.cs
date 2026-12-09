@@ -72,7 +72,7 @@ namespace GhostDrivers
             if (deviceSet == Native.INVALID_HANDLE_VALUE)
             {
                 throw new InvalidOperationException(
-                    "장치 목록을 가져오지 못했습니다. (Win32 오류 " + Marshal.GetLastWin32Error() + ")");
+                    Loc.T("ScanListFailed", Marshal.GetLastWin32Error()));
             }
 
             try
@@ -345,22 +345,22 @@ namespace GhostDrivers
                     uint returnCode = Convert.ToUInt32(returned);
                     return returnCode == 0
                         ? null
-                        : "복원 지점 생성 실패 (코드 " + returnCode + "). 시스템 보호가 꺼져 있을 수 있습니다.";
+                        : Loc.T("RestorePointFailedCode", returnCode);
                 }
             }
             catch (Exception ex)
             {
-                return "복원 지점 생성 실패: " + ex.Message;
+                return Loc.T("RestorePointFailed", ex.Message);
             }
         }
 
         public static string DescribeError(int code)
         {
-            if (code == ERROR_NOW_PRESENT) return "지금 연결되어 있음";
-            if (code == ERROR_NOT_FOUND) return "찾을 수 없음";
-            if (code == 5) return "권한 없음";
-            if (code == unchecked((int)0xE000023D)) return "다른 장치가 사용 중";   // ERROR_INF_IN_USE_BY_DEVICES
-            return "오류 0x" + code.ToString("X");
+            if (code == ERROR_NOW_PRESENT) return Loc.T("ErrNowPresent");
+            if (code == ERROR_NOT_FOUND) return Loc.T("ErrNotFound");
+            if (code == 5) return Loc.T("ErrAccessDenied");
+            if (code == unchecked((int)0xE000023D)) return Loc.T("ErrInUse");   // ERROR_INF_IN_USE_BY_DEVICES
+            return Loc.T("ErrCode", code.ToString("X"));
         }
 
         // ── INF 파일과 드라이버 저장소 ───────────────────

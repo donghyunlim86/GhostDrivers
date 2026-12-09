@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- English and Korean interface, English by default. Pick the language in Settings; it's saved to `GhostDrivers.ini`
+- Less text on screen: long notes moved into info (ⓘ) tooltips or next to the item they're about
+- Settings: new Language option
 - Nothing is selected at start (old versions are no longer pre-selected)
 - **Remove** only acts on the tab you're looking at; clean up one tab at a time
 - A driver used by a ghost device can be deleted only after that device is removed

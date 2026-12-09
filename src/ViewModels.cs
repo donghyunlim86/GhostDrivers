@@ -15,6 +15,12 @@ namespace GhostDrivers
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
+        // 모든 바인딩을 다시 읽게 함 (언어를 바꿨을 때)
+        public void RefreshAll()
+        {
+            Raise("");
+        }
+
         protected void Raise(params string[] names)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -115,13 +121,13 @@ namespace GhostDrivers
         bool isExpanded = true;
 
         public string ClassName { get; set; }
-        public string DisplayName { get; set; }
+        public string DisplayName { get { return ClassCatalog.DisplayName(ClassName); } }
         public string Glyph { get; set; }
         public List<DeviceItem> Devices { get; set; }
 
         public string Description
         {
-            get { return string.IsNullOrEmpty(ClassName) ? "클래스 없음" : ClassName; }
+            get { return string.IsNullOrEmpty(ClassName) ? Loc.T("GroupNoClass") : ClassName; }
         }
 
         public string CountText
@@ -129,8 +135,8 @@ namespace GhostDrivers
             get
             {
                 int selected = CountChecked();
-                if (selected == Devices.Count) return Devices.Count + "개";
-                return selected + " / " + Devices.Count + "개";
+                if (selected == Devices.Count) return Loc.T("GroupCount", Devices.Count);
+                return Loc.T("GroupCountPartial", selected, Devices.Count);
             }
         }
 
@@ -208,10 +214,17 @@ namespace GhostDrivers
             get
             {
                 if (App == null) return null;
-                string note = AppShared
-                    ? "  ·  연결된 장치가 쓰는 드라이버도 설치한 앱이라 앱 탭에 나오지 않음"
-                    : "  ·  앱 탭에서 함께 제거 가능";
-                return "설치 앱: " + App.Name + note;
+                return Loc.T("DriverApp", App.Name);
+            }
+        }
+
+        // 설치 앱 줄에 마우스를 올리면 나오는 설명
+        public string AppNote
+        {
+            get
+            {
+                if (App == null) return null;
+                return Loc.T(AppShared ? "DriverAppSharedTip" : "DriverAppRemovableTip");
             }
         }
 
@@ -225,7 +238,7 @@ namespace GhostDrivers
                 if (Provider != null) parts.Add(Provider);
                 if (ClassDisplay != null) parts.Add(ClassDisplay);
                 if (Version != null) parts.Add("v" + Version);
-                parts.Add(Users.Count == 0 ? "사용하는 장치 없음" : "유령 장치 " + Users.Count + "개가 사용");
+                parts.Add(Users.Count == 0 ? Loc.T("DriverNoUsers") : Loc.N("DriverUsers", Users.Count));
                 return string.Join("  ·  ", parts);
             }
         }
@@ -236,7 +249,7 @@ namespace GhostDrivers
             get
             {
                 List<string> names = Users.Select(u => u.Name).Distinct().ToList();
-                return string.Join(", ", names.Take(4)) + (names.Count > 4 ? " 외" : "");
+                return string.Join(", ", names.Take(4)) + (names.Count > 4 ? Loc.T("UsersMore") : "");
             }
         }
 
@@ -315,14 +328,14 @@ namespace GhostDrivers
                 List<string> parts = new List<string>();
                 if (App.Publisher != null) parts.Add(App.Publisher);
                 if (App.Version != null) parts.Add("v" + App.Version);
-                parts.Add(App.MsiProductCode != null ? "Windows Installer" : "제거 프로그램 실행");
+                parts.Add(App.MsiProductCode != null ? "Windows Installer" : Loc.T("AppUninstaller"));
                 return string.Join("  ·  ", parts);
             }
         }
 
         public string DriversText
         {
-            get { return "설치한 드라이버: " + string.Join(", ", Drivers.Select(d => InfWithOriginal(d))); }
+            get { return Loc.T("AppDrivers", string.Join(", ", Drivers.Select(d => InfWithOriginal(d)))); }
         }
 
         public bool IsChecked
@@ -389,7 +402,7 @@ namespace GhostDrivers
             Groups = new ObservableCollection<GroupItem>();
             Drivers = new ObservableCollection<DriverItem>();
             Apps = new ObservableCollection<AppItem>();
-            summary = "장치를 검사하는 중…";
+            summary = "";
         }
 
         // ── 목록 ─────────────────────────────────────────
@@ -439,7 +452,7 @@ namespace GhostDrivers
 
         public string AppVersion
         {
-            get { return "버전 " + typeof(MainModel).Assembly.GetName().Version.ToString(3); }
+            get { return Loc.T("Version", typeof(MainModel).Assembly.GetName().Version.ToString(3)); }
         }
 
         // ── 설정 ─────────────────────────────────────────
@@ -450,7 +463,7 @@ namespace GhostDrivers
             set { Set(ref restorePoint, value, "RestorePoint", "RestorePointText"); }
         }
 
-        public string RestorePointText { get { return restorePoint ? "켬" : "끔"; } }
+        public string RestorePointText { get { return Loc.T(restorePoint ? "On" : "Off"); } }
 
         public bool WriteLog
         {
@@ -458,7 +471,7 @@ namespace GhostDrivers
             set { Set(ref writeLog, value, "WriteLog", "WriteLogText"); }
         }
 
-        public string WriteLogText { get { return writeLog ? "켬" : "끔"; } }
+        public string WriteLogText { get { return Loc.T(writeLog ? "On" : "Off"); } }
 
         // ── 개수와 안내 문구 ─────────────────────────────
 
@@ -468,12 +481,12 @@ namespace GhostDrivers
 
         public string DriverSummary
         {
-            get { return "연결된 장치가 쓰지 않는 별도 설치 드라이버 " + Drivers.Count + "개"; }
+            get { return Loc.N("DriverSummary", Drivers.Count); }
         }
 
         public string AppSummary
         {
-            get { return "지울 수 있는 드라이버를 설치한 앱 " + Apps.Count + "개"; }
+            get { return Loc.N("AppSummary", Apps.Count); }
         }
 
         // 검사가 끝났는데 비어 있을 때만 보이는 문구
@@ -482,7 +495,7 @@ namespace GhostDrivers
             get
             {
                 if (Drivers.Count != 0 || contentState == "Loading") return null;
-                return "지울 수 있는 별도 설치 드라이버(oem*.inf)가 없습니다.";
+                return Loc.T("DriversEmpty");
             }
         }
 
@@ -491,7 +504,7 @@ namespace GhostDrivers
             get
             {
                 if (Apps.Count != 0 || contentState == "Loading") return null;
-                return "드라이버를 설치한 앱을 찾지 못했습니다.";
+                return Loc.T("AppsEmpty");
             }
         }
 
@@ -540,10 +553,10 @@ namespace GhostDrivers
         {
             get
             {
-                if (PendingDeviceCount > 0) return "장치 " + PendingDeviceCount + "개 제거";
-                if (PendingAppCount > 0) return "앱 " + PendingAppCount + "개 제거";
-                if (PendingDriverCount > 0) return "드라이버 " + PendingDriverCount + "개 제거";
-                return "선택한 항목 없음";
+                if (PendingDeviceCount > 0) return Loc.N("ActionDevices", PendingDeviceCount);
+                if (PendingAppCount > 0) return Loc.N("ActionApps", PendingAppCount);
+                if (PendingDriverCount > 0) return Loc.N("ActionDrivers", PendingDriverCount);
+                return Loc.T("ActionNone");
             }
         }
 
@@ -587,6 +600,17 @@ namespace GhostDrivers
             OnSelectionChanged();
         }
 
+        // 언어를 바꾼 뒤: 코드에서 만든 글자를 새 언어로 다시 그림
+        public void RefreshTexts()
+        {
+            if (contentState == "List" || contentState == "Empty")
+                Summary = Loc.N("DeviceSummary", AllDevices.Count);
+            RefreshAll();
+            foreach (GroupItem group in Groups) group.RefreshAll();
+            foreach (DriverItem driver in Drivers) driver.RefreshAll();
+            foreach (AppItem app in Apps) app.RefreshAll();
+        }
+
         public void RaiseAll()
         {
             Raise("ActionText", "CanRemove", "Summary");
@@ -606,7 +630,7 @@ namespace GhostDrivers
             LoadApps();
 
             ContentState = AllDevices.Count == 0 ? "Empty" : "List";
-            Summary = result.Total + "개 장치 중 연결되지 않은 유령 장치 " + AllDevices.Count + "개를 찾았습니다.";
+            Summary = Loc.N("DeviceSummary", AllDevices.Count);
             Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary");
             OnSelectionChanged();
         }
@@ -623,7 +647,6 @@ namespace GhostDrivers
                 GroupItem group = new GroupItem();
                 group.Owner = this;
                 group.ClassName = classDevices.Key;
-                group.DisplayName = ClassCatalog.DisplayName(classDevices.Key);
                 group.Glyph = ClassCatalog.Glyph(classDevices.Key);
                 group.Devices = new List<DeviceItem>();
 
@@ -746,7 +769,7 @@ namespace GhostDrivers
 
         static string SelectionText(int total, int selected)
         {
-            return total == 0 ? "" : total + "개 중 " + selected + "개 선택됨";
+            return total == 0 ? "" : Loc.T("Selection", total, selected);
         }
 
         static bool ContainsText(string source, string text)

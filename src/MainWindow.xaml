@@ -208,6 +208,110 @@
       </Setter>
     </Style>
 
+    <!-- ── 툴팁 (Fluent: 모서리 4, 여백 9·6·9·8, 최대 폭 320) ──────────── -->
+    <Style TargetType="ToolTip">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource BodyFont}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="HasDropShadow" Value="False"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="16"/></DataTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToolTip">
+            <Border Margin="0,0,8,8" MaxWidth="320" Padding="9,6,9,8" CornerRadius="4" BorderThickness="1"
+                    Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}">
+              <Border.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="2" Direction="270" Opacity="0.14"/></Border.Effect>
+              <ContentPresenter/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- 정보 아이콘 ⓘ: 마우스를 올리면 설명이 뜸 (ToolTip 에 설명 글자) -->
+    <Style x:Key="InfoTip" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+      <Setter Property="Text" Value="&#xE946;"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+      <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/></Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- ── 콤보 상자 (Fluent: 높이 32, 모서리 4, 목록 모서리 8) ──────────── -->
+    <Style x:Key="FluentComboBoxItem" TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+      <Setter Property="Padding" Value="11,7,11,8"/>
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Grid>
+              <Border x:Name="Back" CornerRadius="4" Background="Transparent"/>
+              <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" HorizontalAlignment="Left"
+                      Background="{DynamicResource AccentFillColorDefaultBrush}" Visibility="Collapsed"/>
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="FluentComboBox" TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+      <Setter Property="MinWidth" Value="160"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="ItemContainerStyle" Value="{StaticResource FluentComboBoxItem}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Box" CornerRadius="{DynamicResource ControlCornerRadius}" BorderThickness="1"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+                      <TextBlock Text="&#xE70D;" FontFamily="{DynamicResource SymbolFont}" FontSize="12" Margin="0,0,11,0"
+                                 HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/></Trigger>
+                      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter IsHitTestVisible="False" Margin="11,0,36,1" VerticalAlignment="Center"
+                                Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+              <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                <Border MinWidth="{TemplateBinding ActualWidth}" Margin="0,0,12,12" Padding="4,2" CornerRadius="{DynamicResource OverlayCornerRadius}" BorderThickness="1"
+                        Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}">
+                  <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.16"/></Border.Effect>
+                  <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- ── 창 조절 버튼 (46×48, 글리프 10) ──────────── -->
     <Style x:Key="CaptionButton" TargetType="Button">
       <Setter Property="Width" Value="46"/>
@@ -267,7 +371,7 @@
                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <TextBlock x:Name="Placeholder" Text="장치, 드라이버 검색" Margin="11,0,0,1" VerticalAlignment="Center"
+                <TextBlock x:Name="Placeholder" Text="{DynamicResource SearchPlaceholder}" Margin="11,0,0,1" VerticalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" IsHitTestVisible="False"/>
                 <ScrollViewer x:Name="PART_ContentHost" Margin="8,0,0,1" VerticalAlignment="Center" Focusable="False"
                               HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
@@ -473,25 +577,25 @@
       <!-- ── 탐색 창 (설정은 아래쪽에 고정) ──────────── -->
       <DockPanel Margin="0,4,0,8" LastChildFill="False">
         <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource NavItem}">
-          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}"/><TextBlock Text="설정" Margin="16,0,0,1"/></StackPanel>
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavSettings}" Margin="16,0,0,1"/></StackPanel>
         </RadioButton>
         <StackPanel DockPanel.Dock="Top">
           <RadioButton x:Name="NavDevices" Style="{StaticResource NavItem}" IsChecked="True">
             <DockPanel>
               <TextBlock DockPanel.Dock="Right" Text="{Binding DeviceCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
-              <TextBlock Text="&#xE772;" Style="{StaticResource Icon}"/><TextBlock Text="장치" Margin="16,0,0,1"/>
+              <TextBlock Text="&#xE772;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavDevices}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
           <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}">
             <DockPanel>
               <TextBlock DockPanel.Dock="Right" Text="{Binding AppCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
-              <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}"/><TextBlock Text="앱" Margin="16,0,0,1"/>
+              <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavApps}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
           <RadioButton x:Name="NavDrivers" Style="{StaticResource NavItem}">
             <DockPanel>
               <TextBlock DockPanel.Dock="Right" Text="{Binding DriverCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
-              <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}"/><TextBlock Text="드라이버 패키지" Margin="16,0,0,1"/>
+              <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavDrivers}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
         </StackPanel>
@@ -512,23 +616,26 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel>
-                <TextBlock Text="장치" Style="{StaticResource TitleText}"/>
+                <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource TitleText}"/>
+                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DevicesInfo}" Margin="10,6,0,0"/>
+              </StackPanel>
                 <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
               </StackPanel>
               <Button x:Name="RescanButton" Grid.Column="1" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Top" Margin="0,4,0,0">
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
-                  <TextBlock Text="다시 검사" Margin="8,0,0,0"/>
+                  <TextBlock Text="{DynamicResource Rescan}" Margin="8,0,0,0"/>
                 </StackPanel>
               </Button>
             </Grid>
             <Grid Grid.Row="1" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
-                <Button x:Name="DevSelectAll" Style="{StaticResource SubtleButton}">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="모두 선택" Margin="8,0,0,0"/></StackPanel>
+                <Button x:Name="DevSelectAll" Style="{StaticResource SubtleButton}" ToolTip="{DynamicResource SelectAllExcludedTip}">
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectAll}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
                 <Button x:Name="DevSelectNone" Style="{StaticResource SubtleButton}" Margin="4,0,0,0">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="모두 해제" Margin="8,0,0,0"/></StackPanel>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
               <TextBlock Text="{Binding DeviceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -653,33 +760,19 @@
           <Grid x:Name="AppsPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <StackPanel>
-              <TextBlock Text="앱" Style="{StaticResource TitleText}"/>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}"/>
+                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource AppsInfo}" Margin="10,6,0,0"/>
+              </StackPanel>
               <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
             </StackPanel>
-
-            <!-- InfoBar (안내) -->
-            <Border Grid.Row="1" Margin="0,20,0,0" CornerRadius="{DynamicResource ControlCornerRadius}" BorderThickness="1"
-                    Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Padding="16,14">
-              <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                <Grid Width="16" Height="16" VerticalAlignment="Top" Margin="0,2,14,0">
-                  <TextBlock Text="&#xF136;" Style="{StaticResource Icon}" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
-                  <TextBlock Text="&#xF13F;" Style="{StaticResource Icon}" Foreground="{DynamicResource TextFillColorInverseBrush}"/>
-                </Grid>
-                <TextBlock Grid.Column="1" TextWrapping="Wrap" LineHeight="20">
-                  <Run FontWeight="SemiBold">드라이버 패키지 탭의 드라이버를 설치한 앱입니다.</Run>
-                  <Run>앱의 제거 프로그램을 실행하며, 제거 창이 뜨면 직접 진행하면 됩니다. 제거가 안 되면 앱 폴더·제거 프로그램을 지우고 설치된 앱 목록에서 뺄지 다시 묻습니다. 연결된 장치가 쓰는 드라이버도 설치한 앱은 나오지 않습니다.</Run>
-                </TextBlock>
-              </Grid>
-            </Border>
-
-            <Grid Grid.Row="2" Margin="0,16,0,8" IsEnabled="{Binding IsIdle}">
+            <Grid Grid.Row="2" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
                 <Button x:Name="AppSelectAll" Style="{StaticResource SubtleButton}">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="모두 선택" Margin="8,0,0,0"/></StackPanel>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectAll}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
                 <Button x:Name="AppSelectNone" Style="{StaticResource SubtleButton}" Margin="4,0,0,0">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="모두 해제" Margin="8,0,0,0"/></StackPanel>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
               <TextBlock Text="{Binding AppSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -736,33 +829,19 @@
           <Grid x:Name="DriversPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <StackPanel>
-              <TextBlock Text="드라이버 패키지" Style="{StaticResource TitleText}"/>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}"/>
+                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DriversInfo}" Margin="10,6,0,0"/>
+              </StackPanel>
               <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
             </StackPanel>
-
-            <!-- InfoBar (주의) -->
-            <Border Grid.Row="1" Margin="0,20,0,0" CornerRadius="{DynamicResource ControlCornerRadius}" BorderThickness="1"
-                    Background="{DynamicResource SystemFillColorCautionBackgroundBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Padding="16,14">
-              <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                <Grid Width="16" Height="16" VerticalAlignment="Top" Margin="0,2,14,0">
-                  <TextBlock Text="&#xF136;" Style="{StaticResource Icon}" Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
-                  <TextBlock Text="&#xF13C;" Style="{StaticResource Icon}" Foreground="{DynamicResource TextFillColorInverseBrush}"/>
-                </Grid>
-                <TextBlock Grid.Column="1" TextWrapping="Wrap" LineHeight="20">
-                  <Run FontWeight="SemiBold">따로 설치된 드라이버(oem*.inf) 중 지금 연결된 장치가 쓰지 않는 것입니다.</Run>
-                  <Run>유령 장치가 쓰던 것과 아무 장치도 쓰지 않고 남아 있는 것이 함께 나옵니다. Windows 기본 드라이버와 연결된 장치가 쓰는 드라이버는 나오지 않습니다. 유령 장치가 쓰는 드라이버는 장치 탭에서 그 장치를 먼저 제거해야 삭제할 수 있습니다. '옛 버전' 표시는 더 새 버전이 설치돼 있다는 뜻입니다. 앱으로 설치된 드라이버는 설치 앱을 함께 표시하며, 앱 제거는 앱 탭에서 합니다. 삭제한 뒤 그 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.</Run>
-                </TextBlock>
-              </Grid>
-            </Border>
-
-            <Grid Grid.Row="2" Margin="0,16,0,8" IsEnabled="{Binding IsIdle}">
+            <Grid Grid.Row="2" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
                 <Button x:Name="DrvSelectAll" Style="{StaticResource SubtleButton}">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="모두 선택" Margin="8,0,0,0"/></StackPanel>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B3;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectAll}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
                 <Button x:Name="DrvSelectNone" Style="{StaticResource SubtleButton}" Margin="4,0,0,0">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="모두 해제" Margin="8,0,0,0"/></StackPanel>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
               <TextBlock Text="{Binding DriverSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -782,19 +861,19 @@
                               <TextBlock Text="{Binding InfName}" FontFamily="{DynamicResource MonoFont}" Style="{StaticResource BodyStrongText}"/>
                               <TextBlock Text="{Binding OriginalLabel}" FontFamily="{DynamicResource MonoFont}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="6,0,0,0"/>
                               <!-- 옛 버전 표시 -->
-                              <Border Visibility="{Binding OldVersionVisibility}" Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}"
+                              <Border Visibility="{Binding OldVersionVisibility}" ToolTip="{DynamicResource OldVersionTip}" Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}"
                                       CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="옛 버전" Style="{StaticResource CaptionText}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource OldVersion}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                               </Border>
                             </StackPanel>
                             <TextBlock Text="{Binding Detail}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding AppVisibility}" Margin="0,2,0,0">
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding AppVisibility}" ToolTip="{Binding AppNote}" Background="Transparent" Margin="0,2,0,0">
                               <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
                               <TextBlock Text="{Binding AppText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                             <TextBlock Text="{Binding UsersText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis"/>
                             <TextBlock Visibility="{Binding BlockedVisibility}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,2,0,0"
-                                       Text="이 드라이버를 쓰는 유령 장치가 남아 있습니다. 장치 탭에서 먼저 제거하세요."/>
+                                       Text="{DynamicResource DriverBlocked}"/>
                           </StackPanel>
                           <Border x:Name="Pill" Grid.Column="1" Style="{StaticResource StatusPill}">
                             <StackPanel Orientation="Horizontal">
@@ -831,15 +910,32 @@
           <!-- ── 설정 페이지 ──────────── -->
           <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="40,32,40,24" MaxWidth="1000" HorizontalAlignment="Stretch">
-              <TextBlock Text="설정" Style="{StaticResource TitleText}" Margin="0,0,0,24"/>
-              <TextBlock Text="제거" Style="{StaticResource BodyStrongText}" Margin="1,0,0,8"/>
+              <TextBlock Text="{DynamicResource SettingsTitle}" Style="{StaticResource TitleText}" Margin="0,0,0,24"/>
+
+              <TextBlock Text="{DynamicResource SectionGeneral}" Style="{StaticResource BodyStrongText}" Margin="1,0,0,8"/>
+              <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="&#xF2B7;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{DynamicResource Language}"/>
+                    <TextBlock Text="{DynamicResource LanguageDesc}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <ComboBox x:Name="LanguageBox" Grid.Column="2" Style="{StaticResource FluentComboBox}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                </Grid>
+              </Border>
+
+              <TextBlock Text="{DynamicResource SectionRemoval}" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
               <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
-                    <TextBlock Text="제거 전에 복원 지점 만들기"/>
-                    <TextBlock Text="문제가 생기면 시스템 복원으로 되돌릴 수 있습니다. 시작할 때 1분 정도 더 걸립니다." Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{DynamicResource RestorePoint}"/>
+                      <TextBlock Style="{StaticResource InfoTip}" FontSize="12" ToolTip="{DynamicResource RestorePointTip}" Margin="6,1,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{DynamicResource RestorePointDesc}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
                   </StackPanel>
                   <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding RestorePoint, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"
                             Content="{Binding RestorePointText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
@@ -850,14 +946,18 @@
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <TextBlock Text="&#xE9F9;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
-                    <TextBlock Text="제거 내역 로그 남기기"/>
-                    <TextBlock Text="GhostDrivers.exe 옆에 GhostDrivers_날짜_시간.log 파일로 저장합니다." Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{DynamicResource WriteLog}"/>
+                      <TextBlock Style="{StaticResource InfoTip}" FontSize="12" ToolTip="{DynamicResource WriteLogTip}" Margin="6,1,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{DynamicResource WriteLogDesc}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
                   </StackPanel>
                   <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding WriteLog, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"
                             Content="{Binding WriteLogText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 </Grid>
               </Border>
-              <TextBlock Text="정보" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
+
+              <TextBlock Text="{DynamicResource SectionAbout}" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
               <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -868,8 +968,6 @@
                   </StackPanel>
                 </Grid>
               </Border>
-              <TextBlock Style="{StaticResource CaptionText}" Margin="1,12,0,0" TextWrapping="Wrap"
-                         Text="'모두 선택' 에서 빼 둘 장치 종류·이름은 GhostDrivers.ini 에서 정할 수 있습니다."/>
             </StackPanel>
           </ScrollViewer>
 
@@ -920,9 +1018,9 @@
               <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center">
                 <TextBlock.Style>
                   <Style TargetType="TextBlock" BasedOn="{StaticResource SubtitleText}">
-                    <Setter Property="Text" Value="장치를 검사하는 중…"/>
+                    <Setter Property="Text" Value="{DynamicResource Scanning}"/>
                     <Style.Triggers>
-                      <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Text" Value="유령 장치가 없습니다"/></DataTrigger>
+                      <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Text" Value="{DynamicResource NoGhosts}"/></DataTrigger>
                     </Style.Triggers>
                   </Style>
                 </TextBlock.Style>
@@ -966,8 +1064,8 @@
           <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="24">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Button x:Name="ConfirmOk" Style="{StaticResource AccentButton}" Content="제거"/>
-              <Button x:Name="ConfirmCancel" Grid.Column="2" Style="{StaticResource FluentButton}" Content="취소"/>
+              <Button x:Name="ConfirmOk" Style="{StaticResource AccentButton}" Content="{DynamicResource Remove}"/>
+              <Button x:Name="ConfirmCancel" Grid.Column="2" Style="{StaticResource FluentButton}" Content="{DynamicResource Cancel}"/>
             </Grid>
           </Border>
         </StackPanel>

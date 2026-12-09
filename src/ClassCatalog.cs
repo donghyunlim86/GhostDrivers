@@ -1,4 +1,4 @@
-﻿// 장치 종류(클래스)마다 화면에 보여줄 한글 이름과 아이콘을 정해 두는 표입니다.
+﻿// 장치 종류(클래스)마다 화면에 보여줄 이름(영어·한국어)과 아이콘을 정해 두는 표입니다.
 // 자유롭게 추가/수정하세요. 표에 없는 클래스는 영문 이름 그대로, 기본 아이콘으로 표시됩니다.
 // 아이콘은 Segoe Fluent Icons 글리프 코드입니다. (https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font)
 using System;
@@ -14,41 +14,41 @@ namespace GhostDrivers
 
         static readonly Dictionary<string, string[]> map = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
-            //  클래스               한글 이름                 아이콘
-            { "AudioEndpoint",      new[] { "오디오 입출력",          "" } },
-            { "AudioProcessingObject", new[] { "오디오 효과",         "" } },
-            { "MEDIA",              new[] { "사운드·비디오 컨트롤러", "" } },
-            { "MidiEndpoint",       new[] { "MIDI",                   "" } },
-            { "Bluetooth",          new[] { "블루투스",               "" } },
-            { "CDROM",              new[] { "CD/DVD 드라이브",        "" } },
-            { "Camera",             new[] { "카메라",                 "" } },
-            { "Image",              new[] { "이미징 장치",            "" } },
-            { "Computer",           new[] { "컴퓨터",                 "" } },
-            { "DigitalMediaDevices",new[] { "디지털 미디어 장치",     "" } },
-            { "DiskDrive",          new[] { "디스크 드라이브",        "" } },
-            { "Display",            new[] { "디스플레이 어댑터",      "" } },
-            { "Firmware",           new[] { "펌웨어",                 "" } },
-            { "HDC",                new[] { "저장소 컨트롤러",        "" } },
-            { "SCSIAdapter",        new[] { "저장소 컨트롤러",        "" } },
-            { "HIDClass",           new[] { "휴먼 인터페이스 장치",   "" } },
-            { "Keyboard",           new[] { "키보드",                 "" } },
-            { "Mouse",              new[] { "마우스",                 "" } },
-            { "Monitor",            new[] { "모니터",                 "" } },
-            { "Net",                new[] { "네트워크 어댑터",        "" } },
-            { "Ports",              new[] { "포트 (COM/LPT)",         "" } },
-            { "Printer",            new[] { "프린터",                 "" } },
-            { "PrintQueue",         new[] { "인쇄 대기열",            "" } },
-            { "Processor",          new[] { "프로세서",               "" } },
-            { "SoftwareComponent",  new[] { "소프트웨어 구성 요소",   "" } },
-            { "SoftwareDevice",     new[] { "소프트웨어 장치",        "" } },
-            { "System",             new[] { "시스템 장치",            "" } },
-            { "USB",                new[] { "USB 컨트롤러",           "" } },
-            { "USBDevice",          new[] { "USB 장치",               "" } },
-            { "Volume",             new[] { "볼륨",                   "" } },
-            { "VolumeSnapshot",     new[] { "볼륨 섀도 복사본",       "" } },
-            { "WPD",                new[] { "휴대용 장치",            "" } },
-            { "Biometric",          new[] { "생체 인식",              "" } },
-            { "SmartCardReader",    new[] { "스마트 카드 판독기",     "" } },
+            //  클래스                 English                          한국어                  아이콘
+            { "AudioEndpoint",        new[] { "Audio inputs and outputs",     "오디오 입출력",              "" } },
+            { "AudioProcessingObject",new[] { "Audio effects",                "오디오 효과",               "" } },
+            { "MEDIA",                new[] { "Sound and video controllers",  "사운드·비디오 컨트롤러",         "" } },
+            { "MidiEndpoint",         new[] { "MIDI",                         "MIDI",                 "" } },
+            { "Bluetooth",            new[] { "Bluetooth",                    "블루투스",                 "" } },
+            { "CDROM",                new[] { "CD/DVD drives",                "CD/DVD 드라이브",          "" } },
+            { "Camera",               new[] { "Cameras",                      "카메라",                  "" } },
+            { "Image",                new[] { "Imaging devices",              "이미징 장치",               "" } },
+            { "Computer",             new[] { "Computer",                     "컴퓨터",                  "" } },
+            { "DigitalMediaDevices",  new[] { "Digital media devices",        "디지털 미디어 장치",           "" } },
+            { "DiskDrive",            new[] { "Disk drives",                  "디스크 드라이브",             "" } },
+            { "Display",              new[] { "Display adapters",             "디스플레이 어댑터",            "" } },
+            { "Firmware",             new[] { "Firmware",                     "펌웨어",                  "" } },
+            { "HDC",                  new[] { "Storage controllers",          "저장소 컨트롤러",             "" } },
+            { "SCSIAdapter",          new[] { "Storage controllers",          "저장소 컨트롤러",             "" } },
+            { "HIDClass",             new[] { "Human interface devices",      "휴먼 인터페이스 장치",          "" } },
+            { "Keyboard",             new[] { "Keyboards",                    "키보드",                  "" } },
+            { "Mouse",                new[] { "Mice",                         "마우스",                  "" } },
+            { "Monitor",              new[] { "Monitors",                     "모니터",                  "" } },
+            { "Net",                  new[] { "Network adapters",             "네트워크 어댑터",             "" } },
+            { "Ports",                new[] { "Ports (COM/LPT)",              "포트 (COM/LPT)",         "" } },
+            { "Printer",              new[] { "Printers",                     "프린터",                  "" } },
+            { "PrintQueue",           new[] { "Print queues",                 "인쇄 대기열",               "" } },
+            { "Processor",            new[] { "Processors",                   "프로세서",                 "" } },
+            { "SoftwareComponent",    new[] { "Software components",          "소프트웨어 구성 요소",          "" } },
+            { "SoftwareDevice",       new[] { "Software devices",             "소프트웨어 장치",             "" } },
+            { "System",               new[] { "System devices",               "시스템 장치",               "" } },
+            { "USB",                  new[] { "USB controllers",              "USB 컨트롤러",             "" } },
+            { "USBDevice",            new[] { "USB devices",                  "USB 장치",               "" } },
+            { "Volume",               new[] { "Volumes",                      "볼륨",                   "" } },
+            { "VolumeSnapshot",       new[] { "Volume shadow copies",         "볼륨 섀도 복사본",            "" } },
+            { "WPD",                  new[] { "Portable devices",             "휴대용 장치",               "" } },
+            { "Biometric",            new[] { "Biometric devices",            "생체 인식",                "" } },
+            { "SmartCardReader",      new[] { "Smart card readers",           "스마트 카드 판독기",           "" } },
         };
 
         // ── 조회 ─────────────────────────────────────────
@@ -57,10 +57,11 @@ namespace GhostDrivers
         {
             if (string.IsNullOrEmpty(cls))
             {
-                return "기타";
+                return Loc.T("ClassOther");
             }
             string[] entry;
-            return map.TryGetValue(cls, out entry) ? entry[0] : cls;
+            if (!map.TryGetValue(cls, out entry)) return cls;
+            return Loc.Language == Loc.Korean ? entry[1] : entry[0];
         }
 
         public static string Glyph(string cls)
@@ -70,7 +71,7 @@ namespace GhostDrivers
                 return DefaultGlyph;
             }
             string[] entry;
-            return map.TryGetValue(cls, out entry) ? entry[1] : DefaultGlyph;
+            return map.TryGetValue(cls, out entry) ? entry[2] : DefaultGlyph;
         }
     }
 }

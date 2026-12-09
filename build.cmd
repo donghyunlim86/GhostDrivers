@@ -24,6 +24,8 @@ if "%OUT%"=="" set "OUT=%~dp0GhostDrivers.exe"
   /resource:"%~dp0src\MainWindow.xaml",MainWindow.xaml ^
   /resource:"%~dp0src\Theme.Light.xaml",Theme.Light.xaml ^
   /resource:"%~dp0src\Theme.Dark.xaml",Theme.Dark.xaml ^
+  /resource:"%~dp0src\Strings.en.xaml",Strings.en.xaml ^
+  /resource:"%~dp0src\Strings.ko.xaml",Strings.ko.xaml ^
   /resource:"%~dp0src\app.ico",app.ico ^
   /out:"%OUT%" "%~dp0src\*.cs"
 if errorlevel 1 (

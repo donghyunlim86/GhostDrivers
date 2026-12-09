@@ -319,7 +319,7 @@ namespace GhostDrivers
                 {
                     WaitWithChildren(process);
                     if (a.MsiProductCode != null && !IsMsiSuccess(process.ExitCode))
-                        detail = "msiexec 종료 코드 " + process.ExitCode;
+                        detail = Loc.T("MsiExitCode", process.ExitCode);
                 }
 
                 // 제거 프로그램이 끝난 뒤 목록 정리가 늦게 되는 경우가 있어 잠시 확인
@@ -327,7 +327,7 @@ namespace GhostDrivers
                     Thread.Sleep(500);
 
                 bool removed = !StillInstalled(a);
-                if (!removed && detail == null) detail = "제거가 끝나지 않음";
+                if (!removed && detail == null) detail = Loc.T("UninstallNotFinished");
                 return removed;
             }
             catch (Exception ex)
@@ -353,7 +353,7 @@ namespace GhostDrivers
             string command = a.QuietUninstallString ?? a.UninstallString;
             if (command == null)
             {
-                detail = "제거 명령 없음";
+                detail = Loc.T("NoUninstallCommand");
                 return false;
             }
 
@@ -364,7 +364,7 @@ namespace GhostDrivers
             exe = Environment.ExpandEnvironmentVariables(exe);
             if (!File.Exists(exe))
             {
-                detail = "제거 프로그램 파일 없음";
+                detail = Loc.T("UninstallerMissing");
                 return false;
             }
             return true;
@@ -443,18 +443,18 @@ namespace GhostDrivers
                 // 다른 앱이 같은 폴더(또는 그 안)를 쓰면 지우지 않음 (예: 여러 앱이 함께 쓰는 공용 설치 도구 폴더)
                 if (IsSharedFolder(others, folder))
                 {
-                    log.Add("폴더 유지(다른 앱과 공유): " + folder);
+                    log.Add(Loc.T("LogFolderKept", folder));
                     continue;
                 }
                 if (!Directory.Exists(folder)) continue;
                 try
                 {
                     Directory.Delete(folder, true);
-                    log.Add("폴더 삭제: " + folder);
+                    log.Add(Loc.T("LogFolderDeleted", folder));
                 }
                 catch (Exception ex)
                 {
-                    log.Add("폴더 일부 삭제 실패: " + folder + " (" + ex.Message + ")");
+                    log.Add(Loc.T("LogFolderPartial", folder, ex.Message));
                 }
             }
 
@@ -462,11 +462,11 @@ namespace GhostDrivers
             {
                 using (RegistryKey baseKey = RegistryKey.OpenBaseKey(a.Hive, a.View))
                     baseKey.DeleteSubKeyTree(a.KeyPath, false);
-                log.Add("설치된 앱 목록에서 삭제: " + a.Name);
+                log.Add(Loc.T("LogAppEntryDeleted", a.Name));
             }
             catch (Exception ex)
             {
-                log.Add("앱 목록 삭제 실패: " + ex.Message);
+                log.Add(Loc.T("LogAppEntryFailed", ex.Message));
             }
             return log;
         }

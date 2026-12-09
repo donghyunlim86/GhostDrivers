@@ -129,7 +129,7 @@ namespace GhostDrivers
         }
 
         // exe 옆에 같은 이름의 .xaml 이 있으면 그것을 우선 사용 (빌드 없이 색 고쳐 보기용)
-        static ResourceDictionary LoadDictionary(string name)
+        public static ResourceDictionary LoadDictionary(string name)
         {
             string external = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name);
             Stream stream = File.Exists(external)
