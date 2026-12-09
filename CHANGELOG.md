@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Scan progress: a progress bar, the item being checked, and three steps (devices, driver packages, apps) with live counts
 - Start screen: the app no longer scans on launch. Press **Scan** to begin; nothing is removed until you confirm
 - More breathing room in the navigation pane
 - English and Korean interface, English by default. Pick the language in Settings; it's saved to `GhostDrivers.ini`

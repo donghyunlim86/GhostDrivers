@@ -252,7 +252,9 @@ namespace GhostDrivers
             model.StatusText = "";
             try
             {
-                ScanResult result = await Task.Run(() => DeviceScanner.Scan());
+                model.ResetScan();
+                Progress<ScanProgress> progress = new Progress<ScanProgress>(model.ApplyScanProgress);
+                ScanResult result = await Task.Run(() => DeviceScanner.Scan(progress));
                 model.Load(result, excludeClass, excludeName);
                 model.ApplyFilter(Find<TextBox>("SearchBox").Text);
             }
@@ -600,6 +602,17 @@ namespace GhostDrivers
             // start: 검사 전 시작 화면, scanning: 시작 화면에서 검사 중
             model.HasScanned = mode != "start" && mode != "scanning";
             model.IsBusy = mode == "scanning";
+            if (mode == "scanning")
+            {
+                model.ResetScan();
+                ScanProgress progress = new ScanProgress();
+                progress.Step = ScanProgress.Devices;
+                progress.Done = 212;
+                progress.Total = 468;
+                progress.Found = 61;
+                progress.Current = "Intel(R) USB 3.0 eXtensible Host Controller - 1.0 (Microsoft)";
+                model.ApplyScanProgress(progress);
+            }
             bool dark = args.Length >= 4 && args[3] == "dark";
             SetUpMode(window, model, mode);
 

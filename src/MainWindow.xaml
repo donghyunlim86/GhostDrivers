@@ -1063,7 +1063,7 @@
               <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center"/>
-              <Grid Height="40" Margin="0,32,0,0">
+              <Grid MinHeight="40" Margin="0,32,0,0">
                 <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" HorizontalAlignment="Center" MinWidth="160" Padding="24,0">
                   <Button.Visibility>
                     <Binding Path="IsIdle"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
@@ -1073,23 +1073,46 @@
                     <TextBlock Text="{DynamicResource Scan}" Margin="8,0,0,0" FontSize="16"/>
                   </StackPanel>
                 </Button>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
+                <StackPanel Width="400" HorizontalAlignment="Center">
                   <StackPanel.Visibility>
                     <Binding Path="IsBusy"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
                   </StackPanel.Visibility>
-                  <Ellipse Width="20" Height="20" Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="2.5" StrokeDashArray="5 20" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
-                    <Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform>
-                    <Ellipse.Triggers>
-                      <EventTrigger RoutedEvent="Loaded">
-                        <BeginStoryboard>
-                          <Storyboard RepeatBehavior="Forever">
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1"/>
-                          </Storyboard>
-                        </BeginStoryboard>
-                      </EventTrigger>
-                    </Ellipse.Triggers>
-                  </Ellipse>
-                  <TextBlock Text="{DynamicResource Scanning}" Margin="12,0,0,1" VerticalAlignment="Center"/>
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"/>
+                    <TextBlock Text="{Binding ScanTitle}" Style="{StaticResource BodyStrongText}"/>
+                  </DockPanel>
+                  <ProgressBar Value="{Binding ScanPercent, Mode=OneWay}" Maximum="100" Margin="0,10,0,8"/>
+                  <TextBlock Text="{Binding ScanCurrent}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" Height="16"/>
+                  <ItemsControl ItemsSource="{Binding ScanSteps}" Margin="0,28,0,0" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <StackPanel x:Name="Step" HorizontalAlignment="Center" Opacity="0.45">
+                          <Grid HorizontalAlignment="Center">
+                            <TextBlock x:Name="StepIcon" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20"/>
+                            <TextBlock x:Name="StepCheck" Text="&#xE930;" Style="{StaticResource Icon}" FontSize="12" Visibility="Collapsed"
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-4"
+                                       Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+                          </Grid>
+                          <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                          <TextBlock Text="{Binding Caption}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <DataTemplate.Triggers>
+                          <DataTrigger Binding="{Binding State}" Value="Active">
+                            <Setter TargetName="Step" Property="Opacity" Value="1"/>
+                            <Setter TargetName="StepIcon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                          </DataTrigger>
+                          <DataTrigger Binding="{Binding State}" Value="Done">
+                            <Setter TargetName="Step" Property="Opacity" Value="1"/>
+                            <Setter TargetName="StepCheck" Property="Visibility" Value="Visible"/>
+                          </DataTrigger>
+                        </DataTemplate.Triggers>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
                 </StackPanel>
               </Grid>
               <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0"/>

@@ -2,7 +2,9 @@
 // 실제로 제거하는 일을 맡습니다. 화면과는 무관한, 프로그램의 실제 동작이 모두 여기 있습니다.
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using System.IO;
 using System.Management;
 using System.Runtime.InteropServices;
@@ -57,6 +59,70 @@ namespace GhostDrivers
         public List<string> GhostUsers = new List<string>();   // 이 드라이버를 쓰는 유령 장치 InstanceId
     }
 
+    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱)의 어디쯤인지
+    class ScanProgress
+    {
+        public const int Devices = 0;
+        public const int Drivers = 1;
+        public const int Apps = 2;
+
+        public int Step;
+        public int Done;
+        public int Total;
+        public int Found;
+        public string Current;     // 지금 확인 중인 것의 이름
+    }
+
+    // 진행 상황을 화면으로 보냄. 너무 자주 보내면 화면이 버벅이므로 일정 간격으로만.
+    // 순식간에 끝나는 단계도 눈에 보이도록 단계마다 최소 시간을 둠.
+    class ScanReporter
+    {
+        const int IntervalMs = 30;
+        const int MinStepMs = 600;
+        readonly IProgress<ScanProgress> target;
+        readonly Stopwatch clock = Stopwatch.StartNew();
+        long last = -IntervalMs;
+        int step = -1;
+        long stepStart;
+
+        public ScanReporter(IProgress<ScanProgress> target)
+        {
+            this.target = target;
+        }
+
+        // 이름은 실제로 보낼 때만 구함 (장치 이름 읽기는 비용이 있음)
+        public void Report(int step, int done, int total, int found, Func<string> current, bool force = false)
+        {
+            if (target == null) return;
+            long now = clock.ElapsedMilliseconds;
+            if (step != this.step)
+            {
+                this.step = step;
+                stepStart = now;
+                force = true;
+            }
+            if (!force && now - last < IntervalMs) return;
+            last = now;
+
+            ScanProgress progress = new ScanProgress();
+            progress.Step = step;
+            progress.Done = done;
+            progress.Total = total;
+            progress.Found = found;
+            progress.Current = current == null ? null : current();
+            target.Report(progress);
+        }
+
+        // 단계 끝: 완료 상태를 보내고, 너무 빨리 끝났으면 잠깐 머묾 (검사 스레드에서 호출)
+        public void Finish(int step, int total, int found)
+        {
+            if (target == null) return;
+            Report(step, total, total, found, null, true);
+            long remaining = MinStepMs - (clock.ElapsedMilliseconds - stepStart);
+            if (remaining > 0) System.Threading.Thread.Sleep((int)remaining);
+        }
+    }
+
     static class DeviceScanner
     {
         public const int ERROR_NOW_PRESENT = -1;   // 검사 이후 장치가 다시 연결됨
@@ -64,9 +130,10 @@ namespace GhostDrivers
 
         // ── 검사 ─────────────────────────────────────────
 
-        public static ScanResult Scan()
+        public static ScanResult Scan(IProgress<ScanProgress> progress = null)
         {
             ScanResult result = new ScanResult();
+            ScanReporter reporter = new ScanReporter(progress);
 
             IntPtr deviceSet = Native.SetupDiGetClassDevs(IntPtr.Zero, null, IntPtr.Zero, Native.DIGCF_ALLCLASSES);
             if (deviceSet == Native.INVALID_HANDLE_VALUE)
@@ -81,8 +148,8 @@ namespace GhostDrivers
                 Dictionary<string, List<string>> ghostUsersByInf =
                     new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
-                result.Total = CollectDevices(deviceSet, result, ghostUsersByInf);
-                FindRemovablePackages(result, ghostUsersByInf);
+                result.Total = CollectDevices(deviceSet, result, ghostUsersByInf, reporter);
+                FindRemovablePackages(result, ghostUsersByInf, reporter);
             }
             finally
             {
@@ -94,14 +161,24 @@ namespace GhostDrivers
         // 1단계: 모든 장치를 훑으며 어떤 INF 가 쓰이는지 기록하고, 유령 장치를 모읍니다.
         // 훑은 장치 수를 돌려줍니다.
         static int CollectDevices(IntPtr deviceSet, ScanResult result,
-                                  Dictionary<string, List<string>> ghostUsersByInf)
+                                  Dictionary<string, List<string>> ghostUsersByInf, ScanReporter reporter)
         {
             Native.SP_DEVINFO_DATA device = Native.NewData();
             Dictionary<string, string> originalInfCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+            // 진행 막대용으로 전체 수를 먼저 셈 (목록만 훑어 빠름)
+            int total = 0;
+            while (Native.SetupDiEnumDeviceInfo(deviceSet, (uint)total, ref device)) total++;
+            reporter.Report(ScanProgress.Devices, 0, total, 0, null, true);
+
             uint index = 0;
             for (; Native.SetupDiEnumDeviceInfo(deviceSet, index, ref device); index++)
             {
+                Native.SP_DEVINFO_DATA current = device;
+                reporter.Report(ScanProgress.Devices, (int)index, total, result.Ghosts.Count,
+                                () => GetProperty(deviceSet, ref current, Native.SPDRP_FRIENDLYNAME)
+                                   ?? GetProperty(deviceSet, ref current, Native.SPDRP_DEVICEDESC));
+
                 bool isGhost = IsGhost(device.DevInst);
                 Dictionary<string, string> driverInfo = ReadDriverKey(deviceSet, ref device);
                 string mainInf = ValueOrNull(driverInfo, "InfPath");
@@ -154,6 +231,7 @@ namespace GhostDrivers
                 ghost.DriverDate = ValueOrNull(driverInfo, "DriverDate");
                 result.Ghosts.Add(ghost);
             }
+            reporter.Finish(ScanProgress.Devices, total, result.Ghosts.Count);
             return (int)index;
         }
 
@@ -177,15 +255,20 @@ namespace GhostDrivers
 
         // 2단계: 드라이버 저장소의 oem*.inf 중 연결된 장치·설치된 프린터가 쓰지 않는 것을 찾습니다.
         // (유령 장치만 쓰는 것 + 아무것도 안 쓰고 남은 것)
-        static void FindRemovablePackages(ScanResult result, Dictionary<string, List<string>> ghostUsersByInf)
+        static void FindRemovablePackages(ScanResult result, Dictionary<string, List<string>> ghostUsersByInf,
+                                          ScanReporter reporter)
         {
             HashSet<string> printerInfs = PrinterDriverInfPaths();
             string infFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
 
+            string[] infPaths = Directory.GetFiles(infFolder, "oem*.inf");
+            int removable = 0;
             List<OemPackage> allPackages = new List<OemPackage>();
-            foreach (string infPath in Directory.GetFiles(infFolder, "oem*.inf"))
+            for (int i = 0; i < infPaths.Length; i++)
             {
+                string infPath = infPaths[i];
                 string infName = Path.GetFileName(infPath);
+                reporter.Report(ScanProgress.Drivers, i, infPaths.Length, removable, () => infName);
                 if (!IsOemInf(infName))
                 {
                     continue;
@@ -204,10 +287,13 @@ namespace GhostDrivers
                     package.GhostUsers = ghostUsers;
                 }
                 allPackages.Add(package);
+                if (!package.InUse) removable++;
             }
+            reporter.Finish(ScanProgress.Drivers, infPaths.Length, removable);
 
             MarkOldVersions(allPackages);
-            AppLinker.Link(allPackages);
+            AppLinker.Link(allPackages, reporter);
+            reporter.Finish(ScanProgress.Apps, 1, CountRemovableApps(allPackages));
 
             foreach (OemPackage package in allPackages)
             {
@@ -216,6 +302,15 @@ namespace GhostDrivers
                     result.Candidates.Add(package);
                 }
             }
+        }
+
+        // 앱 탭에 나올 앱 수 (지울 수 있는 드라이버를 설치했고, 사용 중인 드라이버는 안 깐 앱)
+        static int CountRemovableApps(List<OemPackage> allPackages)
+        {
+            return allPackages.Where(p => !p.InUse && p.App != null && !p.AppShared)
+                              .Select(p => p.App.Id)
+                              .Distinct()
+                              .Count();
         }
 
         // 원래 파일명이 같은 드라이버끼리 비교해 '옛 버전' 표시

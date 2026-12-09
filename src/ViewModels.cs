@@ -385,6 +385,43 @@ namespace GhostDrivers
     }
 
     // ── 창 전체 ──────────────────────────────────────────
+    // ── 검사 진행 화면의 단계 (장치 · 드라이버 패키지 · 앱) ──
+
+    class ScanStepItem : Observable
+    {
+        public const string Waiting = "Waiting";
+        public const string Active = "Active";
+        public const string Done = "Done";
+
+        readonly string nameKey;
+        public ScanStepItem(string glyph, string nameKey)
+        {
+            Glyph = glyph;
+            this.nameKey = nameKey;
+        }
+
+        public string Glyph { get; private set; }
+        public string Name { get { return Loc.T(nameKey); } }
+
+        string state = Waiting;
+        public string State
+        {
+            get { return state; }
+            set { Set(ref state, value, "State", "Caption"); }
+        }
+
+        int found;
+        public int Found
+        {
+            get { return found; }
+            set { Set(ref found, value, "Found", "Caption"); }
+        }
+
+        public string Caption
+        {
+            get { return state == Waiting ? Loc.T("ScanWaiting") : Loc.N("ScanFound", found); }
+        }
+    }
     class MainModel : Observable
     {
         public List<DeviceItem> AllDevices = new List<DeviceItem>();
@@ -438,6 +475,51 @@ namespace GhostDrivers
         }
 
         public bool IsIdle { get { return !isBusy; } }
+
+        // ── 검사 진행 ────────────────────────────────────
+
+        static readonly string[] ScanTitleKeys = { "ScanningDevices", "ScanningDrivers", "ScanningApps" };
+
+        readonly ObservableCollection<ScanStepItem> scanSteps = new ObservableCollection<ScanStepItem>
+        {
+            new ScanStepItem("", "NavDevices"),
+            new ScanStepItem("", "NavDrivers"),
+            new ScanStepItem("", "NavApps"),
+        };
+        public ObservableCollection<ScanStepItem> ScanSteps { get { return scanSteps; } }
+
+        ScanProgress scan = new ScanProgress();
+        public string ScanTitle { get { return Loc.T(ScanTitleKeys[scan.Step]); } }
+        public string ScanCount { get { return scan.Total > 1 ? scan.Done + " / " + scan.Total : ""; } }
+        public string ScanCurrent { get { return scan.Current ?? ""; } }
+        public double ScanPercent { get { return scan.Total == 0 ? 0 : 100.0 * scan.Done / scan.Total; } }
+
+        public void ResetScan()
+        {
+            ApplyScanProgress(new ScanProgress());
+            foreach (ScanStepItem step in scanSteps)
+            {
+                step.State = ScanStepItem.Waiting;
+                step.Found = 0;
+            }
+            scanSteps[0].State = ScanStepItem.Active;
+        }
+
+        public void ApplyScanProgress(ScanProgress progress)
+        {
+            scan = progress;
+            for (int i = 0; i < scanSteps.Count; i++)
+            {
+                if (i < progress.Step) scanSteps[i].State = ScanStepItem.Done;
+                if (i == progress.Step)
+                {
+                    scanSteps[i].State = progress.Total > 0 && progress.Done >= progress.Total
+                        ? ScanStepItem.Done : ScanStepItem.Active;
+                    scanSteps[i].Found = progress.Found;
+                }
+            }
+            Raise("ScanTitle", "ScanCount", "ScanCurrent", "ScanPercent");
+        }
 
         // 한 번이라도 검사했는지 (그 전엔 시작 화면을 보여 줌)
         bool hasScanned;
@@ -617,6 +699,7 @@ namespace GhostDrivers
             foreach (GroupItem group in Groups) group.RefreshAll();
             foreach (DriverItem driver in Drivers) driver.RefreshAll();
             foreach (AppItem app in Apps) app.RefreshAll();
+            foreach (ScanStepItem step in scanSteps) step.RefreshAll();
         }
 
         public void RaiseAll()

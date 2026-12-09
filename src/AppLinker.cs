@@ -37,8 +37,9 @@ namespace GhostDrivers
 
         // ── 연결 ─────────────────────────────────────────
 
-        public static void Link(List<OemPackage> packages)
+        public static void Link(List<OemPackage> packages, ScanReporter reporter)
         {
+            reporter.Report(ScanProgress.Apps, 0, 1, 0, null, true);
             List<InstalledApp> apps;
             try
             {
@@ -51,7 +52,7 @@ namespace GhostDrivers
             if (apps.Count == 0) return;
 
             Dictionary<string, List<OemPackage>> byOriginalInf = GroupByOriginalInf(packages);
-            Dictionary<InstalledApp, List<OemPackage>> owned = FindOwnedPackages(apps, byOriginalInf);
+            Dictionary<InstalledApp, List<OemPackage>> owned = FindOwnedPackages(apps, byOriginalInf, reporter);
 
             foreach (KeyValuePair<InstalledApp, List<OemPackage>> entry in owned)
             {
@@ -87,10 +88,10 @@ namespace GhostDrivers
 
         // 앱 → 그 앱이 설치한 패키지들 (앱 폴더 안 INF의 파일명·버전이 같은 것)
         static Dictionary<InstalledApp, List<OemPackage>> FindOwnedPackages(
-            List<InstalledApp> apps, Dictionary<string, List<OemPackage>> byOriginalInf)
+            List<InstalledApp> apps, Dictionary<string, List<OemPackage>> byOriginalInf, ScanReporter reporter)
         {
             Dictionary<InstalledApp, List<OemPackage>> owned = new Dictionary<InstalledApp, List<OemPackage>>();
-            foreach (string inf in IndexInfFiles())
+            foreach (string inf in IndexInfFiles(reporter))
             {
                 List<OemPackage> sameName;
                 if (!byOriginalInf.TryGetValue(Path.GetFileName(inf), out sameName)) continue;
@@ -198,26 +199,45 @@ namespace GhostDrivers
         // ── 폴더 찾기 ────────────────────────────────────
 
         // Program Files / ProgramData 아래의 *.inf 목록 (권한 없는 폴더·연결 지점은 건너뜀)
-        static List<string> IndexInfFiles()
+        // 진행 막대는 맨 위 폴더(대개 회사·제품 폴더) 단위로 셈
+        static List<string> IndexInfFiles(ScanReporter reporter)
         {
             List<string> result = new List<string>();
+            List<string> topFolders = new List<string>();
             foreach (string root in ProgramRoots())
             {
+                try
+                {
+                    result.AddRange(Directory.GetFiles(root, "*.inf"));
+                    topFolders.AddRange(ChildFolders(root));
+                }
+                catch { }
+            }
+
+            for (int i = 0; i < topFolders.Count; i++)
+            {
                 Stack<string> pending = new Stack<string>();
-                pending.Push(root);
+                pending.Push(topFolders[i]);
                 while (pending.Count > 0)
                 {
                     string folder = pending.Pop();
+                    reporter.Report(ScanProgress.Apps, i, topFolders.Count, 0, () => folder);
                     try
                     {
                         result.AddRange(Directory.GetFiles(folder, "*.inf"));
-                        foreach (string child in Directory.GetDirectories(folder))
-                            if ((File.GetAttributes(child) & FileAttributes.ReparsePoint) == 0) pending.Push(child);
+                        foreach (string child in ChildFolders(folder)) pending.Push(child);
                     }
                     catch { }
                 }
             }
             return result;
+        }
+
+        // 하위 폴더 중 연결 지점(다른 곳을 가리키는 폴더)은 빼고
+        static IEnumerable<string> ChildFolders(string folder)
+        {
+            return Directory.GetDirectories(folder)
+                            .Where(child => (File.GetAttributes(child) & FileAttributes.ReparsePoint) == 0);
         }
 
         static IEnumerable<string> ProgramRoots()

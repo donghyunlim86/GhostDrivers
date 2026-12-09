@@ -117,4 +117,11 @@
   <sys:String x:Key="StartDesc" xml:space="preserve">Find devices, drivers and apps left behind by hardware&#10;you no longer use.</sys:String>
   <sys:String x:Key="Scan">Scan</sys:String>
   <sys:String x:Key="StartNote">Nothing is removed until you confirm.</sys:String>
+
+  <!-- 검사 진행 -->
+  <sys:String x:Key="ScanningDevices">Checking devices…</sys:String>
+  <sys:String x:Key="ScanningDrivers">Checking driver packages…</sys:String>
+  <sys:String x:Key="ScanningApps">Matching apps…</sys:String>
+  <sys:String x:Key="ScanWaiting">Waiting</sys:String>
+  <sys:String x:Key="ScanFound">{0} found</sys:String>
 </ResourceDictionary>

@@ -117,4 +117,11 @@
   <sys:String x:Key="StartDesc" xml:space="preserve">더 이상 쓰지 않는 하드웨어가 남긴 장치, 드라이버, 앱을 찾습니다.</sys:String>
   <sys:String x:Key="Scan">검사</sys:String>
   <sys:String x:Key="StartNote">확인하기 전에는 아무것도 지우지 않습니다.</sys:String>
+
+  <!-- 검사 진행 -->
+  <sys:String x:Key="ScanningDevices">장치 확인 중…</sys:String>
+  <sys:String x:Key="ScanningDrivers">드라이버 패키지 확인 중…</sys:String>
+  <sys:String x:Key="ScanningApps">앱 연결 중…</sys:String>
+  <sys:String x:Key="ScanWaiting">대기 중</sys:String>
+  <sys:String x:Key="ScanFound">{0}개 찾음</sys:String>
 </ResourceDictionary>
