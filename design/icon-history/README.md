@@ -1,11 +1,11 @@
-# 아이콘 디자인 과정
+# Icon design history
 
-Ghost Drivers 아이콘이 확정되기까지의 시안. 파일 이름의 글자는 시안 순서입니다. 두 글자 이상(`DEF`, `MN` 등)은 비교용 시트.
+The drafts that led to the Ghost Drivers icon. The letter in each file name is the draft order. Names with more than one letter (`DEF`, `MN`, …) are comparison sheets.
 
-| 단계 | 폴더 | 내용 |
+| Step | Folder | What changed |
 |---|---|---|
-| 1 | [01-line-art](01-line-art) | 선으로 그린 유령 + 운전대. 선을 8px 격자에 맞춰 작은 크기에서도 선명하게 |
-| 2 | [02-filled](02-filled) | 유령을 면으로 채우고 운전대를 흰 선으로 띄움 |
-| 3 | [03-flat](03-flat) | 참고 이미지 기반 플랫 스타일. 큰 눈과 하이라이트, 삼지 운전대, 운전대를 반만 잡은 손, 90° 호로 이어지는 밑단 물결. **Z6 확정** → `assets/icon-flat.svg` |
-| 4 | [04-liquid-glass](04-liquid-glass) | Apple Icon Composer 풍 Liquid Glass. G1(투명도만) → LG1~LG6. Apple 연속 곡률 모서리, 두꺼운 가장자리 하이라이트, 다색 그라데이션, 굴절·블러 비침. **LG6 확정** → `assets/icon-glass.svg` |
-| 5 | [05-size-tiers](05-size-tiers) | 크기별 단계: 48px 이상 글래스 / 20~40px 단색 / 16px 픽셀아트(`assets/icon-16.txt`) |
+| 1 | [01-line-art](01-line-art) | A ghost and a steering wheel drawn in lines, aligned to an 8px grid to stay sharp at small sizes |
+| 2 | [02-filled](02-filled) | The ghost filled in as a solid shape, with the wheel as a white line on top |
+| 3 | [03-flat](03-flat) | Flat style based on a reference image: big eyes with highlights, a three-spoke wheel, hands holding half the wheel, a hem of 90° arcs. **Z6 chosen** → `assets/icon-flat.svg` |
+| 4 | [04-liquid-glass](04-liquid-glass) | Liquid Glass in the style of Apple Icon Composer. G1 (transparency only) → LG1–LG6: Apple's continuous-corner squircle, thick edge highlights, multi-color gradients, refraction and blur of the layers behind. **LG6 chosen** → `assets/icon-glass.svg` |
+| 5 | [05-size-tiers](05-size-tiers) | One icon per size range: glass at 48px and up, flat at 20–40px, pixel art at 16px (`assets/icon-16.txt`) |

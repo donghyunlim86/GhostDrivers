@@ -1,55 +1,56 @@
-<p align="center"><img src="design/icon-history/05-size-tiers/icon-tiers.png" width="600" alt="Ghost Drivers 아이콘"></p>
+<p align="center"><img src="design/icon-history/05-size-tiers/icon-tiers.png" width="600" alt="Ghost Drivers icon"></p>
 
 # Ghost Drivers
 
-Windows 에 남아 있는 **유령 장치·앱·드라이버 패키지**를 찾아 지우는 프로그램.
-장치 관리자에서 흐리게 보이는 연결 끊긴 장치, 지운 뒤에도 목록에 남은 앱, 쓰이지 않는 드라이버 패키지를 한 화면에서 정리할 수 있습니다.
+A Windows tool that finds and removes **ghost devices, leftover apps and unused driver packages**.
+Clean up disconnected devices that show up greyed out in Device Manager, apps that stay listed after uninstalling, and driver packages nothing uses anymore, all from one window.
 
-## 기능
+## Features
 
-- **장치**: 지금 연결돼 있지 않은 장치를 종류별로 묶어 보여 주고, 골라서 제거
-- **앱**: 제거가 실패했거나 흔적만 남은 앱을 정리
-- **드라이버 패키지**: 어떤 장치도 쓰지 않는 드라이버 패키지(oem*.inf) 삭제
-- 제거 전 **시스템 복원 지점** 자동 생성 (설정에서 끌 수 있음)
-- 제거 내역을 `GhostDrivers_날짜_시간.log` 로 저장
-- `GhostDrivers.ini` 로 '모두 선택' 에서 빼 둘 장치 종류·이름 지정 (예: 블루투스)
-- Windows 11 Fluent 디자인, 라이트·다크 모드
+- **Devices**: lists devices that are not currently connected, grouped by type, and removes the ones you pick
+- **Apps**: cleans up apps whose uninstall failed or that left traces behind
+- **Driver packages**: deletes third-party driver packages (oem*.inf) that no device uses
+- Creates a **system restore point** before removing (can be turned off in Settings)
+- Writes a removal log to `GhostDrivers_date_time.log`
+- `GhostDrivers.ini` lets you exclude device types or names from **Select all** (e.g. Bluetooth)
+- Windows 11 Fluent design, light and dark mode
+- The app's interface is in Korean
 
-## 사용
+## Usage
 
-1. [Releases](../../releases) 에서 `GhostDrivers.exe` 와 `GhostDrivers.ini` 를 받아 같은 폴더에 둡니다.
-2. 실행하면 관리자 권한을 요청합니다 (장치·드라이버 제거에 필요).
-3. 탭마다 지울 항목을 골라 **제거** 를 누릅니다. 처음엔 아무것도 선택돼 있지 않습니다.
-   **장치 → 앱 → 드라이버 패키지** 순서를 권장합니다. 유령 장치가 쓰는 드라이버는 그 장치를 먼저 지워야 삭제할 수 있습니다.
+1. Download `GhostDrivers.exe` and `GhostDrivers.ini` from [Releases](../../releases) and put them in the same folder.
+2. Run it. It asks for administrator rights (needed to remove devices and drivers).
+3. On each tab, pick what to remove and press **Remove**. Nothing is selected at start.
+   The recommended order is **Devices → Apps → Driver packages**. A driver used by a ghost device can only be deleted after that device is removed.
 
-> 장치 제거는 되돌릴 수 없습니다. 복원 지점을 켜 둔 상태로 쓰는 것을 권장합니다.
+> Removing devices cannot be undone. Keeping the restore point option on is recommended.
 
-## 빌드
+## Build
 
-별도 설치 없이 Windows 에 기본 포함된 .NET Framework 4.x 컴파일러로 빌드합니다.
+Builds with the C# compiler that ships with Windows (.NET Framework 4.x). Nothing to install.
 
 ```
 build.cmd
 ```
 
-| 경로 | 내용 |
+| Path | Contents |
 |---|---|
-| `src/` | C# 소스, 화면(`MainWindow.xaml`), 테마 |
-| `assets/` | 앱 아이콘 원본 (글래스 / 단색 / 16px 픽셀아트) |
-| `tools/build-icon.ps1` | 아이콘 원본 → `src/app.ico` |
-| `design/icon-history/` | 아이콘 디자인 과정 |
-| `versions/` | 예전 버전 보관 |
+| `src/` | C# source, window layout (`MainWindow.xaml`), themes |
+| `assets/` | App icon sources (glass / flat / 16px pixel art) |
+| `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
+| `design/icon-history/` | How the icon was designed |
+| `versions/` | Earlier versions |
 
-아이콘을 고친 뒤에는 `tools\build-icon.ps1` → `build.cmd` 순서로 실행합니다.
+After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 
-## 참고
+## Credits
 
-유령 장치를 찾는 방식은 Trentent Tye 의 글 [remove ghost devices natively with powershell](https://trentent.github.io/2017/06/28/remove-ghost-devices-natively-with-powershell) 을 참고했습니다.
+The ghost device detection approach is based on Trentent Tye's post [remove ghost devices natively with powershell](https://trentent.github.io/2017/06/28/remove-ghost-devices-natively-with-powershell).
 
-## 버전 기록
+## Changelog
 
-[CHANGELOG.md](CHANGELOG.md) 참고.
+See [CHANGELOG.md](CHANGELOG.md).
 
-## 라이선스
+## License
 
 [MIT](LICENSE)
