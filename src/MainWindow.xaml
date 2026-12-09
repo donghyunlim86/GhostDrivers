@@ -668,7 +668,7 @@
                 </Grid>
                 <TextBlock Grid.Column="1" TextWrapping="Wrap" LineHeight="20">
                   <Run FontWeight="SemiBold">드라이버 패키지 탭의 드라이버를 설치한 앱입니다.</Run>
-                  <Run>앱의 제거 프로그램을 실행하며, 제거 창이 뜨면 직접 진행하면 됩니다. 제거가 안 되면 앱 폴더·제거 프로그램을 지우고 설치된 앱 목록에서 뺄지 다시 묻습니다. 연결된 장치가 쓰는 드라이버도 설치한 앱은 나오지 않습니다. 설치한 드라이버가 모두 옛 버전인 앱만 처음부터 선택됩니다.</Run>
+                  <Run>앱의 제거 프로그램을 실행하며, 제거 창이 뜨면 직접 진행하면 됩니다. 제거가 안 되면 앱 폴더·제거 프로그램을 지우고 설치된 앱 목록에서 뺄지 다시 묻습니다. 연결된 장치가 쓰는 드라이버도 설치한 앱은 나오지 않습니다.</Run>
                 </TextBlock>
               </Grid>
             </Border>
@@ -751,7 +751,7 @@
                 </Grid>
                 <TextBlock Grid.Column="1" TextWrapping="Wrap" LineHeight="20">
                   <Run FontWeight="SemiBold">따로 설치된 드라이버(oem*.inf) 중 지금 연결된 장치가 쓰지 않는 것입니다.</Run>
-                  <Run>유령 장치가 쓰던 것과 아무 장치도 쓰지 않고 남아 있는 것이 함께 나옵니다. Windows 기본 드라이버와 연결된 장치가 쓰는 드라이버는 나오지 않습니다. 더 새 버전이 있는 '옛 버전'만 처음부터 선택됩니다. 앱으로 설치된 드라이버는 설치 앱을 함께 표시하며, 앱 제거는 앱 탭에서 합니다. 삭제한 뒤 그 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.</Run>
+                  <Run>유령 장치가 쓰던 것과 아무 장치도 쓰지 않고 남아 있는 것이 함께 나옵니다. Windows 기본 드라이버와 연결된 장치가 쓰는 드라이버는 나오지 않습니다. 유령 장치가 쓰는 드라이버는 장치 탭에서 그 장치를 먼저 제거해야 삭제할 수 있습니다. '옛 버전' 표시는 더 새 버전이 설치돼 있다는 뜻입니다. 앱으로 설치된 드라이버는 설치 앱을 함께 표시하며, 앱 제거는 앱 탭에서 합니다. 삭제한 뒤 그 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.</Run>
                 </TextBlock>
               </Grid>
             </Border>
@@ -794,7 +794,7 @@
                             </StackPanel>
                             <TextBlock Text="{Binding UsersText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis"/>
                             <TextBlock Visibility="{Binding BlockedVisibility}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,2,0,0"
-                                       Text="남겨두기로 한 유령 장치가 사용 중이라 삭제할 수 없습니다."/>
+                                       Text="이 드라이버를 쓰는 유령 장치가 남아 있습니다. 장치 탭에서 먼저 제거하세요."/>
                           </StackPanel>
                           <Border x:Name="Pill" Grid.Column="1" Style="{StaticResource StatusPill}">
                             <StackPanel Orientation="Horizontal">
@@ -869,7 +869,7 @@
                 </Grid>
               </Border>
               <TextBlock Style="{StaticResource CaptionText}" Margin="1,12,0,0" TextWrapping="Wrap"
-                         Text="처음에 선택 해제해 둘 장치 종류·이름은 GhostDrivers.ini 에서 정할 수 있습니다."/>
+                         Text="'모두 선택' 에서 빼 둘 장치 종류·이름은 GhostDrivers.ini 에서 정할 수 있습니다."/>
             </StackPanel>
           </ScrollViewer>
 

@@ -164,6 +164,9 @@ namespace GhostDrivers
             foreach (string name in AllPages)
                 Find<FrameworkElement>(name).Visibility = name == page ? Visibility.Visible : Visibility.Collapsed;
             currentPage = page;
+            if (page == DevicesPage) model.ActiveTab = MainModel.DevicesTab;
+            if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
+            if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
             Find<FrameworkElement>("ActionBar").Visibility = page == SettingsPage ? Visibility.Collapsed : Visibility.Visible;
             UpdateStatePanel();
         }
@@ -206,9 +209,10 @@ namespace GhostDrivers
         // Preview 가 리플렉션으로 이 이름을 찾으므로 이름·static·private 을 유지할 것
         static void AskConfirm()
         {
-            int deviceCount = model.SelectedDeviceCount;
-            int appCount = model.SelectedAppCount;
-            int driverCount = model.SelectedDriverCount;
+            // 지금 탭에서 선택한 것만 (다른 탭의 선택은 그 탭에서 따로 제거)
+            int deviceCount = model.PendingDeviceCount;
+            int appCount = model.PendingAppCount;
+            int driverCount = model.PendingDriverCount;
             if (deviceCount == 0 && appCount == 0 && driverCount == 0) return;
 
             List<string> lines = new List<string>();
@@ -252,11 +256,16 @@ namespace GhostDrivers
 
         static async Task RemoveSelected()
         {
-            List<DeviceItem> devices = model.AllDevices.Where(d => d.IsPendingRemoval).ToList();
-            List<AppItem> apps = model.Apps.Where(a => a.IsChecked && a.CanEdit).ToList();
+            // 지금 탭의 선택만 지움
+            string tab = model.ActiveTab;
+            List<DeviceItem> devices = tab != MainModel.DevicesTab ? new List<DeviceItem>()
+                : model.AllDevices.Where(d => d.IsPendingRemoval).ToList();
+            List<AppItem> apps = tab != MainModel.AppsTab ? new List<AppItem>()
+                : model.Apps.Where(a => a.IsChecked && a.CanEdit).ToList();
 
             Removal run = new Removal();
-            run.Drivers = model.Drivers.Where(d => d.IsChecked && d.CanEdit).ToList();
+            run.Drivers = tab != MainModel.DriversTab ? new List<DriverItem>()
+                : model.Drivers.Where(d => d.IsChecked && d.CanEdit).ToList();
             run.Total = devices.Count + apps.Count + run.Drivers.Count;
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
@@ -578,6 +587,7 @@ namespace GhostDrivers
             if (mode == "confirm")
             {
                 model.RestorePoint = true;
+                model.SetAllDevices(true);
                 typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             }
             if (mode == "collapsed")

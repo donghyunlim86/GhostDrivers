@@ -39,9 +39,12 @@ namespace GhostDrivers
         public MainModel Owner;
         public GhostDevice Source;
 
-        bool isChecked = true;
+        bool isChecked;
         bool matches = true;
         string status = "";
+
+        // ini 의 ExcludeClass / ExcludeName 에 걸린 장치: '모두 선택' 할 때 건너뜀
+        public bool IsExcluded;
 
         public string Name { get { return Source.Name; } }
         public string InstanceId { get { return Source.InstanceId; } }
@@ -237,8 +240,8 @@ namespace GhostDrivers
             }
         }
 
-        // 남겨두기로 한 유령 장치가 이 드라이버를 쓰면 삭제할 수 없음
-        public bool IsBlocked { get { return Users.Any(u => !u.IsChecked && u.Status != "Removed"); } }
+        // 이 드라이버를 쓰는 유령 장치가 아직 남아 있으면 삭제할 수 없음 → 장치 탭에서 먼저 제거
+        public bool IsBlocked { get { return Users.Any(u => u.Status != "Removed"); } }
 
         public Visibility BlockedVisibility
         {
@@ -513,21 +516,34 @@ namespace GhostDrivers
             get { return SelectionText(Apps.Count, SelectedAppCount); }
         }
 
-        // 예: "장치 3개 · 드라이버 1개 제거"
+        // ── 지금 보고 있는 탭 ────────────────────────────
+        // 제거 버튼은 이 탭에서 선택한 것만 지움. 탭마다 하나씩 순서대로 정리하는 흐름.
+
+        public const string DevicesTab = "Devices";
+        public const string AppsTab = "Apps";
+        public const string DriversTab = "Drivers";
+
+        string activeTab = DevicesTab;
+
+        public string ActiveTab
+        {
+            get { return activeTab; }
+            set { Set(ref activeTab, value, "ActiveTab", "ActionText", "CanRemove"); }
+        }
+
+        public int PendingDeviceCount { get { return activeTab == DevicesTab ? SelectedDeviceCount : 0; } }
+        public int PendingAppCount { get { return activeTab == AppsTab ? SelectedAppCount : 0; } }
+        public int PendingDriverCount { get { return activeTab == DriversTab ? SelectedDriverCount : 0; } }
+
+        // 예: "장치 3개 제거"
         public string ActionText
         {
             get
             {
-                int deviceCount = SelectedDeviceCount;
-                int appCount = SelectedAppCount;
-                int driverCount = SelectedDriverCount;
-                if (deviceCount == 0 && appCount == 0 && driverCount == 0) return "선택한 항목 없음";
-
-                List<string> parts = new List<string>();
-                if (deviceCount > 0) parts.Add("장치 " + deviceCount + "개");
-                if (appCount > 0) parts.Add("앱 " + appCount + "개");
-                if (driverCount > 0) parts.Add("드라이버 " + driverCount + "개");
-                return string.Join(" · ", parts) + " 제거";
+                if (PendingDeviceCount > 0) return "장치 " + PendingDeviceCount + "개 제거";
+                if (PendingAppCount > 0) return "앱 " + PendingAppCount + "개 제거";
+                if (PendingDriverCount > 0) return "드라이버 " + PendingDriverCount + "개 제거";
+                return "선택한 항목 없음";
             }
         }
 
@@ -536,7 +552,7 @@ namespace GhostDrivers
             get
             {
                 if (isBusy) return false;
-                return SelectedDeviceCount > 0 || SelectedAppCount > 0 || SelectedDriverCount > 0;
+                return PendingDeviceCount > 0 || PendingAppCount > 0 || PendingDriverCount > 0;
             }
         }
 
@@ -549,7 +565,8 @@ namespace GhostDrivers
 
         public void SetAllDevices(bool value)
         {
-            foreach (DeviceItem device in AllDevices.Where(x => x.Matches))
+            // 모두 선택은 ini 의 제외 목록을 건너뜀 (직접 체크하는 건 가능)
+            foreach (DeviceItem device in AllDevices.Where(x => x.Matches && !(value && x.IsExcluded)))
                 device.SetCheckedSilently(value);
             foreach (GroupItem group in Groups)
                 group.Refresh();
@@ -616,8 +633,7 @@ namespace GhostDrivers
                     device.Source = ghost;
                     device.Group = group;
                     device.Owner = this;
-                    // ini 의 제외 목록은 숨기지 않고 '선택 해제' 상태로 시작합니다.
-                    if (IsExcluded(ghost, excludeClass, excludeName)) device.SetCheckedSilently(false);
+                    device.IsExcluded = IsExcluded(ghost, excludeClass, excludeName);
                     group.Devices.Add(device);
                     AllDevices.Add(device);
                 }
@@ -651,7 +667,6 @@ namespace GhostDrivers
                 driver.IsOldVersion = package.IsOldVersion;
                 driver.App = package.App;
                 driver.AppShared = package.AppShared;
-                if (package.IsOldVersion) driver.SetCheckedSilently(true);   // 옛 버전은 처음부터 선택
                 list.Add(driver);
             }
 
@@ -660,7 +675,6 @@ namespace GhostDrivers
         }
 
         // 앱: 지울 수 있는 드라이버를 설치한 앱 (연결된 장치가 쓰는 드라이버도 설치한 앱은 제외)
-        //     그 앱의 드라이버가 모두 옛 버전이면 처음부터 선택
         void LoadApps()
         {
             var byApp = Drivers
@@ -674,7 +688,6 @@ namespace GhostDrivers
                 app.Owner = this;
                 app.App = appDrivers.First().App;
                 app.Drivers.AddRange(appDrivers);
-                if (appDrivers.All(d => d.IsOldVersion)) app.SetCheckedSilently(true);
                 Apps.Add(app);
             }
         }
