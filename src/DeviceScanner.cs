@@ -62,12 +62,14 @@ namespace GhostDrivers
         public List<string> GhostUsers = new List<string>();   // 이 드라이버를 쓰는 유령 장치 InstanceId
     }
 
-    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱)의 어디쯤인지
+    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱, 3 장치 번호)의 어디쯤인지
     class ScanProgress
     {
         public const int Devices = 0;
         public const int Drivers = 1;
         public const int Apps = 2;
+        public const int Renumber = 3;
+        public const int StepCount = 4;
 
         public int Step;
         public int Done;
@@ -86,14 +88,15 @@ namespace GhostDrivers
     {
         const int IntervalMs = 5;   // 너무 촘촘한 기록은 건너뜀
         readonly bool recording;
-        readonly List<ScanProgress>[] steps = { new List<ScanProgress>(), new List<ScanProgress>(), new List<ScanProgress>() };
-        readonly bool[] finished = new bool[3];
+        readonly List<ScanProgress>[] steps = new List<ScanProgress>[ScanProgress.StepCount];
+        readonly bool[] finished = new bool[ScanProgress.StepCount];
         readonly Stopwatch clock = Stopwatch.StartNew();
         long last = -IntervalMs;
 
         public ScanReporter(bool recording)
         {
             this.recording = recording;
+            for (int i = 0; i < steps.Length; i++) steps[i] = new List<ScanProgress>();
         }
 
         // 이름은 실제로 적을 때만 구함 (장치 이름 읽기는 비용이 있음)
@@ -170,7 +173,7 @@ namespace GhostDrivers
 
                 result.Total = CollectDevices(deviceSet, result, ghostUsersByInf, reporter);
                 FindRemovablePackages(result, ghostUsersByInf, reporter, searchFolders);
-                result.Numbered = Renumber.Find(result.Ghosts);
+                result.Numbered = Renumber.Find(result.Ghosts, reporter);
             }
             finally
             {

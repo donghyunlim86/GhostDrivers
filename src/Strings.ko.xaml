@@ -117,6 +117,7 @@
   <sys:String x:Key="ScanningDevices" xml:space="preserve">장치 확인 중…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">드라이버 패키지 확인 중…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">앱 연결 중…</sys:String>
+  <sys:String x:Key="ScanningRenumber" xml:space="preserve">장치 번호 확인 중…</sys:String>
   <sys:String x:Key="ScanWaiting" xml:space="preserve">대기 중</sys:String>
   <sys:String x:Key="ScanFound" xml:space="preserve">{0}개 찾음</sys:String>
 

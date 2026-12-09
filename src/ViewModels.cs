@@ -528,7 +528,7 @@ namespace GhostDrivers
     }
 
     // ── 창 전체 ──────────────────────────────────────────
-    // ── 검사 진행 화면의 단계 (장치 · 드라이버 패키지 · 앱) ──
+    // ── 검사 진행 화면의 단계 (장치 · 드라이버 패키지 · 앱 · 장치 번호 정리) ──
 
     class ScanStepItem : Observable
     {
@@ -625,13 +625,14 @@ namespace GhostDrivers
 
         // ── 검사 진행 ────────────────────────────────────
 
-        static readonly string[] ScanTitleKeys = { "ScanningDevices", "ScanningDrivers", "ScanningApps" };
+        static readonly string[] ScanTitleKeys = { "ScanningDevices", "ScanningDrivers", "ScanningApps", "ScanningRenumber" };
 
         readonly ObservableCollection<ScanStepItem> scanSteps = new ObservableCollection<ScanStepItem>
         {
             new ScanStepItem("", "NavDevices"),
             new ScanStepItem("", "NavDrivers"),
             new ScanStepItem("", "NavApps"),
+            new ScanStepItem("#", "NavRenumber"),
         };
         public ObservableCollection<ScanStepItem> ScanSteps { get { return scanSteps; } }
 

@@ -1236,16 +1236,16 @@
                   </StackPanel>
                 </Button>
                 <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
-                <StackPanel Width="400" HorizontalAlignment="Center">
+                <StackPanel Width="516" HorizontalAlignment="Center">
                   <StackPanel.Visibility>
                     <Binding Path="IsScanning"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
                   </StackPanel.Visibility>
-                  <DockPanel>
+                  <DockPanel Margin="58,0">
                     <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"/>
                     <TextBlock Text="{Binding ScanTitle}" Style="{StaticResource BodyStrongText}"/>
                   </DockPanel>
-                  <ProgressBar Value="{Binding ScanPercent, Mode=OneWay}" Maximum="100" Margin="0,10,0,8"/>
-                  <TextBlock Text="{Binding ScanCurrent}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" Height="16"/>
+                  <ProgressBar Value="{Binding ScanPercent, Mode=OneWay}" Maximum="100" Margin="58,10,58,8"/>
+                  <TextBlock Text="{Binding ScanCurrent}" Style="{StaticResource CaptionText}" Margin="58,0" TextTrimming="CharacterEllipsis" Height="16"/>
                   <ItemsControl ItemsSource="{Binding ScanSteps}" Margin="0,28,0,0" Focusable="False">
                     <ItemsControl.ItemsPanel>
                       <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
@@ -1255,14 +1255,23 @@
                         <StackPanel x:Name="Step" HorizontalAlignment="Center" Opacity="0.45">
                           <Grid HorizontalAlignment="Center">
                             <TextBlock x:Name="StepIcon" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20"/>
+                            <Border x:Name="StepNumber" Width="20" Height="20" BorderThickness="1.5" CornerRadius="4" Visibility="Collapsed"
+                                    BorderBrush="{Binding Foreground, ElementName=StepIcon}">
+                              <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"
+                                         Foreground="{Binding Foreground, ElementName=StepIcon}"/>
+                            </Border>
                             <TextBlock x:Name="StepCheck" Text="&#xE930;" Style="{StaticResource Icon}" FontSize="12" Visibility="Collapsed"
                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-4"
                                        Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
                           </Grid>
-                          <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                          <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4,6,4,0"/>
                           <TextBlock Text="{Binding Caption}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
                         </StackPanel>
                         <DataTemplate.Triggers>
+                          <DataTrigger Binding="{Binding Glyph}" Value="#">
+                            <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="StepNumber" Property="Visibility" Value="Visible"/>
+                          </DataTrigger>
                           <DataTrigger Binding="{Binding State}" Value="Active">
                             <Setter TargetName="Step" Property="Opacity" Value="1"/>
                             <Setter TargetName="StepIcon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>

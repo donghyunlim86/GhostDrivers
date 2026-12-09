@@ -67,9 +67,9 @@ namespace GhostDrivers
             public int Number;
         }
 
-        public static List<NumberedDevice> Find(List<GhostDevice> ghosts)
+        public static List<NumberedDevice> Find(List<GhostDevice> ghosts, ScanReporter reporter)
         {
-            List<Named> present = ReadPresentNames();
+            List<Named> present = ReadPresentNames(reporter);
             List<NumberedDevice> result = new List<NumberedDevice>();
 
             foreach (Named device in present.Where(d => d.Number > 1))
@@ -100,6 +100,7 @@ namespace GhostDrivers
                     item.ConnectionName = ReadConnectionName(device.InstanceId);
                 result.Add(item);
             }
+            reporter.Finish(ScanProgress.Renumber, present.Count, result.Count);
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
         }
 
@@ -111,7 +112,7 @@ namespace GhostDrivers
 
         // 연결된 장치의 이름과 번호. Windows 가 붙인 번호만 셈:
         // 표시 이름 = 장치 설명 + " #N" 일 때만 (드라이버가 처음부터 "#1" 을 넣은 이름은 번호가 아님)
-        static List<Named> ReadPresentNames()
+        static List<Named> ReadPresentNames(ScanReporter reporter)
         {
             List<Named> list = new List<Named>();
             IntPtr deviceSet = Native.SetupDiGetClassDevs(IntPtr.Zero, null, IntPtr.Zero,
@@ -120,6 +121,8 @@ namespace GhostDrivers
             try
             {
                 Native.SP_DEVINFO_DATA device = Native.NewData();
+                int total = 0;
+                while (Native.SetupDiEnumDeviceInfo(deviceSet, (uint)total, ref device)) total++;
                 for (uint index = 0; Native.SetupDiEnumDeviceInfo(deviceSet, index, ref device); index++)
                 {
                     string description = DeviceScanner.GetProperty(deviceSet, ref device, Native.SPDRP_DEVICEDESC);
@@ -131,6 +134,7 @@ namespace GhostDrivers
                     named.Name = friendly;
                     named.BaseName = friendly;
                     named.Number = 1;
+                    reporter.Report(ScanProgress.Renumber, (int)index, total, 0, () => friendly);
                     Match match = Suffix.Match(friendly);
                     if (match.Success && match.Groups[1].Value.Equals(description, StringComparison.OrdinalIgnoreCase))
                     {

@@ -3,6 +3,7 @@
 // 연결 기준: 앱 폴더(설치 위치·아이콘 위치·제거 프로그램 위치) 안에
 //            드라이버 저장소의 원래 INF와 '파일명 + DriverVer'가 같은 INF가 있으면 그 앱이 설치한 드라이버로 봄.
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -10,6 +11,7 @@ using System.Linq;
 using System.Management;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.Win32;
 
 namespace GhostDrivers
@@ -204,45 +206,53 @@ namespace GhostDrivers
         // ── 폴더 찾기 ────────────────────────────────────
 
         // Program Files / ProgramData 아래의 *.inf 목록 (권한 없는 폴더·연결 지점은 건너뜀)
-        // 진행 막대는 맨 위 폴더(대개 회사·제품 폴더) 단위로 셈
+        // 맨 위 폴더(대개 회사·제품 폴더)들을 여러 개 동시에 뒤지고, 진행 막대도 그 단위로 셈
         static List<string> IndexInfFiles(ScanReporter reporter)
         {
             List<string> result = new List<string>();
             List<string> topFolders = new List<string>();
             foreach (string root in ProgramRoots())
-            {
-                try
-                {
-                    result.AddRange(Directory.GetFiles(root, "*.inf"));
-                    topFolders.AddRange(ChildFolders(root));
-                }
-                catch { }
-            }
+                ReadFolder(root, result, topFolders);
 
-            for (int i = 0; i < topFolders.Count; i++)
+            List<string>[] found = new List<string>[topFolders.Count];
+            object gate = new object();
+            int done = 0;
+            ParallelOptions options = new ParallelOptions();
+            options.MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount);
+            // 폴더 크기가 제각각이라 하나씩 나눠 줌
+            Parallel.ForEach(Partitioner.Create(Enumerable.Range(0, topFolders.Count), EnumerablePartitionerOptions.NoBuffering), options, i =>
             {
-                Stack<string> pending = new Stack<string>();
-                pending.Push(topFolders[i]);
+                List<string> files = found[i] = new List<string>();
+                List<string> pending = new List<string> { topFolders[i] };
                 while (pending.Count > 0)
                 {
-                    string folder = pending.Pop();
-                    reporter.Report(ScanProgress.Apps, i, topFolders.Count, 0, () => folder);
-                    try
-                    {
-                        result.AddRange(Directory.GetFiles(folder, "*.inf"));
-                        foreach (string child in ChildFolders(folder)) pending.Push(child);
-                    }
-                    catch { }
+                    string folder = pending[pending.Count - 1];
+                    pending.RemoveAt(pending.Count - 1);
+                    lock (gate) reporter.Report(ScanProgress.Apps, done, topFolders.Count, 0, () => folder);
+                    ReadFolder(folder, files, pending);
                 }
-            }
+                lock (gate) done++;
+            });
+            foreach (List<string> files in found) result.AddRange(files);
             return result;
         }
 
-        // 하위 폴더 중 연결 지점(다른 곳을 가리키는 폴더)은 빼고
-        static IEnumerable<string> ChildFolders(string folder)
+        // 폴더 안의 INF 파일과 하위 폴더를 목록에 더함. 연결 지점(다른 곳을 가리키는 폴더)은 뺌.
+        static void ReadFolder(string folder, List<string> infFiles, List<string> children)
         {
-            return Directory.GetDirectories(folder)
-                            .Where(child => (File.GetAttributes(child) & FileAttributes.ReparsePoint) == 0);
+            try
+            {
+                // 이름과 속성을 한 번에 읽음 (파일·폴더·속성을 따로 읽으면 몇 배 느림)
+                foreach (FileSystemInfo item in new DirectoryInfo(folder).EnumerateFileSystemInfos())
+                {
+                    if ((item.Attributes & FileAttributes.Directory) == 0)
+                    {
+                        if (item.Name.EndsWith(".inf", StringComparison.OrdinalIgnoreCase)) infFiles.Add(Path.Combine(folder, item.Name));
+                    }
+                    else if ((item.Attributes & FileAttributes.ReparsePoint) == 0) children.Add(Path.Combine(folder, item.Name));
+                }
+            }
+            catch { }
         }
 
         static IEnumerable<string> ProgramRoots()

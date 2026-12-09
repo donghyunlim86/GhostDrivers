@@ -303,8 +303,8 @@ namespace GhostDrivers
         // 뒤에서 도는 검사의 기록을 단계마다 같은 시간에 걸쳐 보여 줌. 검사가 더 느리면 거기에 맞춰 기다림.
         static async Task ShowScan(ScanReporter reporter, Task scan)
         {
-            const double StepSeconds = 1.8;
-            for (int step = ScanProgress.Devices; step <= ScanProgress.Apps; step++)
+            const double StepSeconds = 1.4;
+            for (int step = 0; step < ScanProgress.StepCount; step++)
             {
                 Stopwatch clock = Stopwatch.StartNew();
                 while (true)

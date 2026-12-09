@@ -117,6 +117,7 @@
   <sys:String x:Key="ScanningDevices" xml:space="preserve">正在检查设备…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">正在检查驱动程序包…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">正在匹配应用…</sys:String>
+  <sys:String x:Key="ScanningRenumber" xml:space="preserve">正在检查名称编号…</sys:String>
   <sys:String x:Key="ScanWaiting" xml:space="preserve">等待中</sys:String>
   <sys:String x:Key="ScanFound" xml:space="preserve">找到 {0} 个</sys:String>
 

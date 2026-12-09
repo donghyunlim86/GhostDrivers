@@ -117,6 +117,7 @@
   <sys:String x:Key="ScanningDevices" xml:space="preserve">Verificando dispositivos…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Verificando pacotes de driver…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">Identificando aplicativos…</sys:String>
+  <sys:String x:Key="ScanningRenumber" xml:space="preserve">Verificando nomes numerados…</sys:String>
   <sys:String x:Key="ScanWaiting" xml:space="preserve">Aguardando</sys:String>
   <sys:String x:Key="ScanFound" xml:space="preserve">Encontrados: {0}</sys:String>
 
