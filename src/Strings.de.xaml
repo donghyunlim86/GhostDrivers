@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Sonstige</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Geistergeräte und alte Treiber bereinigen</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Achtung, Geisterfahrer!</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Findet Geräte, Treiber und Apps, die nicht mehr genutzte&#10;Hardware hinterlassen hat.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Scannen</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">Es wird nichts entfernt, bevor Sie bestätigen.</sys:String>

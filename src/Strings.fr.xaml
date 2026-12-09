@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Autres</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Nettoyer les pilotes fantômes</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Pilotes fantômes&#160;: sortie de route</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Trouve les périphériques, pilotes et applications laissés&#10;par du matériel que vous n’utilisez plus.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Analyser</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">Rien n’est supprimé sans votre confirmation.</sys:String>

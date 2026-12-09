@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Otros</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Limpia los controladores fantasma</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Controladores fantasma: fin del trayecto</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Encuentra dispositivos, controladores y aplicaciones que dejó&#10;el hardware que ya no usas.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Examinar</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">No se quita nada hasta que lo confirmes.</sys:String>

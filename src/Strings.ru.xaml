@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Другие</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Удаление фантомных драйверов</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Фантомные драйверы, прижмитесь к обочине</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Поиск устройств, драйверов и приложений, оставшихся&#10;от оборудования, которое больше не используется.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Сканировать</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">Ничего не будет удалено без вашего подтверждения.</sys:String>

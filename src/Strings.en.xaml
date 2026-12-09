@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Other</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Clean up ghost drivers</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Pull over, ghost drivers.</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Find devices, drivers and apps left behind by hardware&#10;you no longer use.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Scan</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">Nothing is removed until you confirm.</sys:String>

@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">Outros</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">Limpe os drivers fantasma</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">Drivers fantasma, encosta aí!</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">Encontre dispositivos, drivers e aplicativos deixados por hardware&#10;que você não usa mais.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">Verificar</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">Nada é removido até você confirmar.</sys:String>

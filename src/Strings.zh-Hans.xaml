@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">其他</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">清理幽灵驱动</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">幽灵驱动，一键驱鬼</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">查找不再使用的硬件遗留下来的&#10;设备、驱动程序和应用。</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">扫描</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">在你确认之前，不会删除任何内容。</sys:String>

@@ -30,7 +30,7 @@
       <stop offset="0" stop-color="#4B5FCB"/><stop offset="0.45" stop-color="#2B2D7A"/><stop offset="1" stop-color="#171340"/>
     </linearGradient>
     <linearGradient id="redGlass" x1="0.3" y1="0" x2="0.7" y2="1">
-      <stop offset="0" stop-color="#FF9C8C"/><stop offset="0.35" stop-color="#FF5965"/><stop offset="0.75" stop-color="#E52F4C"/><stop offset="1" stop-color="#B81E48"/>
+      <stop offset="0" stop-color="#FF6E72"/><stop offset="1" stop-color="#E83A55"/>
     </linearGradient>
     <linearGradient id="redTint" x1="0.3" y1="0" x2="0.7" y2="1">
       <stop offset="0" stop-color="#FF8E86" stop-opacity="0.82"/><stop offset="1" stop-color="#E02A4A" stop-opacity="0.9"/>
@@ -38,12 +38,8 @@
     <linearGradient id="frost" x1="0.3" y1="0" x2="0.7" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="0.6" stop-color="#F4EEFF" stop-opacity="0.45"/><stop offset="1" stop-color="#E2DAFF" stop-opacity="0.4"/>
     </linearGradient>
-    <linearGradient id="eyeWhite" x1="0.3" y1="0" x2="0.6" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E4F8"/>
-    </linearGradient>
-    <linearGradient id="pupil" x1="0.3" y1="0" x2="0.6" y2="1">
-      <stop offset="0" stop-color="#5296F0"/><stop offset="0.5" stop-color="#2258B4"/><stop offset="1" stop-color="#112C66"/>
-    </linearGradient>
+    <linearGradient id="eyeWhite"><stop offset="0" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="pupil"><stop offset="0" stop-color="#2456B8"/></linearGradient>
 
     <!-- 가장자리 빛 방향: 물체마다 왼쪽 위 가장 밝고, 오른쪽 아래 반사, 가운데 대각선은 약함 -->
     <linearGradient id="lightDir" x1="0" y1="0" x2="1" y2="1">
@@ -59,9 +55,9 @@
 
     <!-- 두꺼운 가장자리 빛 띠: 넓고 부드러운 것 + 좁고 밝은 것 -->
     <filter id="rimWide" filterUnits="userSpaceOnUse" x="-100" y="-100" width="500" height="500">
-      <feMorphology in="SourceAlpha" operator="erode" radius="5" result="e"/><feGaussianBlur in="e" stdDeviation="4" result="eb"/>
+      <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="e"/><feGaussianBlur in="e" stdDeviation="0.8" result="eb"/>
       <feComposite in="SourceAlpha" in2="eb" operator="out" result="band"/>
-      <feFlood flood-color="#FFFFFF" flood-opacity="0.85"/><feComposite in2="band" operator="in"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.35"/><feComposite in2="band" operator="in"/>
     </filter>
     <filter id="rimTight" filterUnits="userSpaceOnUse" x="-100" y="-100" width="500" height="500">
       <feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feGaussianBlur in="e" stdDeviation="1.1" result="eb"/>
@@ -80,14 +76,16 @@
       <feGaussianBlur in="d" stdDeviation="3.2"/>
     </filter>
     <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.42"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
     </filter>
     <filter id="dropTile" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="1.5"/>
       <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
     </filter>
-  </defs>
+  <radialGradient id="eyeBall" cx="0.42" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#F6F5FF"/><stop offset="1" stop-color="#DCDAF4"/></radialGradient>
+<radialGradient id="pupilGlass" cx="0.45" cy="0.68" r="0.8"><stop offset="0" stop-color="#4F92F0"/><stop offset="0.5" stop-color="#2459BC"/><stop offset="1" stop-color="#112C66"/></radialGradient>
+<linearGradient id="glint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
 
   <!-- ① 배경 타일 -->
   <use href="#tileShape" fill="url(#tileFill)"/>
@@ -103,17 +101,26 @@
       <use href="#ghostShape" fill="url(#redGlass)"/>
       <g mask="url(#lightGhost)"><use href="#ghostShape" filter="url(#rimWide)"/></g>
       <g mask="url(#lightGhost)"><use href="#ghostShape" filter="url(#rimTight)"/></g>
-      <g fill="url(#eyeWhite)">
+      <g fill="url(#eyeBall)">
         <ellipse cx="110" cy="96" rx="17" ry="22"/>
         <ellipse cx="156" cy="96" rx="17" ry="22"/>
       </g>
-      <g fill="url(#pupil)">
+      <g mask="url(#lightGhost)"><ellipse cx="110" cy="96" rx="17" ry="22" filter="url(#rimTight)"/><ellipse cx="156" cy="96" rx="17" ry="22" filter="url(#rimTight)"/></g>
+      <g fill="url(#pupilGlass)">
         <ellipse cx="107" cy="100" rx="10" ry="12"/>
         <ellipse cx="153" cy="100" rx="10" ry="12"/>
       </g>
+      <g fill="url(#glint)">
+        <ellipse cx="106" cy="93" rx="5.5" ry="3.2"/>
+        <ellipse cx="152" cy="93" rx="5.5" ry="3.2"/>
+      </g>
+      <g fill="#9CCBFF" opacity="0.3">
+        <path d="M101 105 Q107 111 113 105 Q107 108.5 101 105 Z"/>
+        <path d="M147 105 Q153 111 159 105 Q153 108.5 147 105 Z"/>
+      </g>
       <g fill="#FFFFFF">
-        <circle cx="104" cy="95" r="3.5"/>
-        <circle cx="150" cy="95" r="3.5"/>
+        <circle cx="103" cy="94" r="3"/>
+        <circle cx="149" cy="94" r="3"/>
       </g>
     </g>
 

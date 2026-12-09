@@ -111,7 +111,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">その他</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">ゴースト ドライバーをクリーンアップ</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">ゴースト ドライバー、一斉取り締まり中</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">使わなくなったハードウェアが残したデバイス、ドライバー、&#10;アプリを見つけます。</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">スキャン</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">確認するまで何も削除されません。</sys:String>
