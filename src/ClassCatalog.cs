@@ -1,5 +1,7 @@
-﻿// 장치 클래스별 한글 이름과 아이콘. 자유롭게 추가/수정하세요.
+﻿// 장치 종류(클래스)마다 화면에 보여줄 한글 이름과 아이콘을 정해 두는 표입니다.
+// 자유롭게 추가/수정하세요. 표에 없는 클래스는 영문 이름 그대로, 기본 아이콘으로 표시됩니다.
 // 아이콘은 Segoe Fluent Icons 글리프 코드입니다. (https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font)
+using System;
 using System.Collections.Generic;
 
 namespace GhostDrivers
@@ -8,7 +10,9 @@ namespace GhostDrivers
     {
         const string DefaultGlyph = ""; // Devices
 
-        static readonly Dictionary<string, string[]> map = new Dictionary<string, string[]>(System.StringComparer.OrdinalIgnoreCase)
+        // ── 클래스 표 ────────────────────────────────────
+
+        static readonly Dictionary<string, string[]> map = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
             //  클래스               한글 이름                 아이콘
             { "AudioEndpoint",      new[] { "오디오 입출력",          "" } },
@@ -47,18 +51,26 @@ namespace GhostDrivers
             { "SmartCardReader",    new[] { "스마트 카드 판독기",     "" } },
         };
 
+        // ── 조회 ─────────────────────────────────────────
+
         public static string DisplayName(string cls)
         {
-            string[] v;
-            if (string.IsNullOrEmpty(cls)) return "기타";
-            return map.TryGetValue(cls, out v) ? v[0] : cls;
+            if (string.IsNullOrEmpty(cls))
+            {
+                return "기타";
+            }
+            string[] entry;
+            return map.TryGetValue(cls, out entry) ? entry[0] : cls;
         }
 
         public static string Glyph(string cls)
         {
-            string[] v;
-            if (string.IsNullOrEmpty(cls)) return DefaultGlyph;
-            return map.TryGetValue(cls, out v) ? v[1] : DefaultGlyph;
+            if (string.IsNullOrEmpty(cls))
+            {
+                return DefaultGlyph;
+            }
+            string[] entry;
+            return map.TryGetValue(cls, out entry) ? entry[1] : DefaultGlyph;
         }
     }
 }

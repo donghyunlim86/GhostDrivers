@@ -9,10 +9,12 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Text.RegularExpressions;
+using System.Threading;
 using Microsoft.Win32;
 
 namespace GhostDrivers
 {
+    // ── 설치된 앱 하나 ───────────────────────────────────
     class InstalledApp
     {
         public string Name;
@@ -25,6 +27,7 @@ namespace GhostDrivers
         public string QuietUninstallString;
         public string MsiProductCode;       // MSI 설치 앱이면 {GUID}
         public List<string> Folders = new List<string>();
+
         public string Id { get { return Hive + "|" + View + "|" + KeyPath; } }
     }
 
@@ -32,50 +35,90 @@ namespace GhostDrivers
     {
         const string UninstallKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
-        // ── 연결 ─────────────────────────────────────
+        // ── 연결 ─────────────────────────────────────────
 
         public static void Link(List<OemPackage> packages)
         {
             List<InstalledApp> apps;
-            try { apps = ReadApps(); } catch { return; }
+            try
+            {
+                apps = ReadApps();
+            }
+            catch
+            {
+                return;
+            }
             if (apps.Count == 0) return;
 
-            // 원래 INF 이름 → 패키지들
-            Dictionary<string, List<OemPackage>> byName = new Dictionary<string, List<OemPackage>>(StringComparer.OrdinalIgnoreCase);
-            foreach (OemPackage p in packages)
-            {
-                if (p.OriginalInf == null) continue;
-                List<OemPackage> l;
-                if (!byName.TryGetValue(p.OriginalInf, out l)) byName[p.OriginalInf] = l = new List<OemPackage>();
-                l.Add(p);
-            }
+            Dictionary<string, List<OemPackage>> byOriginalInf = GroupByOriginalInf(packages);
+            Dictionary<InstalledApp, List<OemPackage>> owned = FindOwnedPackages(apps, byOriginalInf);
 
-            // 앱 → 그 앱이 설치한 패키지들
+            foreach (KeyValuePair<InstalledApp, List<OemPackage>> entry in owned)
+            {
+                // 앱이 사용 중인 드라이버도 깔았으면 앱은 건드리지 않음
+                bool shared = entry.Value.Any(p => p.InUse);
+                foreach (OemPackage package in entry.Value)
+                {
+                    if (package.App != null) continue;
+                    package.App = entry.Key;
+                    package.AppShared = shared;
+                }
+            }
+        }
+
+        // 원래 INF 이름 → 패키지들
+        static Dictionary<string, List<OemPackage>> GroupByOriginalInf(List<OemPackage> packages)
+        {
+            Dictionary<string, List<OemPackage>> byName =
+                new Dictionary<string, List<OemPackage>>(StringComparer.OrdinalIgnoreCase);
+            foreach (OemPackage package in packages)
+            {
+                if (package.OriginalInf == null) continue;
+                List<OemPackage> list;
+                if (!byName.TryGetValue(package.OriginalInf, out list))
+                {
+                    list = new List<OemPackage>();
+                    byName[package.OriginalInf] = list;
+                }
+                list.Add(package);
+            }
+            return byName;
+        }
+
+        // 앱 → 그 앱이 설치한 패키지들 (앱 폴더 안 INF의 파일명·버전이 같은 것)
+        static Dictionary<InstalledApp, List<OemPackage>> FindOwnedPackages(
+            List<InstalledApp> apps, Dictionary<string, List<OemPackage>> byOriginalInf)
+        {
             Dictionary<InstalledApp, List<OemPackage>> owned = new Dictionary<InstalledApp, List<OemPackage>>();
             foreach (string inf in IndexInfFiles())
             {
-                List<OemPackage> same;
-                if (!byName.TryGetValue(Path.GetFileName(inf), out same)) continue;
+                List<OemPackage> sameName;
+                if (!byOriginalInf.TryGetValue(Path.GetFileName(inf), out sameName)) continue;
+
                 InstalledApp app = apps.FirstOrDefault(a => a.Folders.Any(f => IsUnder(inf, f)));
                 if (app == null) continue;
-                string date, ver;
-                DeviceScanner.ParseDriverVer(DeviceScanner.ReadDriverVerLine(inf), out date, out ver);
-                foreach (OemPackage p in same)
+
+                string date, version;
+                DeviceScanner.ParseDriverVer(DeviceScanner.ReadDriverVerLine(inf), out date, out version);
+
+                foreach (OemPackage package in sameName)
                 {
-                    if (p.Version == null || ver == null || !p.Version.Equals(ver, StringComparison.OrdinalIgnoreCase)) continue;
-                    List<OemPackage> l;
-                    if (!owned.TryGetValue(app, out l)) owned[app] = l = new List<OemPackage>();
-                    if (!l.Contains(p)) l.Add(p);
+                    if (package.Version == null || version == null) continue;
+                    if (!package.Version.Equals(version, StringComparison.OrdinalIgnoreCase)) continue;
+
+                    List<OemPackage> list;
+                    if (!owned.TryGetValue(app, out list))
+                    {
+                        list = new List<OemPackage>();
+                        owned[app] = list;
+                    }
+                    if (!list.Contains(package)) list.Add(package);
                 }
             }
-
-            foreach (KeyValuePair<InstalledApp, List<OemPackage>> kv in owned)
-            {
-                bool shared = kv.Value.Any(p => p.InUse);   // 앱이 사용 중인 드라이버도 깔았으면 앱은 건드리지 않음
-                foreach (OemPackage p in kv.Value)
-                    if (p.App == null) { p.App = kv.Key; p.AppShared = shared; }
-            }
+            return owned;
         }
+
+        // ── 설치된 앱 목록 읽기 ──────────────────────────
 
         static List<InstalledApp> ReadApps()
         {
@@ -83,51 +126,76 @@ namespace GhostDrivers
             foreach (RegistryHive hive in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
                 foreach (RegistryView view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
                 {
+                    // 사용자 영역은 32/64비트 구분이 없어 한 번만 읽음
                     if (hive == RegistryHive.CurrentUser && view == RegistryView.Registry32) continue;
-                    using (RegistryKey b = RegistryKey.OpenBaseKey(hive, view))
-                    using (RegistryKey root = b.OpenSubKey(UninstallKey))
+                    using (RegistryKey baseKey = RegistryKey.OpenBaseKey(hive, view))
+                    using (RegistryKey root = baseKey.OpenSubKey(UninstallKey))
                     {
                         if (root == null) continue;
                         foreach (string sub in root.GetSubKeyNames())
-                            using (RegistryKey k = root.OpenSubKey(sub))
+                            using (RegistryKey key = root.OpenSubKey(sub))
                             {
-                                if (k == null) continue;
-                                string name = Str(k, "DisplayName");
-                                if (name == null || list.Any(a => a.Hive == hive && a.KeyPath.EndsWith("\\" + sub) && a.Name == name)) continue;
-                                InstalledApp a2 = new InstalledApp();
-                                a2.Name = name; a2.Hive = hive; a2.View = view;
-                                a2.Publisher = Str(k, "Publisher");
-                                a2.Version = Str(k, "DisplayVersion");
-                                a2.KeyPath = UninstallKey + "\\" + sub;
-                                a2.UninstallString = Str(k, "UninstallString");
-                                a2.QuietUninstallString = Str(k, "QuietUninstallString");
-                                object wi = k.GetValue("WindowsInstaller");
-                                if (Regex.IsMatch(sub, @"^\{[0-9A-Fa-f\-]{36}\}$") && (Convert.ToString(wi) == "1"
-                                    || (a2.UninstallString ?? "").IndexOf("msiexec", StringComparison.OrdinalIgnoreCase) >= 0))
-                                    a2.MsiProductCode = sub;
-                                AddFolder(a2, Str(k, "InstallLocation"));
-                                AddFolder(a2, DirOf(ExePath(Str(k, "DisplayIcon"))));
-                                AddFolder(a2, DirOf(ExePath(a2.UninstallString)));
-                                list.Add(a2);
+                                if (key == null) continue;
+                                string name = ReadString(key, "DisplayName");
+                                if (name == null || IsAlreadyListed(list, hive, sub, name)) continue;
+                                list.Add(ReadApp(key, sub, name, hive, view));
                             }
                     }
                 }
             return list;
         }
 
-        static string DirOf(string path)
+        // 64비트·32비트 보기에 같은 항목이 겹쳐 보이는 경우
+        static bool IsAlreadyListed(List<InstalledApp> list, RegistryHive hive, string sub, string name)
         {
-            if (string.IsNullOrWhiteSpace(path)) return null;
-            try { return Path.GetDirectoryName(Environment.ExpandEnvironmentVariables(path.Trim().Trim('"'))); } catch { return null; }
+            return list.Any(a => a.Hive == hive && a.KeyPath.EndsWith("\\" + sub) && a.Name == name);
         }
 
-        static void AddFolder(InstalledApp a, string f)
+        static InstalledApp ReadApp(RegistryKey key, string sub, string name, RegistryHive hive, RegistryView view)
         {
-            if (string.IsNullOrWhiteSpace(f)) return;
-            try { f = Path.GetFullPath(Environment.ExpandEnvironmentVariables(f.Trim().Trim('"'))).TrimEnd('\\'); } catch { return; }
-            if (!IsAppFolderCandidate(f) || a.Folders.Contains(f, StringComparer.OrdinalIgnoreCase)) return;
-            a.Folders.Add(f);
+            InstalledApp app = new InstalledApp();
+            app.Name = name;
+            app.Hive = hive;
+            app.View = view;
+            app.Publisher = ReadString(key, "Publisher");
+            app.Version = ReadString(key, "DisplayVersion");
+            app.KeyPath = UninstallKey + "\\" + sub;
+            app.UninstallString = ReadString(key, "UninstallString");
+            app.QuietUninstallString = ReadString(key, "QuietUninstallString");
+
+            object windowsInstaller = key.GetValue("WindowsInstaller");
+            if (IsMsiProduct(sub, windowsInstaller, app.UninstallString)) app.MsiProductCode = sub;
+
+            AddFolder(app, ReadString(key, "InstallLocation"));
+            AddFolder(app, FolderOf(ExePath(ReadString(key, "DisplayIcon"))));
+            AddFolder(app, FolderOf(ExePath(app.UninstallString)));
+            return app;
         }
+
+        // 키 이름이 {GUID} 이고 Windows Installer 로 설치된 앱
+        static bool IsMsiProduct(string sub, object windowsInstaller, string uninstallString)
+        {
+            if (!Regex.IsMatch(sub, @"^\{[0-9A-Fa-f\-]{36}\}$")) return false;
+            return Convert.ToString(windowsInstaller) == "1"
+                || (uninstallString ?? "").IndexOf("msiexec", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        static void AddFolder(InstalledApp app, string folder)
+        {
+            if (string.IsNullOrWhiteSpace(folder)) return;
+            try
+            {
+                folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folder.Trim().Trim('"'))).TrimEnd('\\');
+            }
+            catch
+            {
+                return;
+            }
+            if (!IsAppFolderCandidate(folder) || app.Folders.Contains(folder, StringComparer.OrdinalIgnoreCase)) return;
+            app.Folders.Add(folder);
+        }
+
+        // ── 폴더 찾기 ────────────────────────────────────
 
         // Program Files / ProgramData 아래의 *.inf 목록 (권한 없는 폴더·연결 지점은 건너뜀)
         static List<string> IndexInfFiles()
@@ -135,16 +203,16 @@ namespace GhostDrivers
             List<string> result = new List<string>();
             foreach (string root in ProgramRoots())
             {
-                Stack<string> st = new Stack<string>();
-                st.Push(root);
-                while (st.Count > 0)
+                Stack<string> pending = new Stack<string>();
+                pending.Push(root);
+                while (pending.Count > 0)
                 {
-                    string d = st.Pop();
+                    string folder = pending.Pop();
                     try
                     {
-                        result.AddRange(Directory.GetFiles(d, "*.inf"));
-                        foreach (string s in Directory.GetDirectories(d))
-                            if ((File.GetAttributes(s) & FileAttributes.ReparsePoint) == 0) st.Push(s);
+                        result.AddRange(Directory.GetFiles(folder, "*.inf"));
+                        foreach (string child in Directory.GetDirectories(folder))
+                            if ((File.GetAttributes(child) & FileAttributes.ReparsePoint) == 0) pending.Push(child);
                     }
                     catch { }
                 }
@@ -154,22 +222,22 @@ namespace GhostDrivers
 
         static IEnumerable<string> ProgramRoots()
         {
-            HashSet<string> s = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string v in new[] { "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" })
+            HashSet<string> roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string variable in new[] { "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" })
             {
-                string p = Environment.GetEnvironmentVariable(v);
-                if (!string.IsNullOrEmpty(p) && Directory.Exists(p)) s.Add(p.TrimEnd('\\'));
+                string path = Environment.GetEnvironmentVariable(variable);
+                if (!string.IsNullOrEmpty(path) && Directory.Exists(path)) roots.Add(path.TrimEnd('\\'));
             }
-            return s;
+            return roots;
         }
 
         // 앱 폴더로 인정하는 위치: Program Files / ProgramData 아래 2단계 이상 (예: C:\Program Files\회사\제품)
-        static bool IsAppFolderCandidate(string f)
+        static bool IsAppFolderCandidate(string folder)
         {
             foreach (string root in ProgramRoots())
-                if (IsUnder(f, root))
+                if (IsUnder(folder, root))
                 {
-                    string rest = f.Substring(root.Length).Trim('\\');
+                    string rest = folder.Substring(root.Length).Trim('\\');
                     return rest.Split('\\').Length >= 2;
                 }
             return false;
@@ -180,40 +248,59 @@ namespace GhostDrivers
             return path.StartsWith(folder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase);
         }
 
-        static string Str(RegistryKey k, string name)
+        // ── 문자열 도우미 ────────────────────────────────
+
+        // 비어 있으면 null
+        static string ReadString(RegistryKey key, string name)
         {
-            object v = k.GetValue(name);
-            string s = v == null ? null : v.ToString().Trim();
-            return string.IsNullOrEmpty(s) ? null : s;
+            object value = key.GetValue(name);
+            string text = value == null ? null : value.ToString().Trim();
+            return string.IsNullOrEmpty(text) ? null : text;
+        }
+
+        static string FolderOf(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return null;
+            try
+            {
+                return Path.GetDirectoryName(Environment.ExpandEnvironmentVariables(path.Trim().Trim('"')));
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         // "C:\a b\x.exe" -args  /  C:\a\x.exe,0  → 실행 파일 경로
-        static string ExePath(string cmd)
+        static string ExePath(string command)
         {
-            if (string.IsNullOrWhiteSpace(cmd)) return null;
-            cmd = cmd.Trim();
-            if (cmd.StartsWith("\""))
+            if (string.IsNullOrWhiteSpace(command)) return null;
+            command = command.Trim();
+            if (command.StartsWith("\""))
             {
-                int q = cmd.IndexOf('"', 1);
-                return q > 1 ? cmd.Substring(1, q - 1) : null;
+                int closingQuote = command.IndexOf('"', 1);
+                return closingQuote > 1 ? command.Substring(1, closingQuote - 1) : null;
             }
-            int e = cmd.IndexOf(".exe", StringComparison.OrdinalIgnoreCase);
-            if (e > 0) return cmd.Substring(0, e + 4);
-            int comma = cmd.IndexOf(',');
-            return comma > 0 ? cmd.Substring(0, comma) : cmd;
+            int exeEnd = command.IndexOf(".exe", StringComparison.OrdinalIgnoreCase);
+            if (exeEnd > 0) return command.Substring(0, exeEnd + 4);
+            int comma = command.IndexOf(',');
+            return comma > 0 ? command.Substring(0, comma) : command;
         }
 
-        // ── 앱 제거 ──────────────────────────────────
+        // ── 앱 제거 ──────────────────────────────────────
 
         public static bool StillInstalled(InstalledApp a)
         {
             try
             {
-                using (RegistryKey b = RegistryKey.OpenBaseKey(a.Hive, a.View))
-                using (RegistryKey k = b.OpenSubKey(a.KeyPath))
-                    return k != null;
+                using (RegistryKey baseKey = RegistryKey.OpenBaseKey(a.Hive, a.View))
+                using (RegistryKey key = baseKey.OpenSubKey(a.KeyPath))
+                    return key != null;
             }
-            catch { return true; }
+            catch
+            {
+                return true;
+            }
         }
 
         /// <summary>앱의 제거 프로그램을 실행하고 끝날 때까지 기다림. 앱이 목록에서 사라지면 true.</summary>
@@ -223,36 +310,70 @@ namespace GhostDrivers
             try
             {
                 string exe, args;
-                if (a.MsiProductCode != null)
+                if (!TryGetUninstallCommand(a, out exe, out args, out detail)) return false;
+
+                ProcessStartInfo startInfo = new ProcessStartInfo(exe, args.Trim());
+                startInfo.UseShellExecute = false;
+                startInfo.WorkingDirectory = Path.GetDirectoryName(exe);
+                using (Process process = Process.Start(startInfo))
                 {
-                    exe = Path.Combine(Environment.SystemDirectory, "msiexec.exe");
-                    args = "/x " + a.MsiProductCode + " /qn /norestart";
+                    WaitWithChildren(process);
+                    if (a.MsiProductCode != null && !IsMsiSuccess(process.ExitCode))
+                        detail = "msiexec 종료 코드 " + process.ExitCode;
                 }
-                else
-                {
-                    string cmd = a.QuietUninstallString ?? a.UninstallString;
-                    if (cmd == null) { detail = "제거 명령 없음"; return false; }
-                    exe = ExePath(cmd);
-                    args = cmd.Trim().StartsWith("\"") ? cmd.Trim().Substring(exe.Length + 2) : cmd.Trim().Substring(exe.Length);
-                    exe = Environment.ExpandEnvironmentVariables(exe);
-                    if (!File.Exists(exe)) { detail = "제거 프로그램 파일 없음"; return false; }
-                }
-                ProcessStartInfo psi = new ProcessStartInfo(exe, args.Trim());
-                psi.UseShellExecute = false;
-                psi.WorkingDirectory = Path.GetDirectoryName(exe);
-                using (Process p = Process.Start(psi))
-                {
-                    WaitWithChildren(p);
-                    if (a.MsiProductCode != null && p.ExitCode != 0 && p.ExitCode != 3010 && p.ExitCode != 1641 && p.ExitCode != 1605)
-                        detail = "msiexec 종료 코드 " + p.ExitCode;
-                }
+
                 // 제거 프로그램이 끝난 뒤 목록 정리가 늦게 되는 경우가 있어 잠시 확인
-                for (int i = 0; i < 10 && StillInstalled(a); i++) System.Threading.Thread.Sleep(500);
-                bool ok = !StillInstalled(a);
-                if (!ok && detail == null) detail = "제거가 끝나지 않음";
-                return ok;
+                for (int i = 0; i < 10 && StillInstalled(a); i++)
+                    Thread.Sleep(500);
+
+                bool removed = !StillInstalled(a);
+                if (!removed && detail == null) detail = "제거가 끝나지 않음";
+                return removed;
             }
-            catch (Exception ex) { detail = ex.Message; return false; }
+            catch (Exception ex)
+            {
+                detail = ex.Message;
+                return false;
+            }
+        }
+
+        // MSI 앱은 msiexec 로 조용히, 나머지는 앱이 등록한 제거 명령으로
+        static bool TryGetUninstallCommand(InstalledApp a, out string exe, out string args, out string detail)
+        {
+            detail = null;
+            if (a.MsiProductCode != null)
+            {
+                exe = Path.Combine(Environment.SystemDirectory, "msiexec.exe");
+                args = "/x " + a.MsiProductCode + " /qn /norestart";
+                return true;
+            }
+
+            exe = null;
+            args = null;
+            string command = a.QuietUninstallString ?? a.UninstallString;
+            if (command == null)
+            {
+                detail = "제거 명령 없음";
+                return false;
+            }
+
+            string trimmed = command.Trim();
+            exe = ExePath(command);
+            // 따옴표로 감싼 경로면 따옴표 두 글자만큼 더 건너뜀
+            args = trimmed.StartsWith("\"") ? trimmed.Substring(exe.Length + 2) : trimmed.Substring(exe.Length);
+            exe = Environment.ExpandEnvironmentVariables(exe);
+            if (!File.Exists(exe))
+            {
+                detail = "제거 프로그램 파일 없음";
+                return false;
+            }
+            return true;
+        }
+
+        // 3010·1641: 성공(재부팅 필요), 1605: 이미 제거됨
+        static bool IsMsiSuccess(int exitCode)
+        {
+            return exitCode == 0 || exitCode == 3010 || exitCode == 1641 || exitCode == 1605;
         }
 
         // 많은 제거 프로그램이 임시 폴더에 자신을 복사해 다시 실행하고 바로 끝남 → 자식 프로세스까지 기다림
@@ -261,58 +382,101 @@ namespace GhostDrivers
             HashSet<int> tracked = new HashSet<int> { root.Id };
             while (true)
             {
-                foreach (int child in ChildrenOf(tracked)) tracked.Add(child);
-                bool anyAlive = false;
-                foreach (int id in tracked.ToList())
-                {
-                    try { using (Process p = Process.GetProcessById(id)) if (!p.HasExited) anyAlive = true; }
-                    catch { }
-                }
-                if (!anyAlive) return;
-                System.Threading.Thread.Sleep(500);
+                foreach (int child in ChildrenOf(tracked))
+                    tracked.Add(child);
+                if (!AnyAlive(tracked)) return;
+                Thread.Sleep(500);
             }
+        }
+
+        static bool AnyAlive(HashSet<int> processIds)
+        {
+            bool anyAlive = false;
+            foreach (int id in processIds.ToList())
+            {
+                try
+                {
+                    using (Process process = Process.GetProcessById(id))
+                        if (!process.HasExited) anyAlive = true;
+                }
+                catch { }
+            }
+            return anyAlive;
         }
 
         static List<int> ChildrenOf(HashSet<int> parents)
         {
-            List<int> r = new List<int>();
+            List<int> children = new List<int>();
             try
             {
-                using (ManagementObjectSearcher s = new ManagementObjectSearcher("SELECT ProcessId, ParentProcessId FROM Win32_Process"))
-                    foreach (ManagementObject o in s.Get())
+                string query = "SELECT ProcessId, ParentProcessId FROM Win32_Process";
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+                    foreach (ManagementObject process in searcher.Get())
                     {
-                        int pid = Convert.ToInt32(o["ProcessId"]), ppid = Convert.ToInt32(o["ParentProcessId"]);
-                        if (parents.Contains(ppid) && !parents.Contains(pid)) r.Add(pid);
+                        int id = Convert.ToInt32(process["ProcessId"]);
+                        int parentId = Convert.ToInt32(process["ParentProcessId"]);
+                        if (parents.Contains(parentId) && !parents.Contains(id)) children.Add(id);
                     }
             }
             catch { }
-            return r;
+            return children;
         }
 
-        // ── 강제 정리: 앱 폴더·제거 프로그램 삭제 + 설치된 앱 목록에서 삭제 ──
+        // ── 강제 정리 ────────────────────────────────────
+        // 제거 프로그램이 실패했을 때: 앱 폴더·제거 프로그램 삭제 + 설치된 앱 목록에서 삭제
 
         public static List<string> ForceClean(InstalledApp a)
         {
             List<string> log = new List<string>();
             List<InstalledApp> others;
-            try { others = ReadApps().Where(x => x.Id != a.Id).ToList(); } catch { others = new List<InstalledApp>(); }
-            foreach (string f in a.Folders)
-            {
-                // 다른 앱이 같은 폴더(또는 그 안)를 쓰면 지우지 않음 (예: 여러 앱이 함께 쓰는 공용 설치 도구 폴더)
-                if (others.Any(o => o.Folders.Any(of => of.Equals(f, StringComparison.OrdinalIgnoreCase) || IsUnder(of, f) || IsUnder(f, of))))
-                { log.Add("폴더 유지(다른 앱과 공유): " + f); continue; }
-                if (!Directory.Exists(f)) continue;
-                try { Directory.Delete(f, true); log.Add("폴더 삭제: " + f); }
-                catch (Exception ex) { log.Add("폴더 일부 삭제 실패: " + f + " (" + ex.Message + ")"); }
-            }
             try
             {
-                using (RegistryKey b = RegistryKey.OpenBaseKey(a.Hive, a.View))
-                    b.DeleteSubKeyTree(a.KeyPath, false);
+                others = ReadApps().Where(x => x.Id != a.Id).ToList();
+            }
+            catch
+            {
+                others = new List<InstalledApp>();
+            }
+
+            foreach (string folder in a.Folders)
+            {
+                // 다른 앱이 같은 폴더(또는 그 안)를 쓰면 지우지 않음 (예: 여러 앱이 함께 쓰는 공용 설치 도구 폴더)
+                if (IsSharedFolder(others, folder))
+                {
+                    log.Add("폴더 유지(다른 앱과 공유): " + folder);
+                    continue;
+                }
+                if (!Directory.Exists(folder)) continue;
+                try
+                {
+                    Directory.Delete(folder, true);
+                    log.Add("폴더 삭제: " + folder);
+                }
+                catch (Exception ex)
+                {
+                    log.Add("폴더 일부 삭제 실패: " + folder + " (" + ex.Message + ")");
+                }
+            }
+
+            try
+            {
+                using (RegistryKey baseKey = RegistryKey.OpenBaseKey(a.Hive, a.View))
+                    baseKey.DeleteSubKeyTree(a.KeyPath, false);
                 log.Add("설치된 앱 목록에서 삭제: " + a.Name);
             }
-            catch (Exception ex) { log.Add("앱 목록 삭제 실패: " + ex.Message); }
+            catch (Exception ex)
+            {
+                log.Add("앱 목록 삭제 실패: " + ex.Message);
+            }
             return log;
+        }
+
+        static bool IsSharedFolder(List<InstalledApp> others, string folder)
+        {
+            return others.Any(o => o.Folders.Any(other =>
+                other.Equals(folder, StringComparison.OrdinalIgnoreCase)
+                || IsUnder(other, folder)
+                || IsUnder(folder, other)));
         }
     }
 }
