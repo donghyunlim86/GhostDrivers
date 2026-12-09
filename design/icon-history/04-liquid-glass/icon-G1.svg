@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ghost Drivers 앱 아이콘 · 글래스모피즘 버전 (구도는 플랫 Z6 과 같음). 렌더: tools\make-icon.ps1 -Edge -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22265E"/>
+      <stop offset="1" stop-color="#140F38"/>
+    </linearGradient>
+    <clipPath id="tileClip"><path d="M56,0 H200 A56,56 0 0 1 256,56 V200 A56,56 0 0 1 200,256 H56 A56,56 0 0 1 0,200 V56 A56,56 0 0 1 56,0 Z"/></clipPath>
+    <clipPath id="ghostClip"><path d="M200,197.5 L200,112 A64,64 0 0 0 72,112 L72,197.5 A20.5,20.5 0 0 0 107,212 A10.25,10.25 0 0 1 121.5,212 A20.5,20.5 0 0 0 150.5,212 A10.25,10.25 0 0 1 165,212 A20.5,20.5 0 0 0 200,197.5 Z"/></clipPath>
+    <filter id="blurBg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blurGlass" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <!-- 유령 유리: 위는 밝고 아래로 진해짐 -->
+    <linearGradient id="ghostTint" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FF7A80" stop-opacity="0.80"/>
+      <stop offset="1" stop-color="#E0303F" stop-opacity="0.72"/>
+    </linearGradient>
+    <!-- 유리 가장자리 빛: 왼쪽 위 밝게, 오른쪽 아래 흐리게 -->
+    <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pupil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F6FC0"/>
+      <stop offset="1" stop-color="#173C73"/>
+    </linearGradient>
+    <linearGradient id="hand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7A80"/>
+      <stop offset="1" stop-color="#E23A47"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 타일 -->
+  <path d="M56,0 H200 A56,56 0 0 1 256,56 V200 A56,56 0 0 1 200,256 H56 A56,56 0 0 1 0,200 V56 A56,56 0 0 1 56,0 Z" fill="url(#tileBg)"/>
+
+  <g clip-path="url(#tileClip)">
+  <g transform="translate(128,128) scale(1.18) translate(-132.5,-132.5)">
+    <!-- 배경 빛 번짐 (유리 뒤로 비칠 색) -->
+    <g id="glow" filter="url(#blurBg)">
+      <circle cx="196" cy="64" r="42" fill="#FF3D8B"/>
+      <circle cx="62" cy="206" r="40" fill="#22C3FF"/>
+      <circle cx="214" cy="214" r="30" fill="#7B5CFF"/>
+    </g>
+    <!-- 그림자 -->
+    <ellipse cx="138" cy="224" rx="62" ry="8" fill="#05051A" opacity="0.55" filter="url(#shadow)"/>
+
+    <!-- 유령 (반투명 유리): 뒤 배경을 흐리게 + 빨간 틴트 + 윗부분 광택 + 가장자리 빛 -->
+    <g clip-path="url(#ghostClip)">
+      <g filter="url(#blurGlass)">
+        <circle cx="196" cy="64" r="42" fill="#FF3D8B"/>
+        <circle cx="62" cy="206" r="40" fill="#22C3FF"/>
+        <circle cx="214" cy="214" r="30" fill="#7B5CFF"/>
+      </g>
+      <path d="M200,197.5 L200,112 A64,64 0 0 0 72,112 L72,197.5 A20.5,20.5 0 0 0 107,212 A10.25,10.25 0 0 1 121.5,212 A20.5,20.5 0 0 0 150.5,212 A10.25,10.25 0 0 1 165,212 A20.5,20.5 0 0 0 200,197.5 Z" fill="url(#ghostTint)"/>
+      <ellipse cx="118" cy="62" rx="50" ry="30" fill="url(#sheen)"/>
+    </g>
+    <path d="M200,197.5 L200,112 A64,64 0 0 0 72,112 L72,197.5 A20.5,20.5 0 0 0 107,212 A10.25,10.25 0 0 1 121.5,212 A20.5,20.5 0 0 0 150.5,212 A10.25,10.25 0 0 1 165,212 A20.5,20.5 0 0 0 200,197.5 Z" fill="none" stroke="url(#rimLight)" stroke-width="2.5"/>
+
+    <!-- 눈 -->
+    <g fill="#FFFFFF">
+      <ellipse cx="110" cy="96" rx="17" ry="22"/>
+      <ellipse cx="156" cy="96" rx="17" ry="22"/>
+    </g>
+    <g fill="url(#pupil)">
+      <ellipse cx="107" cy="100" rx="10" ry="12"/>
+      <ellipse cx="153" cy="100" rx="10" ry="12"/>
+    </g>
+    <g fill="#FFFFFF">
+      <circle cx="104" cy="95" r="3.5"/>
+      <circle cx="150" cy="95" r="3.5"/>
+    </g>
+
+    <!-- 운전대 (서리 낀 유리): 반투명 흰 몸체 + 가장자리 밝은 선 -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="14">
+        <circle cx="112" cy="164" r="34"/>
+        <path d="M112,164 L112,198 M112,164 L145.9,167 M112,164 L78.1,167"/>
+      </g>
+      <circle cx="112" cy="164" r="41" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.5"/>
+      <circle cx="112" cy="164" r="27" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    </g>
+    <circle cx="112" cy="164" r="11" fill="#FFFFFF" fill-opacity="0.6" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.5"/>
+
+    <!-- 손: 운전대 10시·2시, 테 바깥쪽에 반만 걸침 -->
+    <g fill="url(#hand)" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5">
+      <circle cx="147" cy="135" r="16"/>
+      <circle cx="77" cy="135" r="16"/>
+    </g>
+  </g>
+  </g>
+
+  <!-- 타일 가장자리 유리 빛 -->
+  <path d="M56,1 H200 A55,55 0 0 1 255,56 V200 A55,55 0 0 1 200,255 H56 A55,55 0 0 1 1,200 V56 A55,55 0 0 1 56,1 Z" fill="none" stroke="url(#rimLight)" stroke-width="2" opacity="0.5"/>
+</svg>
