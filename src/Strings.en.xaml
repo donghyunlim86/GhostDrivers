@@ -22,14 +22,12 @@
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Devices Windows remembers but that aren't connected now. Device Manager shows them greyed out under Show hidden devices. Removing one deletes only its record. If you plug the device in again, Windows sets it up again.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">Apps that installed the drivers on the Driver packages tab. Apps that also installed drivers for connected devices aren't listed.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">Third-party drivers (oem*.inf) that no connected device uses. Built-in Windows drivers aren't listed.</sys:String>
-  <sys:String x:Key="OldVersion" xml:space="preserve">Old version</sys:String>
-  <sys:String x:Key="OldVersionTip" xml:space="preserve">A newer version of this driver is installed.</sys:String>
-  <sys:String x:Key="DriverBlocked" xml:space="preserve">In use by a ghost device · Remove it on the Devices tab first</sys:String>
+  <sys:String x:Key="OldVersion" xml:space="preserve">Newer version installed</sys:String>
+  <sys:String x:Key="OldVersionTip" xml:space="preserve">A newer version of this driver is installed, so this one is no longer needed.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">Installed by {0}</sys:String>
   <sys:String x:Key="DriverAppRemovableTip" xml:space="preserve">You can remove this app on the Apps tab.</sys:String>
   <sys:String x:Key="DriverAppSharedTip" xml:space="preserve">Not on the Apps tab: this app also installed drivers that connected devices use.</sys:String>
   <sys:String x:Key="DriverNoUsers" xml:space="preserve">Not used by any device</sys:String>
-  <sys:String x:Key="DriverUsers" xml:space="preserve">Used by {0} ghost device|Used by {0} ghost devices</sys:String>
   <sys:String x:Key="UsersMore" xml:space="preserve"> and more</sys:String>
   <sys:String x:Key="AppUninstaller" xml:space="preserve">Runs its uninstaller</sys:String>
   <sys:String x:Key="AppDrivers" xml:space="preserve">Drivers: {0}</sys:String>
@@ -63,11 +61,11 @@
   <sys:String x:Key="ActionNone" xml:space="preserve">Nothing selected</sys:String>
   <sys:String x:Key="ActionDevices" xml:space="preserve">Remove {0} device|Remove {0} devices</sys:String>
   <sys:String x:Key="ActionApps" xml:space="preserve">Remove {0} app|Remove {0} apps</sys:String>
-  <sys:String x:Key="ActionDrivers" xml:space="preserve">Remove {0} driver|Remove {0} drivers</sys:String>
+  <sys:String x:Key="ActionDrivers" xml:space="preserve">Delete {0} driver|Delete {0} drivers</sys:String>
   <sys:String x:Key="ConfirmTitle" xml:space="preserve">{0}?</sys:String>
   <sys:String x:Key="ConfirmDevices" xml:space="preserve">Deletes the record of {0} ghost device.|Deletes the records of {0} ghost devices.</sys:String>
   <sys:String x:Key="ConfirmApps" xml:space="preserve">Runs the uninstaller for {1}. If it doesn't finish, you'll be asked whether to force a cleanup.</sys:String>
-  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">Deletes {0} driver package from the driver store. If you reconnect its device, you may need to install the driver again.|Deletes {0} driver packages from the driver store. If you reconnect their devices, you may need to install the drivers again.</sys:String>
+  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">Deletes {0} driver package from the driver store.|Deletes {0} driver packages from the driver store.</sys:String>
   <sys:String x:Key="ConfirmIrreversible" xml:space="preserve">This can't be undone.</sys:String>
   <sys:String x:Key="ConfirmRestorePoint" xml:space="preserve"> A restore point is created first.</sys:String>
   <sys:String x:Key="Remove" xml:space="preserve">Remove</sys:String>
@@ -124,4 +122,11 @@
   <sys:String x:Key="ScanningApps">Matching apps…</sys:String>
   <sys:String x:Key="ScanWaiting">Waiting</sys:String>
   <sys:String x:Key="ScanFound">{0} found</sys:String>
+
+  <!-- 함께 지워지는 것 -->
+  <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} ghost device · removed with it|{0} ghost devices · removed with it</sys:String>
+  <sys:String x:Key="ConfirmLinkedDevices" xml:space="preserve">Also removes {0} ghost device that uses them.|Also removes {0} ghost devices that use them.</sys:String>
+  <sys:String x:Key="ConfirmLinkedDrivers" xml:space="preserve">Also deletes {0} driver package no other device uses.|Also deletes {0} driver packages no other device uses.</sys:String>
+  <sys:String x:Key="ConfirmNoNewer" xml:space="preserve">No newer version is installed for {0} of these drivers. If you plug that hardware in again, Windows Update usually reinstalls the driver.</sys:String>
+  <sys:String x:Key="Delete" xml:space="preserve">Delete</sys:String>
 </ResourceDictionary>

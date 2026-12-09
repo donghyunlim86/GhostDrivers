@@ -22,14 +22,12 @@
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Windows 가 기억하지만 지금 연결돼 있지 않은 장치입니다. 장치 관리자에서 '숨김 장치 표시'를 켜면 흐리게 보입니다. 제거하면 등록 정보만 지워지고, 장치를 다시 연결하면 Windows 가 새로 인식합니다.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">드라이버 패키지 탭의 드라이버를 설치한 앱입니다. 연결된 장치가 쓰는 드라이버도 함께 설치한 앱은 나오지 않습니다.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">따로 설치된 드라이버(oem*.inf) 중 연결된 장치가 쓰지 않는 것입니다. Windows 기본 드라이버는 나오지 않습니다.</sys:String>
-  <sys:String x:Key="OldVersion" xml:space="preserve">옛 버전</sys:String>
-  <sys:String x:Key="OldVersionTip" xml:space="preserve">이 드라이버의 더 새 버전이 설치돼 있습니다.</sys:String>
-  <sys:String x:Key="DriverBlocked" xml:space="preserve">유령 장치가 사용 중 · 장치 탭에서 먼저 제거하세요</sys:String>
+  <sys:String x:Key="OldVersion" xml:space="preserve">새 버전 있음</sys:String>
+  <sys:String x:Key="OldVersionTip" xml:space="preserve">이 드라이버의 더 새 버전이 설치돼 있어서 이 버전은 필요 없습니다.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">설치 앱: {0}</sys:String>
   <sys:String x:Key="DriverAppRemovableTip" xml:space="preserve">앱 탭에서 이 앱을 제거할 수 있습니다.</sys:String>
   <sys:String x:Key="DriverAppSharedTip" xml:space="preserve">앱 탭에 없음: 이 앱은 연결된 장치가 쓰는 드라이버도 설치했습니다.</sys:String>
   <sys:String x:Key="DriverNoUsers" xml:space="preserve">사용하는 장치 없음</sys:String>
-  <sys:String x:Key="DriverUsers" xml:space="preserve">유령 장치 {0}개가 사용</sys:String>
   <sys:String x:Key="UsersMore" xml:space="preserve"> 외</sys:String>
   <sys:String x:Key="AppUninstaller" xml:space="preserve">제거 프로그램 실행</sys:String>
   <sys:String x:Key="AppDrivers" xml:space="preserve">설치한 드라이버: {0}</sys:String>
@@ -63,11 +61,11 @@
   <sys:String x:Key="ActionNone" xml:space="preserve">선택한 항목 없음</sys:String>
   <sys:String x:Key="ActionDevices" xml:space="preserve">장치 {0}개 제거</sys:String>
   <sys:String x:Key="ActionApps" xml:space="preserve">앱 {0}개 제거</sys:String>
-  <sys:String x:Key="ActionDrivers" xml:space="preserve">드라이버 {0}개 제거</sys:String>
+  <sys:String x:Key="ActionDrivers" xml:space="preserve">드라이버 {0}개 삭제</sys:String>
   <sys:String x:Key="ConfirmTitle" xml:space="preserve">{0}할까요?</sys:String>
   <sys:String x:Key="ConfirmDevices" xml:space="preserve">유령 장치 {0}개의 등록 정보를 삭제합니다.</sys:String>
   <sys:String x:Key="ConfirmApps" xml:space="preserve">{1} 앱의 제거 프로그램을 실행합니다. 제거가 끝나지 않으면 강제로 정리할지 다시 묻습니다.</sys:String>
-  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">드라이버 패키지 {0}개를 드라이버 저장소에서 삭제합니다. 해당 장치를 다시 연결하면 드라이버를 새로 설치해야 할 수 있습니다.</sys:String>
+  <sys:String x:Key="ConfirmDrivers" xml:space="preserve">드라이버 패키지 {0}개를 드라이버 저장소에서 삭제합니다.</sys:String>
   <sys:String x:Key="ConfirmIrreversible" xml:space="preserve">이 작업은 되돌릴 수 없습니다.</sys:String>
   <sys:String x:Key="ConfirmRestorePoint" xml:space="preserve"> 시작 전에 복원 지점을 만듭니다.</sys:String>
   <sys:String x:Key="Remove" xml:space="preserve">제거</sys:String>
@@ -124,4 +122,11 @@
   <sys:String x:Key="ScanningApps">앱 연결 중…</sys:String>
   <sys:String x:Key="ScanWaiting">대기 중</sys:String>
   <sys:String x:Key="ScanFound">{0}개 찾음</sys:String>
+
+  <!-- 함께 지워지는 것 -->
+  <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">유령 장치 {0}개 · 함께 지워짐</sys:String>
+  <sys:String x:Key="ConfirmLinkedDevices" xml:space="preserve">이 드라이버를 쓰는 유령 장치 {0}개도 함께 제거합니다.</sys:String>
+  <sys:String x:Key="ConfirmLinkedDrivers" xml:space="preserve">다른 장치가 쓰지 않는 드라이버 패키지 {0}개도 함께 삭제합니다.</sys:String>
+  <sys:String x:Key="ConfirmNoNewer" xml:space="preserve">이 중 {0}개는 새 버전이 설치돼 있지 않습니다. 그 하드웨어를 다시 연결하면 보통 Windows 업데이트가 드라이버를 다시 설치합니다.</sys:String>
+  <sys:String x:Key="Delete" xml:space="preserve">삭제</sys:String>
 </ResourceDictionary>

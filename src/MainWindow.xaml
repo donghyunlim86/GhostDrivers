@@ -864,8 +864,10 @@
                     <Border x:Name="Card" Style="{StaticResource Card}" Margin="0,0,0,4" Padding="16,12" MinHeight="64" Visibility="{Binding Visibility}">
                       <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanToggle}" Padding="16,0,0,0">
                         <Grid>
-                          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                          <StackPanel>
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                          <!-- 장치 종류 아이콘 (장치 탭 그룹과 같은 아이콘) -->
+                          <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" VerticalAlignment="Top" Margin="0,2,16,0"/>
+                          <StackPanel Grid.Column="1">
                             <StackPanel Orientation="Horizontal">
                               <TextBlock Text="{Binding InfName}" FontFamily="{DynamicResource MonoFont}" Style="{StaticResource BodyStrongText}"/>
                               <TextBlock Text="{Binding OriginalLabel}" FontFamily="{DynamicResource MonoFont}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="6,0,0,0"/>
@@ -880,11 +882,13 @@
                               <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
                               <TextBlock Text="{Binding AppText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <TextBlock Text="{Binding UsersText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock Visibility="{Binding BlockedVisibility}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,2,0,0"
-                                       Text="{DynamicResource DriverBlocked}"/>
+                            <!-- 이 드라이버를 쓰는 유령 장치: 드라이버와 함께 지워짐 (장치 이름은 툴팁) -->
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding LinkedVisibility}" ToolTip="{Binding UsersText}" Background="Transparent" Margin="0,2,0,0">
+                              <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding LinkedText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                            </StackPanel>
                           </StackPanel>
-                          <Border x:Name="Pill" Grid.Column="1" Style="{StaticResource StatusPill}">
+                          <Border x:Name="Pill" Grid.Column="2" Style="{StaticResource StatusPill}">
                             <StackPanel Orientation="Horizontal">
                               <TextBlock x:Name="PillIcon" Style="{StaticResource Icon}" FontSize="12"/>
                               <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="6,0,0,0"/>
@@ -1131,13 +1135,26 @@
           <Border Background="{DynamicResource LayerFillColorAltBrush}" CornerRadius="8,8,0,0" Padding="24">
             <StackPanel>
               <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-              <TextBlock x:Name="ConfirmMessage" TextWrapping="Wrap" LineHeight="20"/>
+              <StackPanel>
+                <TextBlock x:Name="ConfirmMessage" TextWrapping="Wrap" LineHeight="20"/>
+                <!-- 함께 지워지는 것 -->
+                <DockPanel x:Name="ConfirmLinked" Margin="0,12,0,0">
+                  <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="14" VerticalAlignment="Top" Margin="0,3,10,0"/>
+                  <TextBlock x:Name="ConfirmLinkedText" TextWrapping="Wrap" LineHeight="20"/>
+                </DockPanel>
+                <!-- 새 버전이 없는 드라이버가 있을 때 -->
+                <DockPanel x:Name="ConfirmNote" Margin="0,8,0,0">
+                  <TextBlock Text="&#xE946;" Style="{StaticResource Icon}" FontSize="14" VerticalAlignment="Top" Margin="0,3,10,0"/>
+                  <TextBlock x:Name="ConfirmNoteText" TextWrapping="Wrap" LineHeight="20"/>
+                </DockPanel>
+                <TextBlock x:Name="ConfirmFooter" TextWrapping="Wrap" LineHeight="20" Margin="0,12,0,0"/>
+              </StackPanel>
             </StackPanel>
           </Border>
           <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="24">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Button x:Name="ConfirmOk" Style="{StaticResource AccentButton}" Content="{DynamicResource Remove}"/>
+              <Button x:Name="ConfirmOk" Style="{StaticResource AccentButton}" />
               <Button x:Name="ConfirmCancel" Grid.Column="2" Style="{StaticResource FluentButton}" Content="{DynamicResource Cancel}"/>
             </Grid>
           </Border>

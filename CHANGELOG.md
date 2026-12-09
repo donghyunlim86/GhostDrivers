@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Devices and driver packages are removed together: deleting a driver package also removes the ghost devices that use it, and removing devices also deletes the driver packages no other device uses. No more "remove it on the Devices tab first"
+- Driver packages: no greyed-out rows, a device-class icon on each row, "Newer version installed" instead of "Old version"
+- The confirm dialog lists what is removed along with your selection
 - Scan progress: a progress bar, the item being checked, and three steps (devices, driver packages, apps) with live counts
 - Start screen: the app no longer scans on launch. Press **Scan** to begin; nothing is removed until you confirm
 - More breathing room in the navigation pane

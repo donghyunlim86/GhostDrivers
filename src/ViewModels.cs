@@ -197,8 +197,12 @@ namespace GhostDrivers
         public string OriginalInf { get; set; }
         public string Provider { get; set; }
         public string Version { get; set; }
-        public string ClassDisplay { get; set; }
+        public string ClassName { get; set; }
         public bool IsOldVersion { get; set; }
+
+        // 장치 종류 이름·아이콘 (언어를 바꾸면 이름도 바뀌도록 읽을 때 계산)
+        public string ClassDisplay { get { return ClassName == null ? null : ClassCatalog.DisplayName(ClassName); } }
+        public string Glyph { get { return ClassCatalog.Glyph(ClassName); } }
         public InstalledApp App { get; set; }
         public bool AppShared { get; set; }
 
@@ -238,34 +242,47 @@ namespace GhostDrivers
                 if (Provider != null) parts.Add(Provider);
                 if (ClassDisplay != null) parts.Add(ClassDisplay);
                 if (Version != null) parts.Add("v" + Version);
-                parts.Add(Users.Count == 0 ? Loc.T("DriverNoUsers") : Loc.N("DriverUsers", Users.Count));
+                if (Users.Count == 0) parts.Add(Loc.T("DriverNoUsers"));
                 return string.Join("  ·  ", parts);
             }
         }
 
-        // 이름은 4개까지만 보여 주고 나머지는 ' 외'
+        // 이 드라이버를 쓰는 유령 장치 중 아직 남은 것 (드라이버를 지우면 함께 지워짐)
+        public List<DeviceItem> RemainingUsers
+        {
+            get { return Users.Where(u => u.Status != "Removed").ToList(); }
+        }
+
+        // 예: "유령 장치 4개 · 함께 지워짐"
+        public string LinkedText
+        {
+            get
+            {
+                int count = RemainingUsers.Count;
+                return count == 0 ? null : Loc.N("DriverLinkedDevices", count);
+            }
+        }
+
+        public Visibility LinkedVisibility
+        {
+            get { return LinkedText != null && CanEdit ? Visibility.Visible : Visibility.Collapsed; }
+        }
+
+        // 연결 줄에 마우스를 올리면 나오는 장치 이름 (10개까지)
         public string UsersText
         {
             get
             {
-                List<string> names = Users.Select(u => u.Name).Distinct().ToList();
-                return string.Join(", ", names.Take(4)) + (names.Count > 4 ? Loc.T("UsersMore") : "");
+                List<string> names = RemainingUsers.Select(u => u.Name).Distinct().ToList();
+                return string.Join("\n", names.Take(10)) + (names.Count > 10 ? "\n" + Loc.T("UsersMore").Trim() : "");
             }
         }
 
-        // 이 드라이버를 쓰는 유령 장치가 아직 남아 있으면 삭제할 수 없음 → 장치 탭에서 먼저 제거
-        public bool IsBlocked { get { return Users.Any(u => u.Status != "Removed"); } }
-
-        public Visibility BlockedVisibility
-        {
-            get { return IsBlocked && CanEdit ? Visibility.Visible : Visibility.Collapsed; }
-        }
-
-        public bool CanToggle { get { return CanEdit && !IsBlocked; } }
+        public bool CanToggle { get { return CanEdit; } }
 
         public bool IsChecked
         {
-            get { return isChecked && !IsBlocked; }
+            get { return isChecked; }
             set
             {
                 if (!CanToggle) return;
@@ -298,13 +315,13 @@ namespace GhostDrivers
         {
             status = newStatus;
             StatusText = text;
-            Raise("Status", "StatusText", "CanToggle", "BlockedVisibility");
+            Raise("Status", "StatusText", "CanToggle", "LinkedText", "LinkedVisibility");
         }
 
-        // 장치 선택이 바뀌면 '막힘' 여부도 바뀔 수 있음
+        // 장치가 지워지면 연결 줄도 바뀜
         public void Refresh()
         {
-            Raise("IsChecked", "CanToggle", "BlockedVisibility");
+            Raise("IsChecked", "CanToggle", "LinkedText", "LinkedVisibility", "UsersText");
         }
     }
 
@@ -659,6 +676,24 @@ namespace GhostDrivers
             }
         }
 
+        // ── 함께 지워지는 것 ─────────────────────────────
+
+        // 드라이버를 지우면: 그 드라이버를 쓰는 유령 장치도 함께
+        public List<DeviceItem> DevicesUsing(IEnumerable<DriverItem> drivers)
+        {
+            return drivers.SelectMany(d => d.RemainingUsers).Where(u => u.CanEdit).Distinct().ToList();
+        }
+
+        // 장치를 지우면: 그 장치들이 쓰던 드라이버 중, 남은 장치가 더 이상 쓰지 않게 되는 것만 함께
+        // (같은 드라이버를 쓰는 다른 장치가 남아 있으면 드라이버는 남김)
+        public List<DriverItem> DriversFreedBy(ICollection<DeviceItem> devices)
+        {
+            return Drivers.Where(d => d.CanEdit
+                                   && d.RemainingUsers.Count > 0
+                                   && d.RemainingUsers.All(devices.Contains))
+                          .ToList();
+        }
+
         public void OnSelectionChanged()
         {
             foreach (DriverItem driver in Drivers)
@@ -772,7 +807,7 @@ namespace GhostDrivers
                 driver.OriginalInf = package.OriginalInf;
                 driver.Provider = package.Provider;
                 driver.Version = package.Version;
-                driver.ClassDisplay = package.ClassName == null ? null : ClassCatalog.DisplayName(package.ClassName);
+                driver.ClassName = package.ClassName;
                 foreach (string id in package.GhostUsers)
                 {
                     DeviceItem user;

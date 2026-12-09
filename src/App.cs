@@ -271,30 +271,78 @@ namespace GhostDrivers
 
         // ── 제거 확인 ────────────────────────────────────
 
+        // 지금 탭에서 지울 것과, 그 때문에 함께 지워지는 것
+        //  - 장치 탭: 고른 장치 + 그 장치들만 쓰던 드라이버
+        //  - 드라이버 탭: 고른 드라이버 + 그 드라이버를 쓰는 유령 장치
+        //  - 앱 탭: 고른 앱 (앱이 설치한 드라이버는 앱과 함께 사라짐)
+        class RemovalPlan
+        {
+            public List<DeviceItem> Devices = new List<DeviceItem>();
+            public List<AppItem> Apps = new List<AppItem>();
+            public List<DriverItem> Drivers = new List<DriverItem>();
+            public int LinkedCount;   // 함께 지워지는 수 (장치 탭이면 드라이버, 드라이버 탭이면 장치)
+        }
+
+        static RemovalPlan PlanRemoval()
+        {
+            RemovalPlan plan = new RemovalPlan();
+            string tab = model.ActiveTab;
+            if (tab == MainModel.DevicesTab)
+            {
+                plan.Devices = model.AllDevices.Where(d => d.IsPendingRemoval).ToList();
+                plan.Drivers = model.DriversFreedBy(plan.Devices);
+                plan.LinkedCount = plan.Drivers.Count;
+            }
+            if (tab == MainModel.DriversTab)
+            {
+                plan.Drivers = model.Drivers.Where(d => d.IsChecked && d.CanEdit).ToList();
+                plan.Devices = model.DevicesUsing(plan.Drivers);
+                plan.LinkedCount = plan.Devices.Count;
+            }
+            if (tab == MainModel.AppsTab)
+                plan.Apps = model.Apps.Where(a => a.IsChecked && a.CanEdit).ToList();
+            return plan;
+        }
+
         // Preview 가 리플렉션으로 이 이름을 찾으므로 이름·static·private 을 유지할 것
         static void AskConfirm()
         {
-            // 지금 탭에서 선택한 것만 (다른 탭의 선택은 그 탭에서 따로 제거)
-            int deviceCount = model.PendingDeviceCount;
-            int appCount = model.PendingAppCount;
-            int driverCount = model.PendingDriverCount;
-            if (deviceCount == 0 && appCount == 0 && driverCount == 0) return;
-
-            List<string> lines = new List<string>();
-            if (deviceCount > 0)
-                lines.Add(Loc.N("ConfirmDevices", deviceCount));
-            if (appCount > 0)
+            RemovalPlan plan = PlanRemoval();
+            string tab = model.ActiveTab;
+            string message = null, linked = null;
+            if (tab == MainModel.DevicesTab && plan.Devices.Count > 0)
             {
-                string appNames = string.Join(", ", model.Apps.Where(a => a.IsChecked && a.CanEdit).Select(a => a.Name));
-                lines.Add(Loc.N("ConfirmApps", appCount, appNames));
+                message = Loc.N("ConfirmDevices", plan.Devices.Count);
+                if (plan.LinkedCount > 0) linked = Loc.N("ConfirmLinkedDrivers", plan.LinkedCount);
             }
-            if (driverCount > 0)
-                lines.Add(Loc.N("ConfirmDrivers", driverCount));
-            lines.Add(Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : ""));
+            else if (tab == MainModel.DriversTab && plan.Drivers.Count > 0)
+            {
+                message = Loc.N("ConfirmDrivers", plan.Drivers.Count);
+                if (plan.LinkedCount > 0) linked = Loc.N("ConfirmLinkedDevices", plan.LinkedCount);
+            }
+            else if (tab == MainModel.AppsTab && plan.Apps.Count > 0)
+            {
+                message = Loc.N("ConfirmApps", plan.Apps.Count, string.Join(", ", plan.Apps.Select(a => a.Name)));
+            }
+            if (message == null) return;
+
+            // 새 버전이 없는 드라이버를 지우면, 그 하드웨어를 다시 꽂을 때 드라이버를 새로 받아야 함
+            int noNewer = plan.Drivers.Count(d => !d.IsOldVersion);
+            string note = noNewer > 0 ? Loc.T("ConfirmNoNewer", noNewer) : null;
 
             Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
-            Find<TextBlock>("ConfirmMessage").Text = string.Join("\n\n", lines);
+            Find<TextBlock>("ConfirmMessage").Text = message;
+            ShowConfirmLine("ConfirmLinked", linked);
+            ShowConfirmLine("ConfirmNote", note);
+            Find<TextBlock>("ConfirmFooter").Text = Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : "");
+            Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : "Remove");
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Visible;
+        }
+
+        static void ShowConfirmLine(string name, string text)
+        {
+            Find<TextBlock>(name + "Text").Text = text;
+            Find<FrameworkElement>(name).Visibility = text == null ? Visibility.Collapsed : Visibility.Visible;
         }
 
         static void HideConfirm()
@@ -319,16 +367,13 @@ namespace GhostDrivers
 
         static async Task RemoveSelected()
         {
-            // 지금 탭의 선택만 지움
-            string tab = model.ActiveTab;
-            List<DeviceItem> devices = tab != MainModel.DevicesTab ? new List<DeviceItem>()
-                : model.AllDevices.Where(d => d.IsPendingRemoval).ToList();
-            List<AppItem> apps = tab != MainModel.AppsTab ? new List<AppItem>()
-                : model.Apps.Where(a => a.IsChecked && a.CanEdit).ToList();
+            // 지금 탭의 선택과, 그 때문에 함께 지워지는 것
+            RemovalPlan plan = PlanRemoval();
+            List<DeviceItem> devices = plan.Devices;
+            List<AppItem> apps = plan.Apps;
 
             Removal run = new Removal();
-            run.Drivers = tab != MainModel.DriversTab ? new List<DriverItem>()
-                : model.Drivers.Where(d => d.IsChecked && d.CanEdit).ToList();
+            run.Drivers = plan.Drivers;
             run.Total = devices.Count + apps.Count + run.Drivers.Count;
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
@@ -464,8 +509,8 @@ namespace GhostDrivers
         {
             foreach (DriverItem driver in run.Drivers)
             {
-                // 이 드라이버를 쓰던 장치가 남아 있으면 지우지 않음
-                if (driver.Users.Any(u => u.Status != "Removed"))
+                // 함께 지우려던 장치 제거에 실패해 아직 쓰는 장치가 남았으면 드라이버는 남김
+                if (driver.RemainingUsers.Count > 0)
                 {
                     run.DriversFailed++;
                     driver.SetStatus("Failed", Loc.T("StatusSkippedInUse"));
@@ -660,6 +705,16 @@ namespace GhostDrivers
             {
                 model.RestorePoint = true;
                 model.SetAllDevices(true);
+                typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+            }
+            if (mode == "confirm-drivers")
+            {
+                // 유령 장치가 쓰는 드라이버와 옛 버전을 섞어 몇 개 고름
+                ((RadioButton)window.FindName("NavDrivers")).IsChecked = true;
+                model.RestorePoint = true;
+                foreach (DriverItem driver in model.Drivers.Where(d => d.Users.Count > 0).Take(2)
+                                              .Concat(model.Drivers.Where(d => d.IsOldVersion).Take(1)))
+                    driver.IsChecked = true;
                 typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             }
             if (mode == "collapsed")
