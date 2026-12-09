@@ -1,4 +1,4 @@
-<p align="center"><img src="design/readme-hero.png" width="800" alt="Ghost Drivers"></p>
+<p align="center"><img src="docs/readme-hero.png" width="800" alt="Ghost Drivers"></p>
 
 <p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a></p>
 
@@ -53,7 +53,6 @@ build.cmd
 | `assets/` | App icon sources (glass / flat / 16px pixel art) |
 | `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
 | `tools/check-strings.ps1` | Checks every language for missing text |
-| `design/icon-history/` | How the icon was designed |
 
 After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 

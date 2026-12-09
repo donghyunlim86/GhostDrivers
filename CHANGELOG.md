@@ -38,7 +38,6 @@ First release.
   - 20–40px: flat colors
   - 16px: pixel art
 - Icon tools: `tools/make-icon.ps1`, `tools/build-icon.ps1`
-- Design process: [design/icon-history](design/icon-history)
 
 ## v0.9 — RemoveGhosts (preview)
 
