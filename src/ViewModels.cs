@@ -439,6 +439,14 @@ namespace GhostDrivers
 
         public bool IsIdle { get { return !isBusy; } }
 
+        // 한 번이라도 검사했는지 (그 전엔 시작 화면을 보여 줌)
+        bool hasScanned;
+        public bool HasScanned
+        {
+            get { return hasScanned; }
+            set { Set(ref hasScanned, value, "HasScanned"); }
+        }
+
         public Visibility ProgressVisibility
         {
             get { return isBusy && progress > 0 ? Visibility.Visible : Visibility.Collapsed; }

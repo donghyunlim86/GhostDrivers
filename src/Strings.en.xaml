@@ -111,4 +111,10 @@
   <sys:String x:Key="LogAppEntryDeleted" xml:space="preserve">Removed from installed apps: {0}</sys:String>
   <sys:String x:Key="LogAppEntryFailed" xml:space="preserve">Couldn't remove from installed apps: {0}</sys:String>
   <sys:String x:Key="ClassOther" xml:space="preserve">Other</sys:String>
+
+  <!-- 시작 화면 -->
+  <sys:String x:Key="StartTitle">Clean up ghost drivers</sys:String>
+  <sys:String x:Key="StartDesc">Find devices, drivers and apps left behind by hardware&#10;you no longer use.</sys:String>
+  <sys:String x:Key="Scan">Scan</sys:String>
+  <sys:String x:Key="StartNote">Nothing is removed until you confirm.</sys:String>
 </ResourceDictionary>

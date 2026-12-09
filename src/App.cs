@@ -65,14 +65,13 @@ namespace GhostDrivers
             window.DataContext = model;
             Loc.Use(language, window);
             Fluent.Attach(window);
-            AppIcon.Attach(window, "TitleIcon", "AboutIcon");
+            AppIcon.Attach(window, "TitleIcon", "StartIcon", "AboutIcon");
             Wire();
 
 #if PREVIEW
             if (args.Length >= 2 && args[0] == "--preview")
                 return Preview.Run(app, window, model, args, excludeClass, excludeName);
 #endif
-            window.Loaded += async (s, e) => await Rescan();
             return app.Run(window);
         }
 
@@ -174,6 +173,7 @@ namespace GhostDrivers
             Find<Button>("DrvSelectAll").Click += (s, e) => model.SetAllDrivers(true);
             Find<Button>("DrvSelectNone").Click += (s, e) => model.SetAllDrivers(false);
 
+            Find<Button>("ScanButton").Click += async (s, e) => await Rescan();
             Find<Button>("RescanButton").Click += async (s, e) => await Rescan();
             Find<Button>("RemoveButton").Click += (s, e) => AskConfirm();
             Find<Button>("ConfirmCancel").Click += (s, e) => HideConfirm();
@@ -187,7 +187,7 @@ namespace GhostDrivers
 
             model.PropertyChanged += (s, e) =>
             {
-                if (e.PropertyName == "ContentState") UpdateStatePanel();
+                if (e.PropertyName == "ContentState" || e.PropertyName == "HasScanned") UpdateStatePanel();
             };
             ShowPage(DevicesPage);
         }
@@ -225,13 +225,17 @@ namespace GhostDrivers
             if (page == DevicesPage) model.ActiveTab = MainModel.DevicesTab;
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
-            Find<FrameworkElement>("ActionBar").Visibility = page == SettingsPage ? Visibility.Collapsed : Visibility.Visible;
             UpdateStatePanel();
         }
 
+        // 검사 전엔 시작 화면 (설정 화면 제외).
         // '검사 중'은 장치·앱·드라이버 화면 모두, '유령 장치 없음'은 장치 화면에서만 표시
         static void UpdateStatePanel()
         {
+            bool onSettings = currentPage == SettingsPage;
+            Find<FrameworkElement>("StartPanel").Visibility = !model.HasScanned && !onSettings ? Visibility.Visible : Visibility.Collapsed;
+            Find<FrameworkElement>("ActionBar").Visibility = model.HasScanned && !onSettings ? Visibility.Visible : Visibility.Collapsed;
+
             bool isLoading = model.ContentState == "Loading";
             bool show = currentPage == DevicesPage
                      || ((currentPage == DriversPage || currentPage == AppsPage) && isLoading);
@@ -258,6 +262,7 @@ namespace GhostDrivers
             }
             finally
             {
+                model.HasScanned = true;
                 model.IsBusy = false;
             }
         }
@@ -592,6 +597,9 @@ namespace GhostDrivers
             model.IsBusy = false;
 
             string mode = args.Length >= 3 ? args[2] : "devices";
+            // start: 검사 전 시작 화면, scanning: 시작 화면에서 검사 중
+            model.HasScanned = mode != "start" && mode != "scanning";
+            model.IsBusy = mode == "scanning";
             bool dark = args.Length >= 4 && args[3] == "dark";
             SetUpMode(window, model, mode);
 

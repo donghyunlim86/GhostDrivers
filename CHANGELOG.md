@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Start screen: the app no longer scans on launch. Press **Scan** to begin; nothing is removed until you confirm
+- More breathing room in the navigation pane
 - English and Korean interface, English by default. Pick the language in Settings; it's saved to `GhostDrivers.ini`
 - Less text on screen: long notes moved into info (ⓘ) tooltips or next to the item they're about
 - Settings: new Language option
