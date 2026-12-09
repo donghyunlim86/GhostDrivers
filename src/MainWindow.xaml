@@ -277,6 +277,36 @@
       </Style.Triggers>
     </Style>
 
+    <!-- 탭 제목 아래의 설명 -->
+    <Style x:Key="PageDescription" TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="18"/>
+      <Setter Property="MaxWidth" Value="480"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+
+    <!-- 목록이 비었을 때: 목록 자리 한가운데 체크 표시 + 문구 (Content 가 null 이면 숨김) -->
+    <Style x:Key="EmptyState" TargetType="ContentControl">
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <StackPanel>
+              <TextBlock Text="&#xE930;" FontFamily="{DynamicResource SymbolFont}" FontSize="40" HorizontalAlignment="Center" Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+              <TextBlock Text="{Binding}" FontFamily="{DynamicResource DisplayFont}" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0"/>
+            </StackPanel>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Content" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+      </Style.Triggers>
+    </Style>
+
     <!-- ── 콤보 상자 (Fluent: 높이 32, 모서리 4, 목록 모서리 8) ──────────── -->
     <Style x:Key="FluentComboBoxItem" TargetType="ComboBoxItem">
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
@@ -673,11 +703,8 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource TitleText}"/>
-                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DevicesInfo}" Margin="10,6,0,0"/>
-              </StackPanel>
-                <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource DevicesInfo}" Style="{StaticResource PageDescription}"/>
               </StackPanel>
               <ContentControl x:Name="DevicesExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -696,6 +723,7 @@
               </StackPanel>
             </Grid>
 
+            <ContentControl Grid.Row="2" Content="{Binding DeviceEmptyText}" Style="{StaticResource EmptyState}"/>
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
               <ItemsControl ItemsSource="{Binding Groups}">
                 <ItemsControl.ItemTemplate>
@@ -817,11 +845,8 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}"/>
-                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource AppsInfo}" Margin="10,6,0,0"/>
-                </StackPanel>
-                <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource AppsInfo}" Style="{StaticResource PageDescription}"/>
               </StackPanel>
               <ContentControl x:Name="AppsExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -840,7 +865,7 @@
               </StackPanel>
             </Grid>
 
-            <TextBlock Grid.Row="3" Text="{Binding AppEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
+            <ContentControl Grid.Row="3" Content="{Binding AppEmptyText}" Style="{StaticResource EmptyState}"/>
             <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
               <ItemsControl ItemsSource="{Binding Apps}">
                 <ItemsControl.ItemTemplate>
@@ -893,11 +918,8 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}"/>
-                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DriversInfo}" Margin="10,6,0,0"/>
-                </StackPanel>
-                <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource DriversInfo}" Style="{StaticResource PageDescription}"/>
               </StackPanel>
               <ContentControl x:Name="DriversExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -916,7 +938,7 @@
               </StackPanel>
             </Grid>
 
-            <TextBlock Grid.Row="3" Text="{Binding DriverEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
+            <ContentControl Grid.Row="3" Content="{Binding DriverEmptyText}" Style="{StaticResource EmptyState}"/>
             <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
               <ItemsControl ItemsSource="{Binding Drivers}">
                 <ItemsControl.ItemTemplate>
@@ -986,11 +1008,8 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}"/>
-                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource RenumberInfo}" Margin="10,6,0,0"/>
-                </StackPanel>
-                <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource RenumberInfo}" Style="{StaticResource PageDescription}"/>
               </StackPanel>
               <ContentControl x:Name="RenumberExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
@@ -999,7 +1018,7 @@
               <Button x:Name="NumRescan" Style="{StaticResource RescanTabButton}"/>
             </StackPanel>
 
-            <TextBlock Grid.Row="2" Text="{Binding RenumberEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
+            <ContentControl Grid.Row="2" Content="{Binding RenumberEmptyText}" Style="{StaticResource EmptyState}"/>
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
               <ItemsControl ItemsSource="{Binding Renumbers}">
                 <ItemsControl.ItemTemplate>
@@ -1135,63 +1154,6 @@
             </StackPanel>
           </ScrollViewer>
 
-          <!-- ── 검사 중 / 빈 상태 (페이지 위에 겹쳐 표시) ──────────── -->
-          <Grid x:Name="StatePanel" IsHitTestVisible="False">
-            <Grid.Style>
-              <Style TargetType="Grid">
-                <Setter Property="Visibility" Value="Collapsed"/>
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding ContentState}" Value="Loading"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                  <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </Grid.Style>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,80,0,0">
-              <!-- ProgressRing -->
-              <Grid Width="40" Height="40" HorizontalAlignment="Center">
-                <Grid.Style>
-                  <Style TargetType="Grid">
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
-                    </Style.Triggers>
-                  </Style>
-                </Grid.Style>
-                <Ellipse Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="4" StrokeDashArray="7 30" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
-                  <Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform>
-                  <Ellipse.Triggers>
-                    <EventTrigger RoutedEvent="Loaded">
-                      <BeginStoryboard>
-                        <Storyboard RepeatBehavior="Forever">
-                          <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1"/>
-                        </Storyboard>
-                      </BeginStoryboard>
-                    </EventTrigger>
-                  </Ellipse.Triggers>
-                </Ellipse>
-              </Grid>
-              <TextBlock Text="&#xE930;" FontSize="40" HorizontalAlignment="Center" Foreground="{DynamicResource SystemFillColorSuccessBrush}">
-                <TextBlock.Style>
-                  <Style TargetType="TextBlock" BasedOn="{StaticResource Icon}">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                    </Style.Triggers>
-                  </Style>
-                </TextBlock.Style>
-              </TextBlock>
-              <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center">
-                <TextBlock.Style>
-                  <Style TargetType="TextBlock" BasedOn="{StaticResource SubtitleText}">
-                    <Setter Property="Text" Value="{DynamicResource Scanning}"/>
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding ContentState}" Value="Empty"><Setter Property="Text" Value="{DynamicResource NoGhosts}"/></DataTrigger>
-                    </Style.Triggers>
-                  </Style>
-                </TextBlock.Style>
-              </TextBlock>
-            </StackPanel>
-          </Grid>
-
           <!-- ── 하단 명령 영역 ──────────── -->
           <Border x:Name="ActionBar" Grid.Row="1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="40,16,40,20">
             <Grid>
@@ -1213,7 +1175,7 @@
           <Grid x:Name="HomePage" Grid.RowSpan="2">
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0,40,40">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0">
               <Image x:Name="StartIcon" Width="144" Height="144" HorizontalAlignment="Center"/>
               <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"

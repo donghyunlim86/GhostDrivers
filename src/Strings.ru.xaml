@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">Выбрать все</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Снять выделение</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Исключения из GhostDrivers.ini (например, устройства Bluetooth) пропускаются.</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Устройства, которые Windows помнит, но которые сейчас не подключены. В диспетчере устройств они отображаются серым, если включен параметр «Показать скрытые устройства». При удалении стирается только запись об устройстве. Если снова подключить устройство, Windows настроит его заново.</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">Приложения, установившие драйверы с вкладки «Пакеты драйверов». Приложения, которые также установили драйверы для подключенных устройств, здесь не показаны.</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">Сторонние драйверы (oem*.inf), которые не использует ни одно подключенное устройство. Встроенные драйверы Windows здесь не показаны.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Устройства, которые использовались раньше, но сейчас не подключены. Диспетчер устройств их скрывает. Если снова подключить устройство, Windows настроит его заново.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">Приложения, установившие драйверы, которые больше не используются. Приложения, нужные подключенным устройствам, не показаны.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">Драйверы, которые не использует ни одно подключенное устройство. Встроенные драйверы Windows не показаны.</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">Есть новая версия</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">Установлена более новая версия этого драйвера, поэтому эта версия больше не нужна.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">Установлен приложением {0}</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Изменения можно будет отменить с помощью восстановления системы</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Добавляет около минуты перед началом удаления.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Вести журнал удаления</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Сохраняется рядом с GhostDrivers.exe</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Сохраняется в папке с приложением</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Имя файла: GhostDrivers_дата_время.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">О программе</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Версия {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">Вкл.</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">Откл.</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">Сканирование устройств…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">Фантомных устройств нет</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">Ошибка сканирования: {0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">Найдено {0} неподключенное устройство|Найдено {0} неподключенных устройства|Найдено {0} неподключенных устройств</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} неиспользуемый пакет драйверов|{0} неиспользуемых пакета драйверов|{0} неиспользуемых пакетов драйверов</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">{0} приложение установило эти драйверы|{0} приложения установили эти драйверы|{0} приложений установили эти драйверы</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">Неиспользуемых пакетов драйверов нет.</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">Нет приложений, установивших эти драйверы.</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">Неиспользуемых пакетов драйверов нет</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">Нет приложений, установивших эти драйверы</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">Без класса</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Номера в именах</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows добавляет #2, #3… к имени устройства, если старое устройство с тем же именем ещё зарегистрировано.&#10;После переустановки устройство получает наименьший свободный номер. На несколько секунд оно отключится.</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">Подключенных устройств с номером: {0}</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows добавляет #2, #3… к имени устройства, если старое ещё зарегистрировано. Переустановка исправляет номер. Устройство отключится на несколько секунд.</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">Нет устройств с номером в имени</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} фантомное устройство · будет удалено вместе с ним|{0} фантомных устройства · будут удалены вместе с ним|{0} фантомных устройств · будут удалены вместе с ним</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Подключено ещё одно такое же · #{0} → #{1}</sys:String>

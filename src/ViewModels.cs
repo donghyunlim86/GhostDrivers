@@ -401,7 +401,7 @@ namespace GhostDrivers
         }
     }
 
-    // ── 이름 번호 정리 탭의 한 줄 (번호가 붙은 연결된 장치) ──
+    // ── 장치 번호 정리 탭의 한 줄 (번호가 붙은 연결된 장치) ──
     class RenumberItem : Observable
     {
         public MainModel Owner;
@@ -569,7 +569,6 @@ namespace GhostDrivers
     {
         public List<DeviceItem> AllDevices = new List<DeviceItem>();
 
-        string summary;
         string statusText = "";
         double progress;
         bool isBusy;
@@ -583,7 +582,6 @@ namespace GhostDrivers
             Drivers = new ObservableCollection<DriverItem>();
             Apps = new ObservableCollection<AppItem>();
             Renumbers = new ObservableCollection<RenumberItem>();
-            summary = "";
         }
 
         // ── 목록 ─────────────────────────────────────────
@@ -594,12 +592,6 @@ namespace GhostDrivers
         public ObservableCollection<RenumberItem> Renumbers { get; private set; }
 
         // ── 화면 상태 ────────────────────────────────────
-
-        public string Summary
-        {
-            get { return summary; }
-            set { Set(ref summary, value, "Summary"); }
-        }
 
         public string StatusText
         {
@@ -715,7 +707,7 @@ namespace GhostDrivers
         public string ContentState
         {
             get { return contentState; }
-            set { Set(ref contentState, value, "ContentState", "DriverEmptyText", "AppEmptyText"); }
+            set { Set(ref contentState, value, "ContentState", "DeviceEmptyText", "DriverEmptyText", "AppEmptyText", "RenumberEmptyText"); }
         }
 
         public string AppVersion
@@ -748,11 +740,6 @@ namespace GhostDrivers
         public int AppCount { get { return Apps.Count; } }
         public int RenumberCount { get { return Renumbers.Count; } }
 
-        public string RenumberSummary
-        {
-            get { return Loc.N("RenumberSummary", Renumbers.Count); }
-        }
-
         public string RenumberEmptyText
         {
             get
@@ -762,17 +749,9 @@ namespace GhostDrivers
             }
         }
 
-        public string DriverSummary
-        {
-            get { return Loc.N("DriverSummary", Drivers.Count); }
-        }
-
-        public string AppSummary
-        {
-            get { return Loc.N("AppSummary", Apps.Count); }
-        }
-
         // 검사가 끝났는데 비어 있을 때만 보이는 문구
+        public string DeviceEmptyText { get { return contentState == "Empty" ? Loc.T("NoGhosts") : null; } }
+
         public string DriverEmptyText
         {
             get
@@ -915,8 +894,6 @@ namespace GhostDrivers
         // 언어를 바꾼 뒤: 코드에서 만든 글자를 새 언어로 다시 그림
         public void RefreshTexts()
         {
-            if (contentState == "List" || contentState == "Empty")
-                Summary = Loc.N("DeviceSummary", AllDevices.Count);
             RefreshAll();
             foreach (GroupItem group in Groups) group.RefreshAll();
             foreach (DriverItem driver in Drivers) driver.RefreshAll();
@@ -927,7 +904,7 @@ namespace GhostDrivers
 
         public void RaiseAll()
         {
-            Raise("ActionText", "CanRemove", "Summary");
+            Raise("ActionText", "CanRemove");
         }
 
         // ── 제거 후 정리 ─────────────────────────────────
@@ -956,9 +933,8 @@ namespace GhostDrivers
                 Renumbers.Remove(item);
 
             ContentState = AllDevices.Count == 0 ? "Empty" : "List";
-            Summary = Loc.N("DeviceSummary", AllDevices.Count);
-            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary",
-                  "RenumberCount", "RenumberSummary", "RenumberEmptyText");
+            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "AppCount", "AppEmptyText",
+                  "RenumberCount", "RenumberEmptyText");
             foreach (AppItem app in Apps) app.RefreshAll();
             OnSelectionChanged();
         }
@@ -980,9 +956,8 @@ namespace GhostDrivers
             LoadRenumbers(result);
 
             ContentState = AllDevices.Count == 0 ? "Empty" : "List";
-            Summary = Loc.N("DeviceSummary", AllDevices.Count);
-            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary",
-                  "RenumberCount", "RenumberSummary", "RenumberEmptyText");
+            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "AppCount", "AppEmptyText",
+                  "RenumberCount", "RenumberEmptyText");
             OnSelectionChanged();
         }
 

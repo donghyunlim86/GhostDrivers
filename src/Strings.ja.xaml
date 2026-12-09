@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">すべて選択</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">選択を解除</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">GhostDrivers.ini の除外項目 (Bluetooth デバイスなど) は選択されません。</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Windows に記録されていますが、現在は接続されていないデバイスです。デバイス マネージャーで [非表示のデバイスの表示] を選ぶと淡色で表示されます。削除されるのはその記録だけです。デバイスをもう一度接続すると、Windows が再びセットアップします。</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">[ドライバー パッケージ] タブのドライバーをインストールしたアプリです。接続中のデバイスのドライバーもインストールしたアプリは表示されません。</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">接続中のどのデバイスも使用していないサードパーティ製ドライバー (oem*.inf) です。Windows に組み込まれているドライバーは表示されません。</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">以前使っていて、現在は接続されていないデバイスです。デバイス マネージャーでは非表示になっています。もう一度接続すると、Windows が再びセットアップします。</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">使われていないドライバーをインストールしたアプリです。接続中のデバイスに必要なアプリは表示されません。</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">接続中のどのデバイスも使用していないドライバーです。Windows に組み込まれているドライバーは表示されません。</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">新バージョンあり</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">このドライバーの新しいバージョンがインストールされているため、このバージョンは不要です。</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">インストール元: {0}</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">システムの復元で変更を元に戻せます</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">削除の開始までに 1 分ほどかかります。</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">削除ログを保存する</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">GhostDrivers.exe と同じフォルダーに保存されます</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">アプリと同じフォルダーに保存されます</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">ファイル名: GhostDrivers_日付_時刻.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">バージョン情報</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">バージョン {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">オン</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">オフ</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">デバイスをスキャンしています…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">ゴースト デバイスはありません</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">スキャンに失敗しました: {0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">接続されていないデバイスが {0} 個見つかりました</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">未使用のドライバー パッケージ {0} 個</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">これらのドライバーをインストールしたアプリ {0} 個</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">未使用のドライバー パッケージはありません。</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">これらのドライバーをインストールしたアプリはありません。</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">未使用のドライバー パッケージはありません</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">これらのドライバーをインストールしたアプリはありません</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">クラスなし</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">名前の番号</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">同じ名前の古いデバイスが残っていると、Windows は名前の後ろに #2、#3… を付けます。&#10;再インストールすると、空いている一番小さい番号になります。その間、数秒切断されます。</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">番号付きの接続中デバイス {0} 個</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">古いデバイスが残っていると、Windows は名前の後ろに #2、#3… を付けます。再インストールして番号を整理します。その間、数秒切断されます。</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">番号付きのデバイス名はありません</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">ゴースト デバイス {0} 個 · 一緒に削除</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">同じデバイスがもう 1 台接続中 · #{0} → #{1}</sys:String>

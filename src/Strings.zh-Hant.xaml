@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">全選</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">清除選取</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">會略過 GhostDrivers.ini 中的排除項目，例如藍牙裝置。</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Windows 仍記得、但目前未連接的裝置。在裝置管理員中開啟「顯示隱藏裝置」後，這些裝置會以灰色顯示。移除只會刪除裝置的記錄；若再次連接該裝置，Windows 會重新設定它。</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">安裝了 [驅動程式套件] 索引標籤中驅動程式的應用程式。若應用程式也為已連接的裝置安裝了驅動程式，則不會列出。</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">沒有任何已連接裝置使用的協力廠商驅動程式 (oem*.inf)。Windows 內建的驅動程式不會列出。</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">以前用過但目前未連接的裝置。裝置管理員會將其隱藏。若再次連接，Windows 會重新設定它。</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">安裝了不再使用之驅動程式的應用程式。不會列出已連接裝置需要的應用程式。</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">沒有任何已連接裝置使用的驅動程式。Windows 內建的驅動程式不會列出。</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">已有較新版本</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">已安裝此驅動程式的較新版本，因此不再需要這個版本。</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">由 {0} 安裝</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">可使用系統還原復原變更</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">開始移除前約需多花一分鐘。</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">保留移除記錄檔</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">儲存在 GhostDrivers.exe 所在的資料夾</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">儲存在應用程式所在的資料夾</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">檔案名稱：GhostDrivers_日期_時間.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">關於</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">版本 {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">開啟</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">關閉</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">正在掃描裝置…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">沒有幽靈裝置</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">掃描失敗：{0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">找到 {0} 個未連接的裝置</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} 個未使用的驅動程式套件</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">{0} 個應用程式安裝了這些驅動程式</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">沒有未使用的驅動程式套件。</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">沒有安裝這些驅動程式的應用程式。</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">沒有未使用的驅動程式套件</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">沒有安裝這些驅動程式的應用程式</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">無類別</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">名稱編號</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">如果還留有同名的舊裝置，Windows 會在名稱後加上 #2、#3…。&#10;重新安裝後會使用最小的空閒編號，期間會中斷幾秒。</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} 個有編號的已連線裝置</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">如果還留有舊裝置，Windows 會在裝置名稱後加上 #2、#3…。重新安裝可整理編號，期間會中斷幾秒。</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">沒有編號的裝置名稱</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} 個幽靈裝置 · 將一併移除</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">另一台相同裝置已連線 · #{0} → #{1}</sys:String>

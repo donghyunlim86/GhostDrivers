@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">Select all</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Clear selection</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Skips the exclusions in GhostDrivers.ini, such as Bluetooth devices.</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Devices Windows remembers but that aren't connected now. Device Manager shows them greyed out under Show hidden devices. Removing one deletes only its record. If you plug the device in again, Windows sets it up again.</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">Apps that installed the drivers on the Driver packages tab. Apps that also installed drivers for connected devices aren't listed.</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">Third-party drivers (oem*.inf) that no connected device uses. Built-in Windows drivers aren't listed.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Devices you used before that aren't connected now. Device Manager keeps them hidden and greyed out. If you plug one in again, Windows sets it up again.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">Apps that installed drivers you no longer use. Apps that connected devices need aren't listed.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">Drivers that no connected device uses. Built-in Windows drivers aren't listed.</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">Newer version installed</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">A newer version of this driver is installed, so this one is no longer needed.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">Installed by {0}</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Lets you undo changes with System Restore</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Adds about a minute before removal starts.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Keep a removal log</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Saved next to GhostDrivers.exe</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Saved in the same folder as the app</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">File name: GhostDrivers_date_time.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">About</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">On</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">Off</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">Scanning devices…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">No ghost devices</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">Scan failed: {0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">Found {0} disconnected device|Found {0} disconnected devices</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} unused driver package|{0} unused driver packages</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">{0} app installed these drivers|{0} apps installed these drivers</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">No unused driver packages.</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">No apps installed these drivers.</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">No unused driver packages</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">No apps installed these drivers</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">No class</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Numbered names</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows adds #2, #3… to a device&apos;s name when an older one with the same name is still registered.&#10;Reinstalling the device gives it the lowest free number. It disconnects for a few seconds.</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} connected device with a number|{0} connected devices with a number</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows adds #2, #3… to a device's name when an older one is still registered. Reinstalling cleans up the number. The device disconnects for a few seconds.</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">No numbered device names</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} ghost device · removed with it|{0} ghost devices · removed with it</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Another one is connected · #{0} → #{1}</sys:String>

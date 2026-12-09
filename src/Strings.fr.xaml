@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">Tout sélectionner</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Effacer la sélection</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Ignore les exclusions de GhostDrivers.ini, comme les périphériques Bluetooth.</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Périphériques que Windows a mémorisés, mais qui ne sont pas connectés actuellement. Le Gestionnaire de périphériques les affiche en grisé avec l’option «&#160;Afficher les périphériques cachés&#160;». La suppression n’efface que leur inscription. Si vous rebranchez le périphérique, Windows le configure à nouveau.</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">Applications qui ont installé les pilotes de l’onglet Packages de pilotes. Les applications qui ont aussi installé des pilotes pour des périphériques connectés ne sont pas listées.</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">Pilotes tiers (oem*.inf) qu’aucun périphérique connecté n’utilise. Les pilotes intégrés à Windows ne sont pas listés.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Périphériques déjà utilisés, mais non connectés actuellement. Le Gestionnaire de périphériques les masque. Si vous en rebranchez un, Windows le configure à nouveau.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">Applications qui ont installé des pilotes inutilisés. Celles dont un périphérique connecté a besoin ne sont pas listées.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">Pilotes qu’aucun périphérique connecté n’utilise. Les pilotes intégrés à Windows ne sont pas listés.</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">Version plus récente installée</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">Une version plus récente de ce pilote est installée, celle-ci n’est donc plus nécessaire.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">Installé par {0}</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Permet d’annuler les modifications avec la Restauration du système</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Ajoute environ une minute avant le début de la suppression.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Conserver un journal des suppressions</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Enregistré à côté de GhostDrivers.exe</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Enregistré dans le même dossier que l’application</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Nom du fichier&#160;: GhostDrivers_date_heure.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">À propos</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">Activé</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">Désactivé</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">Analyse des périphériques…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">Aucun périphérique fantôme</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">Échec de l’analyse&#160;: {0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">{0} périphérique déconnecté trouvé|{0} périphériques déconnectés trouvés</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} package de pilotes inutilisé|{0} packages de pilotes inutilisés</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">{0} application a installé ces pilotes|{0} applications ont installé ces pilotes</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">Aucun package de pilotes inutilisé.</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">Aucune application n’a installé ces pilotes.</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">Aucun package de pilotes inutilisé</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">Aucune application n’a installé ces pilotes</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">Sans classe</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Noms numérotés</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows ajoute #2, #3… au nom d&apos;un périphérique quand un ancien du même nom est encore enregistré.&#10;La réinstallation lui donne le plus petit numéro libre. Il est déconnecté quelques secondes.</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} périphérique connecté numéroté|{0} périphériques connectés numérotés</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows ajoute #2, #3… au nom d’un périphérique quand un ancien est encore enregistré. La réinstallation corrige le numéro. Le périphérique est déconnecté quelques secondes.</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">Aucun nom de périphérique numéroté</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} périphérique fantôme · supprimé avec lui|{0} périphériques fantômes · supprimés avec lui</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Un autre est connecté · #{0} → #{1}</sys:String>

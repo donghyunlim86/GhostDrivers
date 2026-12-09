@@ -204,10 +204,6 @@ namespace GhostDrivers
             FillExamples();
             window.SizeChanged += (s, e) => FitExamples();
 
-            model.PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName == "ContentState") UpdateStatePanel();
-            };
             ShowPage(HomePage);
         }
 
@@ -267,19 +263,8 @@ namespace GhostDrivers
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
             if (page == RenumberPage) model.ActiveTab = MainModel.RenumberTab;
-            UpdateStatePanel();
-        }
-
-        // '검사 중'은 장치·앱·드라이버 화면 모두, '유령 장치 없음'은 장치 화면에서만 표시
-        static void UpdateStatePanel()
-        {
-            bool isTab = currentPage != HomePage && currentPage != SettingsPage;
+            bool isTab = page != HomePage && page != SettingsPage;
             Find<FrameworkElement>("ActionBar").Visibility = isTab ? Visibility.Visible : Visibility.Collapsed;
-
-            bool isLoading = model.ContentState == "Loading";
-            bool show = currentPage == DevicesPage
-                     || ((currentPage == DriversPage || currentPage == AppsPage || currentPage == RenumberPage) && isLoading);
-            Find<FrameworkElement>("StatePanel").Opacity = show ? 1 : 0;
         }
 
         // ── 검사 ─────────────────────────────────────────
@@ -291,7 +276,6 @@ namespace GhostDrivers
             model.IsScanning = true;
             model.ScanError = null;
             model.ContentState = "Loading";
-            model.Summary = Loc.T("Scanning");
             model.StatusText = "";
             try
             {
@@ -306,7 +290,6 @@ namespace GhostDrivers
             catch (Exception ex)
             {
                 model.ScanError = Loc.T("ScanFailed", ex.Message);
-                model.Summary = model.ScanError;
             }
             finally
             {

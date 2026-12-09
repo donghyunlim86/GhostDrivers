@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Media;
@@ -70,6 +71,7 @@ namespace GhostDrivers
             Language = language;
 
             ResourceDictionary dictionary = Fluent.LoadDictionary("Strings." + language + ".xaml");
+            if (language == "ko") KeepKoreanWords(dictionary);
             if (fallback == null)
                 fallback = language == English ? ToDictionary(dictionary)
                                                : ToDictionary(Fluent.LoadDictionary("Strings.en.xaml"));
@@ -84,6 +86,14 @@ namespace GhostDrivers
             // 한자 글꼴이 언어에 맞게 골라지도록 (간체·번체·일본어는 같은 글자도 모양이 다름)
             window.Language = XmlLanguage.GetLanguage(language);
             UseAsianFont(window, language);
+        }
+
+        // 한글은 글자 사이 아무 데서나 줄이 바뀌므로, 보이지 않는 이음 문자(U+2060)를 넣어 띄어쓰기에서만 바뀌게 함.
+        // 탭 설명에만 적용 (모든 글자에 넣으면 검색·복사에 섞임)
+        static void KeepKoreanWords(ResourceDictionary dictionary)
+        {
+            foreach (string key in new[] { "DevicesInfo", "AppsInfo", "DriversInfo", "RenumberInfo" })
+                dictionary[key] = Regex.Replace((string)dictionary[key], @"(?<=[가-힣])(?=\S)", "⁠");
         }
 
         // Segoe UI 에 없는 글자(한글·가나·한자)를 그릴 글꼴. MainWindow.xaml 의 글꼴 목록 맨 끝(Malgun Gothic)을 바꿔 끼움.

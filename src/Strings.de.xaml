@@ -20,9 +20,9 @@
   <sys:String x:Key="SelectAll" xml:space="preserve">Alle auswählen</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Auswahl aufheben</sys:String>
   <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Überspringt die Ausnahmen in GhostDrivers.ini, z. B. Bluetooth-Geräte.</sys:String>
-  <sys:String x:Key="DevicesInfo" xml:space="preserve">Geräte, die Windows noch kennt, die aber gerade nicht angeschlossen sind. Der Geräte-Manager zeigt sie unter „Ausgeblendete Geräte anzeigen“ abgeblendet an. Beim Entfernen wird nur der Eintrag gelöscht. Wenn Sie das Gerät wieder anschließen, richtet Windows es neu ein.</sys:String>
-  <sys:String x:Key="AppsInfo" xml:space="preserve">Apps, die die Treiber auf der Registerkarte „Treiberpakete“ installiert haben. Apps, die auch Treiber für angeschlossene Geräte installiert haben, werden nicht aufgeführt.</sys:String>
-  <sys:String x:Key="DriversInfo" xml:space="preserve">Treiber von Drittanbietern (oem*.inf), die von keinem angeschlossenen Gerät verwendet werden. In Windows integrierte Treiber werden nicht aufgeführt.</sys:String>
+  <sys:String x:Key="DevicesInfo" xml:space="preserve">Früher verwendete Geräte, die gerade nicht angeschlossen sind. Der Geräte-Manager blendet sie aus. Wenn Sie ein Gerät wieder anschließen, richtet Windows es neu ein.</sys:String>
+  <sys:String x:Key="AppsInfo" xml:space="preserve">Apps, die nicht mehr verwendete Treiber installiert haben. Apps, die angeschlossene Geräte benötigen, werden nicht aufgeführt.</sys:String>
+  <sys:String x:Key="DriversInfo" xml:space="preserve">Treiber, die kein angeschlossenes Gerät verwendet. In Windows integrierte Treiber werden nicht aufgeführt.</sys:String>
   <sys:String x:Key="OldVersion" xml:space="preserve">Neuere Version installiert</sys:String>
   <sys:String x:Key="OldVersionTip" xml:space="preserve">Eine neuere Version dieses Treibers ist installiert, daher wird diese nicht mehr benötigt.</sys:String>
   <sys:String x:Key="DriverApp" xml:space="preserve">Installiert von {0}</sys:String>
@@ -41,20 +41,16 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Änderungen lassen sich mit der Systemwiederherstellung rückgängig machen</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Verzögert den Start des Entfernens um etwa eine Minute.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Protokoll der Entfernung speichern</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Wird neben GhostDrivers.exe gespeichert</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Wird im selben Ordner wie die App gespeichert</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Dateiname: GhostDrivers_Datum_Uhrzeit.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">Info</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
   <sys:String x:Key="On" xml:space="preserve">Ein</sys:String>
   <sys:String x:Key="Off" xml:space="preserve">Aus</sys:String>
-  <sys:String x:Key="Scanning" xml:space="preserve">Geräte werden gescannt…</sys:String>
   <sys:String x:Key="NoGhosts" xml:space="preserve">Keine Geistergeräte</sys:String>
   <sys:String x:Key="ScanFailed" xml:space="preserve">Scan fehlgeschlagen: {0}</sys:String>
-  <sys:String x:Key="DeviceSummary" xml:space="preserve">{0} nicht angeschlossenes Gerät gefunden|{0} nicht angeschlossene Geräte gefunden</sys:String>
-  <sys:String x:Key="DriverSummary" xml:space="preserve">{0} nicht verwendetes Treiberpaket|{0} nicht verwendete Treiberpakete</sys:String>
-  <sys:String x:Key="AppSummary" xml:space="preserve">{0} App hat diese Treiber installiert|{0} Apps haben diese Treiber installiert</sys:String>
-  <sys:String x:Key="DriversEmpty" xml:space="preserve">Keine nicht verwendeten Treiberpakete.</sys:String>
-  <sys:String x:Key="AppsEmpty" xml:space="preserve">Keine App hat diese Treiber installiert.</sys:String>
+  <sys:String x:Key="DriversEmpty" xml:space="preserve">Keine nicht verwendeten Treiberpakete</sys:String>
+  <sys:String x:Key="AppsEmpty" xml:space="preserve">Keine App hat diese Treiber installiert</sys:String>
   <sys:String x:Key="GroupNoClass" xml:space="preserve">Ohne Klasse</sys:String>
   <sys:String x:Key="GroupCount" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="GroupCountPartial" xml:space="preserve">{0} / {1}</sys:String>
@@ -169,8 +165,7 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Nummerierte Namen</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows hängt #2, #3 … an den Gerätenamen, wenn ein älteres Gerät mit demselben Namen noch registriert ist.&#10;Bei der Neuinstallation erhält das Gerät die niedrigste freie Nummer. Es ist dabei einige Sekunden getrennt.</sys:String>
-  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} angeschlossenes Gerät mit Nummer|{0} angeschlossene Geräte mit Nummer</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Ist ein älteres Gerät noch registriert, hängt Windows #2, #3 … an den Gerätenamen. Eine Neuinstallation bereinigt die Nummer. Das Gerät ist dabei einige Sekunden getrennt.</sys:String>
   <sys:String x:Key="RenumberEmpty" xml:space="preserve">Keine nummerierten Gerätenamen</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} Geistergerät · wird mit entfernt|{0} Geistergeräte · werden mit entfernt</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Ein weiteres ist angeschlossen · #{0} → #{1}</sys:String>
