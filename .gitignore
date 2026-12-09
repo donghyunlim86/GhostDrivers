@@ -1,4 +1,4 @@
-# Build output - attached to GitHub Releases instead (older exes are kept in versions/)
+# Build output - attached to GitHub Releases instead
 /GhostDrivers.exe
 /src/*.exe
 # Run logs (contain the PC name)

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.1.0
 
 - Devices and driver packages are removed together: deleting a driver package also removes the ghost devices that use it, and removing devices also deletes the driver packages no other device uses. No more "remove it on the Devices tab first"
 - Driver packages: no greyed-out rows, a device-class icon on each row, "Newer version installed" instead of "Old version"
@@ -36,4 +36,4 @@ First release.
 ## v0.9 — RemoveGhosts (preview)
 
 - First build, before the app was named. Same screens and features as v1.0, with a line-art icon
-- Archived in [versions/v0.9-RemoveGhosts-app](versions/v0.9-RemoveGhosts-app) (exe and icon; the exe's embedded version reads 2.0.0)
+- Download from the [v0.9 release](../../releases/tag/v0.9); the source is at tag `v0.9` (the exe's embedded version reads 2.0.0)

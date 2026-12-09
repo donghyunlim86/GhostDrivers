@@ -1,5 +1,7 @@
 <p align="center"><img src="design/readme-hero.png" width="800" alt="Ghost Drivers"></p>
 
+<p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a></p>
+
 # Ghost Drivers
 
 **Pull over, ghost drivers.**
@@ -30,7 +32,7 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 
 ## Usage
 
-1. Download `GhostDrivers.exe` and `GhostDrivers.ini` from [Releases](../../releases) and put them in the same folder.
+1. Download `GhostDrivers.exe` and `GhostDrivers.ini` from the [latest release](../../releases/latest) and put them in the same folder.
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
 3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 
@@ -52,7 +54,6 @@ build.cmd
 | `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
 | `tools/check-strings.ps1` | Checks every language for missing text |
 | `design/icon-history/` | How the icon was designed |
-| `versions/` | Earlier versions |
 
 After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 
