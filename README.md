@@ -1,29 +1,41 @@
-<p align="center"><img src="design/icon-history/05-size-tiers/icon-tiers.png" width="600" alt="Ghost Drivers icon"></p>
+<p align="center"><img src="design/readme-hero.png" width="800" alt="Ghost Drivers"></p>
 
 # Ghost Drivers
 
-A Windows tool that finds and removes **ghost devices, leftover apps and unused driver packages**.
-Clean up disconnected devices that show up greyed out in Device Manager, apps that stay listed after uninstalling, and driver packages nothing uses anymore, all from one window.
+**Pull over, ghost drivers.**
+A Windows tool that rounds up **ghost devices, leftover apps and unused driver packages**, and removes them from one window.
+
+## Why this exists
+
+I'm an industrial designer, not a developer. By day I shape things you can hold in your hand.
+By night I build PCs. I swap graphics cards, try three mice in a week, and reinstall chipset drivers because a forum post said it would shave 2 ms off DPC latency.
+
+Every part I ever plugged in left something behind. Open Device Manager, choose **View › Show hidden devices**, and it turns into a graveyard: old GPUs, a dozen USB headsets, a Bluetooth dongle from 2019. Windows remembers every one of them and keeps their drivers around, just in case.
+
+Right-clicking them away one by one got old, so I sat down with an AI and built the tool I wanted. Ghost Drivers finds the ghosts, shows you what each one left behind, and clears them out. Nothing is removed until you say so.
+
+So this one's a gift for everyone who can't stand the sight of those greyed-out hidden devices.
 
 ## Features
 
-- **Devices**: lists devices that are not currently connected, grouped by type, and removes the ones you pick
-- **Apps**: cleans up apps whose uninstall failed or that left traces behind
-- **Driver packages**: deletes third-party driver packages (oem*.inf) that no device uses
+- **Devices**: lists devices that aren't connected anymore, grouped by type
+- **Apps**: cleans up apps whose uninstall failed or left traces behind
+- **Driver packages**: deletes third-party driver packages (oem*.inf) that no device uses, including old versions replaced by newer ones
+- Devices and their drivers go together: delete a driver package and the ghost devices that use it go with it. A driver still used by a connected device is never touched
 - Creates a **system restore point** before removing (can be turned off in Settings)
 - Writes a removal log to `GhostDrivers_date_time.log`
-- `GhostDrivers.ini` lets you exclude device types or names from **Select all** (e.g. Bluetooth)
+- `GhostDrivers.ini` lets you keep device types or names out of **Select all** (e.g. Bluetooth)
 - Windows 11 Fluent design, light and dark mode
-- English and Korean interface (English by default; switch in **Settings › Language**)
+- 10 languages: English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The first run follows your Windows display language
 
 ## Usage
 
 1. Download `GhostDrivers.exe` and `GhostDrivers.ini` from [Releases](../../releases) and put them in the same folder.
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
-3. On each tab, pick what to remove and press **Remove**. Nothing is selected at start.
-   The recommended order is **Devices → Apps → Driver packages**. A driver used by a ghost device can only be deleted after that device is removed.
+3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 
-> Removing devices cannot be undone. Keeping the restore point option on is recommended.
+> Removing devices can't be undone. Keeping the restore point option on is recommended.
+> When you reconnect hardware, Windows Update usually reinstalls its driver.
 
 ## Build
 
@@ -35,9 +47,10 @@ build.cmd
 
 | Path | Contents |
 |---|---|
-| `src/` | C# source, window layout (`MainWindow.xaml`), themes |
+| `src/` | C# source, window layout (`MainWindow.xaml`), themes, `Strings.<language>.xaml` text |
 | `assets/` | App icon sources (glass / flat / 16px pixel art) |
 | `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
+| `tools/check-strings.ps1` | Checks every language for missing text |
 | `design/icon-history/` | How the icon was designed |
 | `versions/` | Earlier versions |
 
