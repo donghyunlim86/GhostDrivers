@@ -144,7 +144,7 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Дисковые устройства</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Видеоадаптеры</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Встроенное ПО</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Контроллеры запоминающих устройств</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Контроллеры IDE ATA/ATAPI</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Контроллеры запоминающих устройств</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">Устройства HID (Human Interface Devices)</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Клавиатуры</sys:String>
@@ -155,7 +155,7 @@
   <sys:String x:Key="Class.Printer" xml:space="preserve">Принтеры</sys:String>
   <sys:String x:Key="Class.PrintQueue" xml:space="preserve">Очереди печати</sys:String>
   <sys:String x:Key="Class.Processor" xml:space="preserve">Процессоры</sys:String>
-  <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Программные компоненты</sys:String>
+  <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Компоненты программного обеспечения</sys:String>
   <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Программные устройства</sys:String>
   <sys:String x:Key="Class.System" xml:space="preserve">Системные устройства</sys:String>
   <sys:String x:Key="Class.USB" xml:space="preserve">Контроллеры USB</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">Исправлено имен: {0}</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows сохранила номер</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Не подключилось снова · Обновите конфигурацию оборудования в диспетчере устройств</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Диспетчер устройств</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Приложения</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Установленные приложения</sys:String>
 </ResourceDictionary>

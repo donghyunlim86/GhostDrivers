@@ -131,12 +131,12 @@
   <sys:String x:Key="Delete" xml:space="preserve">삭제</sys:String>
 
   <!-- 장치 종류 (Windows 장치 클래스) -->
-  <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">오디오 입출력</sys:String>
-  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">오디오 효과</sys:String>
-  <sys:String x:Key="Class.MEDIA" xml:space="preserve">사운드·비디오 컨트롤러</sys:String>
+  <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">오디오 입력 및 출력</sys:String>
+  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">APO(오디오 처리 개체)</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">사운드, 비디오 및 게임 컨트롤러</sys:String>
   <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
-  <sys:String x:Key="Class.Bluetooth" xml:space="preserve">블루투스</sys:String>
-  <sys:String x:Key="Class.CDROM" xml:space="preserve">CD/DVD 드라이브</sys:String>
+  <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
+  <sys:String x:Key="Class.CDROM" xml:space="preserve">DVD/CD-ROM 드라이브</sys:String>
   <sys:String x:Key="Class.Camera" xml:space="preserve">카메라</sys:String>
   <sys:String x:Key="Class.Image" xml:space="preserve">이미징 장치</sys:String>
   <sys:String x:Key="Class.Computer" xml:space="preserve">컴퓨터</sys:String>
@@ -144,26 +144,26 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">디스크 드라이브</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">디스플레이 어댑터</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">펌웨어</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">저장소 컨트롤러</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI 컨트롤러</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">저장소 컨트롤러</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">휴먼 인터페이스 장치</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">키보드</sys:String>
-  <sys:String x:Key="Class.Mouse" xml:space="preserve">마우스</sys:String>
+  <sys:String x:Key="Class.Mouse" xml:space="preserve">마우스 및 기타 포인팅 장치</sys:String>
   <sys:String x:Key="Class.Monitor" xml:space="preserve">모니터</sys:String>
   <sys:String x:Key="Class.Net" xml:space="preserve">네트워크 어댑터</sys:String>
-  <sys:String x:Key="Class.Ports" xml:space="preserve">포트 (COM/LPT)</sys:String>
+  <sys:String x:Key="Class.Ports" xml:space="preserve">포트(COM &amp; LPT)</sys:String>
   <sys:String x:Key="Class.Printer" xml:space="preserve">프린터</sys:String>
   <sys:String x:Key="Class.PrintQueue" xml:space="preserve">인쇄 대기열</sys:String>
   <sys:String x:Key="Class.Processor" xml:space="preserve">프로세서</sys:String>
   <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">소프트웨어 구성 요소</sys:String>
   <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">소프트웨어 장치</sys:String>
   <sys:String x:Key="Class.System" xml:space="preserve">시스템 장치</sys:String>
-  <sys:String x:Key="Class.USB" xml:space="preserve">USB 컨트롤러</sys:String>
-  <sys:String x:Key="Class.USBDevice" xml:space="preserve">USB 장치</sys:String>
+  <sys:String x:Key="Class.USB" xml:space="preserve">범용 직렬 버스 컨트롤러</sys:String>
+  <sys:String x:Key="Class.USBDevice" xml:space="preserve">범용 직렬 버스 장치</sys:String>
   <sys:String x:Key="Class.Volume" xml:space="preserve">볼륨</sys:String>
-  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">볼륨 섀도 복사본</sys:String>
+  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">저장소 볼륨 섀도 복사본</sys:String>
   <sys:String x:Key="Class.WPD" xml:space="preserve">휴대용 장치</sys:String>
-  <sys:String x:Key="Class.Biometric" xml:space="preserve">생체 인식</sys:String>
+  <sys:String x:Key="Class.Biometric" xml:space="preserve">생체 인식 장치</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">스마트 카드 판독기</sys:String>
 
   <!-- 이름 번호 정리 -->
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">이름 {0}개 정리</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows가 번호를 유지함</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">다시 연결되지 않음 · 장치 관리자에서 하드웨어 변경 사항 검색</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">장치 관리자</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">앱</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">설치된 앱</sys:String>
 </ResourceDictionary>

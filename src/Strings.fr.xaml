@@ -137,14 +137,14 @@
   <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
   <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
   <sys:String x:Key="Class.CDROM" xml:space="preserve">Lecteurs de DVD/CD-ROM</sys:String>
-  <sys:String x:Key="Class.Camera" xml:space="preserve">Caméras</sys:String>
-  <sys:String x:Key="Class.Image" xml:space="preserve">Périphériques d’imagerie</sys:String>
+  <sys:String x:Key="Class.Camera" xml:space="preserve">Appareils photo</sys:String>
+  <sys:String x:Key="Class.Image" xml:space="preserve">Périphérique d’acquisition d’images</sys:String>
   <sys:String x:Key="Class.Computer" xml:space="preserve">Ordinateur</sys:String>
   <sys:String x:Key="Class.DigitalMediaDevices" xml:space="preserve">Périphériques multimédias numériques</sys:String>
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Lecteurs de disque</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Cartes graphiques</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Microprogramme</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Contrôleurs de stockage</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Contrôleurs IDE ATA/ATAPI</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Contrôleurs de stockage</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">Périphériques d’interface utilisateur</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Claviers</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} nom corrigé|{0} noms corrigés</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows a gardé le numéro</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Non reconnecté · Rechercher les modifications sur le matériel dans le Gestionnaire de périphériques</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Gestionnaire de périphériques</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Applications</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Applications installées</sys:String>
 </ResourceDictionary>

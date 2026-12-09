@@ -429,6 +429,7 @@ namespace GhostDrivers
             }
         }
         public Visibility GhostsVisibility { get { return Visible(GhostsText != null && !Source.Blocked); } }
+        public int GhostCount { get { return RemainingGhosts.Count; } }
 
         // 같은 장치가 하나 더 연결돼 있어 번호를 없앨 수는 없고 당기기만 함
         public string KeepText
@@ -517,7 +518,7 @@ namespace GhostDrivers
 
         public void Refresh()
         {
-            Raise("GhostsText", "GhostsVisibility");
+            Raise("GhostsText", "GhostsVisibility", "GhostCount");
         }
 
         static Visibility Visible(bool value)

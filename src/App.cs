@@ -186,6 +186,8 @@ namespace GhostDrivers
             };
 
             WireLanguageBox();
+            FillExamples();
+            window.SizeChanged += (s, e) => FitExamples();
 
             model.PropertyChanged += (s, e) =>
             {
@@ -213,8 +215,31 @@ namespace GhostDrivers
                 if (chosen == null || (string)chosen.Tag == Loc.Language) return;
                 Loc.Use((string)chosen.Tag, window);
                 model.RefreshTexts();
+                FillExamples();
                 SaveConfigValue("Language", Loc.Language);
             };
+        }
+
+        // 각 탭 오른쪽 위의 Windows 화면 예시 (언어가 바뀌면 다시 그림)
+        static readonly string[] ExampleSlots = { "DevicesExample", "AppsExample", "DriversExample", "RenumberExample" };
+
+        static void FillExamples()
+        {
+            Find<ContentControl>("DevicesExample").Content = Examples.Devices();
+            Find<ContentControl>("AppsExample").Content = Examples.Apps();
+            Find<ContentControl>("DriversExample").Content = Examples.Drivers();
+            Find<ContentControl>("RenumberExample").Content = Examples.Renumber();
+            FitExamples();
+        }
+
+        // 제목과 겹치지 않는 만큼 넓게 (레이아웃이 끝난 뒤 계산)
+        static void FitExamples()
+        {
+            window.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                foreach (string name in ExampleSlots)
+                    Examples.Fit(Find<ContentControl>(name));
+            }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         // ── 화면 전환 ────────────────────────────────────
@@ -228,6 +253,7 @@ namespace GhostDrivers
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
             if (page == RenumberPage) model.ActiveTab = MainModel.RenumberTab;
+            FitExamples();   // 숨겨져 있던 페이지는 폭이 0 이었음
             UpdateStatePanel();
         }
 

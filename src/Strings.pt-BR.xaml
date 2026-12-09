@@ -133,18 +133,18 @@
   <!-- 장치 종류 (Windows 장치 클래스) -->
   <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">Entradas e saídas de áudio</sys:String>
   <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Efeitos de áudio</sys:String>
-  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Controladores de som e vídeo</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Controladores de som, vídeo e jogos</sys:String>
   <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
   <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
   <sys:String x:Key="Class.CDROM" xml:space="preserve">Unidades de DVD/CD-ROM</sys:String>
   <sys:String x:Key="Class.Camera" xml:space="preserve">Câmeras</sys:String>
-  <sys:String x:Key="Class.Image" xml:space="preserve">Dispositivos de imagem</sys:String>
+  <sys:String x:Key="Class.Image" xml:space="preserve">Dispositivos de geração de imagens</sys:String>
   <sys:String x:Key="Class.Computer" xml:space="preserve">Computador</sys:String>
   <sys:String x:Key="Class.DigitalMediaDevices" xml:space="preserve">Dispositivos de mídia digital</sys:String>
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Unidades de disco</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Adaptadores de vídeo</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Controladores de armazenamento</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Controladores IDE ATA/ATAPI</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Controladores de armazenamento</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">Dispositivos de Interface Humana</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Teclados</sys:String>
@@ -156,8 +156,8 @@
   <sys:String x:Key="Class.PrintQueue" xml:space="preserve">Filas de impressão</sys:String>
   <sys:String x:Key="Class.Processor" xml:space="preserve">Processadores</sys:String>
   <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Componentes de software</sys:String>
-  <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Dispositivos de software</sys:String>
-  <sys:String x:Key="Class.System" xml:space="preserve">Dispositivos do sistema</sys:String>
+  <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Dispositivos do software</sys:String>
+  <sys:String x:Key="Class.System" xml:space="preserve">Dispositivos de sistema</sys:String>
   <sys:String x:Key="Class.USB" xml:space="preserve">Controladores USB (barramento serial universal)</sys:String>
   <sys:String x:Key="Class.USBDevice" xml:space="preserve">Dispositivos USB</sys:String>
   <sys:String x:Key="Class.Volume" xml:space="preserve">Volumes de armazenamento</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} nome corrigido|{0} nomes corrigidos</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">O Windows manteve o número</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Não voltou · Verifique se há alterações de hardware no Gerenciador de Dispositivos</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Gerenciador de Dispositivos</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Aplicativos</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Aplicativos instalados</sys:String>
 </ResourceDictionary>

@@ -133,7 +133,7 @@
   <!-- 장치 종류 (Windows 장치 클래스) -->
   <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">Entradas y salidas de audio</sys:String>
   <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Efectos de audio</sys:String>
-  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Controladoras de sonido y vídeo</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Controladoras de sonido y vídeo y dispositivos de juego</sys:String>
   <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
   <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
   <sys:String x:Key="Class.CDROM" xml:space="preserve">Unidades de DVD o CD-ROM</sys:String>
@@ -144,9 +144,9 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Unidades de disco</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Adaptadores de pantalla</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Controladoras de almacenamiento</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">Controladoras ATA/ATAPI IDE</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Controladoras de almacenamiento</sys:String>
-  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Dispositivos de interfaz humana (HID)</sys:String>
+  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Dispositivos de interfaz de usuario (HID)</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Teclados</sys:String>
   <sys:String x:Key="Class.Mouse" xml:space="preserve">Mouse y otros dispositivos señaladores</sys:String>
   <sys:String x:Key="Class.Monitor" xml:space="preserve">Monitores</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} nombre corregido|{0} nombres corregidos</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows mantuvo el número</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">No volvió a conectarse · Busca cambios de hardware en el Administrador de dispositivos</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Administrador de dispositivos</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Aplicaciones</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Aplicaciones instaladas</sys:String>
 </ResourceDictionary>

@@ -144,7 +144,7 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">ディスク ドライブ</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">ディスプレイ アダプター</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">ファームウェア</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">記憶域コントローラー</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI コントローラー</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">記憶域コントローラー</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">ヒューマン インターフェイス デバイス</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">キーボード</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">名前 {0} 個を整理</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows が番号を維持しました</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">再接続されませんでした · デバイス マネージャーでハードウェア変更のスキャンを実行してください</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">デバイス マネージャー</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">アプリ</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">インストールされているアプリ</sys:String>
 </ResourceDictionary>

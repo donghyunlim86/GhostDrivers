@@ -144,7 +144,7 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">磁盘驱动器</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">显示适配器</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">固件</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">存储控制器</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI 控制器</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">存储控制器</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">人体学输入设备</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">键盘</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">已整理 {0} 个名称</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows 保留了编号</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">未重新连接 · 请在设备管理器中扫描检测硬件改动</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">设备管理器</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">应用</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">安装的应用</sys:String>
 </ResourceDictionary>

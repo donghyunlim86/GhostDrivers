@@ -132,11 +132,11 @@
 
   <!-- 장치 종류 (Windows 장치 클래스) -->
   <sys:String x:Key="Class.AudioEndpoint" xml:space="preserve">Audio inputs and outputs</sys:String>
-  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Audio effects</sys:String>
-  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Sound and video controllers</sys:String>
+  <sys:String x:Key="Class.AudioProcessingObject" xml:space="preserve">Audio Processing Objects (APOs)</sys:String>
+  <sys:String x:Key="Class.MEDIA" xml:space="preserve">Sound, video and game controllers</sys:String>
   <sys:String x:Key="Class.MidiEndpoint" xml:space="preserve">MIDI</sys:String>
   <sys:String x:Key="Class.Bluetooth" xml:space="preserve">Bluetooth</sys:String>
-  <sys:String x:Key="Class.CDROM" xml:space="preserve">CD/DVD drives</sys:String>
+  <sys:String x:Key="Class.CDROM" xml:space="preserve">DVD/CD-ROM drives</sys:String>
   <sys:String x:Key="Class.Camera" xml:space="preserve">Cameras</sys:String>
   <sys:String x:Key="Class.Image" xml:space="preserve">Imaging devices</sys:String>
   <sys:String x:Key="Class.Computer" xml:space="preserve">Computer</sys:String>
@@ -144,24 +144,24 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Disk drives</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Display adapters</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Storage controllers</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI controllers</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Storage controllers</sys:String>
-  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Human interface devices</sys:String>
+  <sys:String x:Key="Class.HIDClass" xml:space="preserve">Human Interface Devices</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Keyboards</sys:String>
-  <sys:String x:Key="Class.Mouse" xml:space="preserve">Mice</sys:String>
+  <sys:String x:Key="Class.Mouse" xml:space="preserve">Mice and other pointing devices</sys:String>
   <sys:String x:Key="Class.Monitor" xml:space="preserve">Monitors</sys:String>
   <sys:String x:Key="Class.Net" xml:space="preserve">Network adapters</sys:String>
-  <sys:String x:Key="Class.Ports" xml:space="preserve">Ports (COM/LPT)</sys:String>
+  <sys:String x:Key="Class.Ports" xml:space="preserve">Ports (COM &amp; LPT)</sys:String>
   <sys:String x:Key="Class.Printer" xml:space="preserve">Printers</sys:String>
   <sys:String x:Key="Class.PrintQueue" xml:space="preserve">Print queues</sys:String>
   <sys:String x:Key="Class.Processor" xml:space="preserve">Processors</sys:String>
   <sys:String x:Key="Class.SoftwareComponent" xml:space="preserve">Software components</sys:String>
   <sys:String x:Key="Class.SoftwareDevice" xml:space="preserve">Software devices</sys:String>
   <sys:String x:Key="Class.System" xml:space="preserve">System devices</sys:String>
-  <sys:String x:Key="Class.USB" xml:space="preserve">USB controllers</sys:String>
-  <sys:String x:Key="Class.USBDevice" xml:space="preserve">USB devices</sys:String>
-  <sys:String x:Key="Class.Volume" xml:space="preserve">Volumes</sys:String>
-  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">Volume shadow copies</sys:String>
+  <sys:String x:Key="Class.USB" xml:space="preserve">Universal Serial Bus controllers</sys:String>
+  <sys:String x:Key="Class.USBDevice" xml:space="preserve">Universal Serial Bus devices</sys:String>
+  <sys:String x:Key="Class.Volume" xml:space="preserve">Storage volumes</sys:String>
+  <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">Storage volume shadow copies</sys:String>
   <sys:String x:Key="Class.WPD" xml:space="preserve">Portable devices</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">Biometric devices</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">Smart card readers</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} name tidied|{0} names tidied</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows kept the number</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Didn&apos;t come back · Scan for hardware changes in Device Manager</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Device Manager</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Apps</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Installed apps</sys:String>
 </ResourceDictionary>

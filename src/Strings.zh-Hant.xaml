@@ -144,7 +144,7 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">磁碟機</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">顯示卡</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">韌體</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">存放控制器</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI 控制器</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">存放控制器</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">人性化介面裝置</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">鍵盤</sys:String>
@@ -163,7 +163,7 @@
   <sys:String x:Key="Class.Volume" xml:space="preserve">存放磁碟區</sys:String>
   <sys:String x:Key="Class.VolumeSnapshot" xml:space="preserve">存放磁碟區陰影複製</sys:String>
   <sys:String x:Key="Class.WPD" xml:space="preserve">可攜式裝置</sys:String>
-  <sys:String x:Key="Class.Biometric" xml:space="preserve">生物特徵裝置</sys:String>
+  <sys:String x:Key="Class.Biometric" xml:space="preserve">生物特徵辨識裝置</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">智慧卡讀卡機</sys:String>
 
   <!-- 이름 번호 정리 -->
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">已整理 {0} 個名稱</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows 保留了編號</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">未重新連線 · 請在裝置管理員中掃描硬體變更</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">裝置管理員</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">應用程式</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">已安裝的應用程式</sys:String>
 </ResourceDictionary>

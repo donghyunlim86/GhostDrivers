@@ -144,7 +144,7 @@
   <sys:String x:Key="Class.DiskDrive" xml:space="preserve">Laufwerke</sys:String>
   <sys:String x:Key="Class.Display" xml:space="preserve">Grafikkarten</sys:String>
   <sys:String x:Key="Class.Firmware" xml:space="preserve">Firmware</sys:String>
-  <sys:String x:Key="Class.HDC" xml:space="preserve">Speichercontroller</sys:String>
+  <sys:String x:Key="Class.HDC" xml:space="preserve">IDE ATA/ATAPI-Controller</sys:String>
   <sys:String x:Key="Class.SCSIAdapter" xml:space="preserve">Speichercontroller</sys:String>
   <sys:String x:Key="Class.HIDClass" xml:space="preserve">Eingabegeräte (Human Interface Devices)</sys:String>
   <sys:String x:Key="Class.Keyboard" xml:space="preserve">Tastaturen</sys:String>
@@ -187,4 +187,9 @@
   <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} Name bereinigt|{0} Namen bereinigt</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows hat die Nummer behalten</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Nicht wieder verbunden · Im Geräte-Manager nach geänderter Hardware suchen</sys:String>
+
+  <!-- 탭 예시 속 Windows 화면 -->
+  <sys:String x:Key="ExDeviceManager" xml:space="preserve">Geräte-Manager</sys:String>
+  <sys:String x:Key="ExApps" xml:space="preserve">Apps</sys:String>
+  <sys:String x:Key="ExInstalledApps" xml:space="preserve">Installierte Apps</sys:String>
 </ResourceDictionary>

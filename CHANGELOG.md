@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Each tab shows what it cleans up, as a small picture of the Windows screen it comes from: Device Manager, Installed apps or the driver store
+- Device class names now match Device Manager's own wording in each language
 - New **Numbered names** tab: devices Windows renamed with #2, #3… because an old one was left behind. Pick a device to remove its same-name ghosts and reinstall it, so it gets the lowest free number. Network adapters can also get their connection name back ("Ethernet 2" → "Ethernet"). Nothing is selected for you, and devices Windows needs are never touched
 - Removed items now leave the list right away, and the counts update. Items that failed stay, with the reason
 

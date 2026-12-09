@@ -642,12 +642,7 @@
               </StackPanel>
                 <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
               </StackPanel>
-              <Button x:Name="RescanButton" Grid.Column="1" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Top" Margin="0,4,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
-                  <TextBlock Text="{DynamicResource Rescan}" Margin="8,0,0,0"/>
-                </StackPanel>
-              </Button>
+              <ContentControl x:Name="DevicesExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
             <Grid Grid.Row="1" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
@@ -658,7 +653,15 @@
                   <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </StackPanel>
-              <TextBlock Text="{Binding DeviceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="{Binding DeviceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <Button x:Name="RescanButton" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}" Margin="16,0,0,0">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
+                    <TextBlock Text="{DynamicResource Rescan}" Margin="8,0,0,0"/>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
             </Grid>
 
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
@@ -779,13 +782,17 @@
           <!-- ── 앱 페이지 ──────────── -->
           <Grid x:Name="AppsPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-            <StackPanel>
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}"/>
-                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource AppsInfo}" Margin="10,6,0,0"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource TitleText}"/>
+                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource AppsInfo}" Margin="10,6,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
               </StackPanel>
-              <TextBlock Text="{Binding AppSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
-            </StackPanel>
+              <ContentControl x:Name="AppsExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
+            </Grid>
             <Grid Grid.Row="2" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
                 <Button x:Name="AppSelectAll" Style="{StaticResource SubtleButton}">
@@ -848,13 +855,17 @@
           <!-- ── 드라이버 패키지 페이지 ──────────── -->
           <Grid x:Name="DriversPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-            <StackPanel>
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}"/>
-                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DriversInfo}" Margin="10,6,0,0"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource TitleText}"/>
+                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource DriversInfo}" Margin="10,6,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
               </StackPanel>
-              <TextBlock Text="{Binding DriverSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
-            </StackPanel>
+              <ContentControl x:Name="DriversExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
+            </Grid>
             <Grid Grid.Row="2" Margin="0,20,0,8" IsEnabled="{Binding IsIdle}">
               <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
                 <Button x:Name="DrvSelectAll" Style="{StaticResource SubtleButton}">
@@ -934,13 +945,17 @@
           <!-- ── 이름 번호 정리 페이지 (모두 선택 없음: 하나씩 직접 고름) ──────────── -->
           <Grid x:Name="RenumberPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-            <StackPanel>
-              <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}"/>
-                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource RenumberInfo}" Margin="10,6,0,0"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}"/>
+                  <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource RenumberInfo}" Margin="10,6,0,0"/>
+                </StackPanel>
+                <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
               </StackPanel>
-              <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
-            </StackPanel>
+              <ContentControl x:Name="RenumberExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
+            </Grid>
             <TextBlock Grid.Row="1" Text="{Binding RenumberSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" Margin="0,20,0,8"/>
 
             <TextBlock Grid.Row="2" Text="{Binding RenumberEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
@@ -954,37 +969,30 @@
                           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                           <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" VerticalAlignment="Top" Margin="0,2,16,0"/>
                           <StackPanel Grid.Column="1">
-                            <!-- 지금 이름 → 바뀔 이름 -->
+                            <!-- 지금 이름 → 바뀔 이름, 자세한 설명은 아이콘 툴팁 -->
                             <WrapPanel>
                               <TextBlock x:Name="OldName" Text="{Binding OldName}" Style="{StaticResource BodyStrongText}"/>
                               <StackPanel Orientation="Horizontal" Visibility="{Binding NewNameVisibility}">
                                 <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="12" Margin="10,0" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" ToolTip="{Binding KeepText}" Background="Transparent"/>
                                 <TextBlock Text="{Binding NewName}" Style="{StaticResource BodyStrongText}"/>
                               </StackPanel>
+                              <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding GhostsVisibility}" ToolTip="{Binding GhostsText}" Background="Transparent" Margin="0,0,12,0">
+                                  <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                                  <TextBlock Text="{Binding GhostCount}" Style="{StaticResource CaptionText}" Margin="4,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource SystemFillColorCautionBrush}" Background="Transparent"
+                                           Visibility="{Binding WarnVisibility}" ToolTip="{Binding WarnText}" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Background="Transparent"
+                                           Visibility="{Binding BlockedVisibility}" ToolTip="{Binding BlockedText}" VerticalAlignment="Center"/>
+                              </StackPanel>
                             </WrapPanel>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding GhostsVisibility}" Margin="0,2,0,0">
-                              <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-                              <TextBlock Text="{Binding GhostsText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding KeepVisibility}" Margin="0,2,0,0">
-                              <TextBlock Text="&#xE946;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-                              <TextBlock Text="{Binding KeepText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding WarnVisibility}" Margin="0,2,0,0">
-                              <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource SystemFillColorCautionBrush}" VerticalAlignment="Center"/>
-                              <TextBlock Text="{Binding WarnText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="6,0,0,0"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding BlockedVisibility}" Margin="0,2,0,0">
-                              <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-                              <TextBlock Text="{Binding BlockedText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
-                            </StackPanel>
                             <!-- 네트워크 연결 이름도 함께: 이더넷 2 → 이더넷 -->
                             <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding RenameConnection, Mode=TwoWay}" Visibility="{Binding ConnectionVisibility}"
-                                      Margin="0,8,0,0" Padding="10,0,0,0">
+                                      ToolTip="{DynamicResource RenumberConnection}" Margin="0,8,0,0" Padding="10,0,0,0">
                               <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource RenumberConnection}" Style="{StaticResource CaptionText}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                <TextBlock Text="{Binding OldConnectionName}" Style="{StaticResource CaptionText}" FontSize="13" Margin="8,0,0,0"/>
+                                <TextBlock Text="{Binding OldConnectionName}" Style="{StaticResource CaptionText}" FontSize="13"/>
                                 <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="11" Margin="8,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                 <TextBlock Text="{Binding NewConnectionName}" Style="{StaticResource CaptionText}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                               </StackPanel>
