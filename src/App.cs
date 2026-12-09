@@ -431,6 +431,7 @@ namespace GhostDrivers
                 await RemoveApps(run, apps);
                 await RemoveDrivers(run);
                 await RenumberDevices(run, plan.Renumbers);
+                await MarkVanished(run);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
             }
@@ -463,11 +464,13 @@ namespace GhostDrivers
                 model.StatusText = Loc.T("RemovingDevice", device.Name);
                 string id = device.InstanceId;
                 int result = await Task.Run(() => DeviceScanner.Remove(id));
-                if (result == 0)
+                // 앱 제거 프로그램 등이 먼저 지운 장치도 목적은 이룬 것이므로 성공으로 침
+                bool alreadyGone = result == DeviceScanner.ERROR_NOT_FOUND;
+                if (result == 0 || alreadyGone)
                 {
                     run.DevicesRemoved++;
                     device.SetStatus("Removed", Loc.T("StatusRemoved"));
-                    Log(run.Log, "REMOVED", device.Source.ClassName, device.Name, id, "");
+                    Log(run.Log, alreadyGone ? "ALREADY_GONE" : "REMOVED", device.Source.ClassName, device.Name, id, "");
                 }
                 else
                 {
@@ -547,6 +550,23 @@ namespace GhostDrivers
                 Log(run.Log, "DRIVER_DELETED_WITH_APP", "", driver.Provider ?? "", driver.InfName, "");
                 if (run.Drivers.Remove(driver)) run.Total--;
                 run.DriversDeleted++;
+            }
+        }
+
+        // 제거하면서 덩달아 사라진 다른 탭의 항목을 찾아 목록에서 빠지게 함
+        // (예: 앱 제거 프로그램이 장치까지 지움, 상위 장치를 지워 하위 장치도 사라짐)
+        static async Task MarkVanished(Removal run)
+        {
+            foreach (DeviceItem device in model.AllDevices.Where(d => d.CanEdit).ToList())
+            {
+                string id = device.InstanceId;
+                if (await Task.Run(() => DeviceScanner.IsGone(id)))
+                    device.SetStatus("Removed", Loc.T("StatusRemoved"));
+            }
+            foreach (DriverItem driver in model.Drivers.Where(d => d.CanEdit).ToList())
+            {
+                if (!InfExists(run, driver.InfName))
+                    driver.SetStatus("Removed", Loc.T("StatusAlreadyDeleted"));
             }
         }
 

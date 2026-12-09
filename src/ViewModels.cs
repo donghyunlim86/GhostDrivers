@@ -123,7 +123,7 @@ namespace GhostDrivers
         public string ClassName { get; set; }
         public string DisplayName { get { return ClassCatalog.DisplayName(ClassName); } }
         public string Glyph { get; set; }
-        public List<DeviceItem> Devices { get; set; }
+        public ObservableCollection<DeviceItem> Devices { get; set; }
 
         public string Description
         {
@@ -905,7 +905,8 @@ namespace GhostDrivers
             AllDevices.RemoveAll(d => d.Status == "Removed");
             foreach (GroupItem group in Groups.ToList())
             {
-                group.Devices.RemoveAll(d => d.Status == "Removed");
+                foreach (DeviceItem device in group.Devices.Where(d => d.Status == "Removed").ToList())
+                    group.Devices.Remove(device);
                 if (group.Devices.Count == 0) Groups.Remove(group);
                 else group.Refresh();
             }
@@ -981,7 +982,7 @@ namespace GhostDrivers
                 group.Owner = this;
                 group.ClassName = classDevices.Key;
                 group.Glyph = ClassCatalog.Glyph(classDevices.Key);
-                group.Devices = new List<DeviceItem>();
+                group.Devices = new ObservableCollection<DeviceItem>();
 
                 foreach (GhostDevice ghost in classDevices.OrderBy(x => x.Name))
                 {

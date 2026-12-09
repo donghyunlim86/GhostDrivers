@@ -130,6 +130,7 @@ namespace GhostDrivers
     {
         public const int ERROR_NOW_PRESENT = -1;   // 검사 이후 장치가 다시 연결됨
         public const int ERROR_NOT_FOUND = -2;
+        const int ERROR_NO_SUCH_DEVINST = unchecked((int)0xE000020B);
 
         // ── 검사 ─────────────────────────────────────────
 
@@ -388,7 +389,8 @@ namespace GhostDrivers
                 Native.SP_DEVINFO_DATA device = Native.NewData();
                 if (!Native.SetupDiOpenDeviceInfo(deviceSet, instanceId, IntPtr.Zero, 0, ref device))
                 {
-                    return ERROR_NOT_FOUND;
+                    int openError = Marshal.GetLastWin32Error();
+                    return openError == ERROR_NO_SUCH_DEVINST ? ERROR_NOT_FOUND : openError;
                 }
                 // 검사 후 다시 꽂힌 장치는 건드리지 않습니다.
                 if (!IsGhost(device.DevInst))
@@ -407,6 +409,23 @@ namespace GhostDrivers
                     return 0;
                 }
                 return firstError == 0 ? Marshal.GetLastWin32Error() : firstError;
+            }
+            finally
+            {
+                Native.SetupDiDestroyDeviceInfoList(deviceSet);
+            }
+        }
+
+        // 검사한 뒤에 사라진 장치인지 (앱 제거 프로그램이나 상위 장치 제거가 함께 지운 경우)
+        public static bool IsGone(string instanceId)
+        {
+            IntPtr deviceSet = Native.SetupDiCreateDeviceInfoList(IntPtr.Zero, IntPtr.Zero);
+            if (deviceSet == Native.INVALID_HANDLE_VALUE) return false;
+            try
+            {
+                Native.SP_DEVINFO_DATA device = Native.NewData();
+                return !Native.SetupDiOpenDeviceInfo(deviceSet, instanceId, IntPtr.Zero, 0, ref device)
+                    && Marshal.GetLastWin32Error() == ERROR_NO_SUCH_DEVINST;
             }
             finally
             {
