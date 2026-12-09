@@ -165,4 +165,26 @@
   <sys:String x:Key="Class.WPD" xml:space="preserve">ポータブル デバイス</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">生体認証デバイス</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">スマート カード リーダー</sys:String>
+
+  <!-- 이름 번호 정리 -->
+  <sys:String x:Key="NavRenumber" xml:space="preserve">名前の番号</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">同じ名前の古いデバイスが残っていると、Windows は名前の後ろに #2、#3… を付けます。&#10;再インストールすると、空いている一番小さい番号になります。その間、数秒切断されます。</sys:String>
+  <sys:String x:Key="RenumberSummary" xml:space="preserve">番号付きの接続中デバイス {0} 個</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">番号付きのデバイス名はありません</sys:String>
+  <sys:String x:Key="RenumberGhosts" xml:space="preserve">ゴースト デバイス {0} 個 · 一緒に削除</sys:String>
+  <sys:String x:Key="RenumberKeep" xml:space="preserve">同じデバイスがもう 1 台接続中 · #{0} → #{1}</sys:String>
+  <sys:String x:Key="RenumberWarnNet" xml:space="preserve">インターネットが数秒切断されます</sys:String>
+  <sys:String x:Key="RenumberWarnAudio" xml:space="preserve">音が数秒途切れます</sys:String>
+  <sys:String x:Key="RenumberWarnDisplay" xml:space="preserve">画面がちらつくことがあります</sys:String>
+  <sys:String x:Key="RenumberWarnInput" xml:space="preserve">数秒間反応しなくなります</sys:String>
+  <sys:String x:Key="RenumberWarn" xml:space="preserve">数秒間切断されます</sys:String>
+  <sys:String x:Key="RenumberBlocked" xml:space="preserve">Windows に必要なデバイス</sys:String>
+  <sys:String x:Key="RenumberConnection" xml:space="preserve">ネットワーク名も</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">デバイス {0} 個の番号を整理</sys:String>
+  <sys:String x:Key="ConfirmRenumber" xml:space="preserve">デバイス {0} 個を再インストールして名前の番号を外します。</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">整理</sys:String>
+  <sys:String x:Key="RenumberingDevice" xml:space="preserve">{0} を再インストール中…</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">名前 {0} 個を整理</sys:String>
+  <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows が番号を維持しました</sys:String>
+  <sys:String x:Key="ErrNotBack" xml:space="preserve">再接続されませんでした · デバイス マネージャーでハードウェア変更のスキャンを実行してください</sys:String>
 </ResourceDictionary>

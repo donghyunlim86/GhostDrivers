@@ -165,4 +165,26 @@
   <sys:String x:Key="Class.WPD" xml:space="preserve">Переносные устройства</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">Биометрические устройства</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">Устройства чтения смарт-карт</sys:String>
+
+  <!-- 이름 번호 정리 -->
+  <sys:String x:Key="NavRenumber" xml:space="preserve">Номера в именах</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows добавляет #2, #3… к имени устройства, если старое устройство с тем же именем ещё зарегистрировано.&#10;После переустановки устройство получает наименьший свободный номер. На несколько секунд оно отключится.</sys:String>
+  <sys:String x:Key="RenumberSummary" xml:space="preserve">Подключенных устройств с номером: {0}</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">Нет устройств с номером в имени</sys:String>
+  <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} фантомное устройство · будет удалено вместе с ним|{0} фантомных устройства · будут удалены вместе с ним|{0} фантомных устройств · будут удалены вместе с ним</sys:String>
+  <sys:String x:Key="RenumberKeep" xml:space="preserve">Подключено ещё одно такое же · #{0} → #{1}</sys:String>
+  <sys:String x:Key="RenumberWarnNet" xml:space="preserve">Интернет пропадет на несколько секунд</sys:String>
+  <sys:String x:Key="RenumberWarnAudio" xml:space="preserve">Звук пропадет на несколько секунд</sys:String>
+  <sys:String x:Key="RenumberWarnDisplay" xml:space="preserve">Экран может мигнуть</sys:String>
+  <sys:String x:Key="RenumberWarnInput" xml:space="preserve">Не отвечает несколько секунд</sys:String>
+  <sys:String x:Key="RenumberWarn" xml:space="preserve">Отключится на несколько секунд</sys:String>
+  <sys:String x:Key="RenumberBlocked" xml:space="preserve">Необходимо для Windows</sys:String>
+  <sys:String x:Key="RenumberConnection" xml:space="preserve">И имя сети</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">Перенумеровать {0} устройство|Перенумеровать {0} устройства|Перенумеровать {0} устройств</sys:String>
+  <sys:String x:Key="ConfirmRenumber" xml:space="preserve">Переустанавливает {0} устройство, чтобы убрать номер.|Переустанавливает {0} устройства, чтобы убрать номера.|Переустанавливает {0} устройств, чтобы убрать номера.</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">Перенумеровать</sys:String>
+  <sys:String x:Key="RenumberingDevice" xml:space="preserve">Переустановка {0}…</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">Исправлено имен: {0}</sys:String>
+  <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows сохранила номер</sys:String>
+  <sys:String x:Key="ErrNotBack" xml:space="preserve">Не подключилось снова · Обновите конфигурацию оборудования в диспетчере устройств</sys:String>
 </ResourceDictionary>

@@ -109,6 +109,19 @@ namespace GhostDrivers
         [DllImport("setupapi.dll", SetLastError = true)]
         public static extern bool SetupDiRemoveDevice(IntPtr set, ref SP_DEVINFO_DATA data);
 
+        // ── 하드웨어 다시 검색 (장치 관리자의 '하드웨어 변경 사항 검색') ──
+
+        public const uint CM_LOCATE_DEVNODE_NORMAL = 0x0;
+        public const uint CM_REENUMERATE_SYNCHRONOUS = 0x1;
+        public const uint CM_REENUMERATE_RETRY_INSTALLATION = 0x2;
+        public const uint DN_STARTED = 0x8;
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Locate_DevNodeW")]
+        public static extern int CM_Locate_DevNode(out uint devInst, string deviceId, uint flags);
+
+        [DllImport("cfgmgr32.dll")]
+        public static extern int CM_Reenumerate_DevNode(uint devInst, uint flags);
+
         // ── 드라이버 저장소 ──────────────────────────────
 
         [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupUninstallOEMInfW")]

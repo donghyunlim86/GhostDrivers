@@ -165,4 +165,26 @@
   <sys:String x:Key="Class.WPD" xml:space="preserve">휴대용 장치</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">생체 인식</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">스마트 카드 판독기</sys:String>
+
+  <!-- 이름 번호 정리 -->
+  <sys:String x:Key="NavRenumber" xml:space="preserve">이름 번호 정리</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">같은 이름의 예전 장치가 남아 있으면 Windows가 이름 뒤에 #2, #3…을 붙입니다.&#10;다시 설치하면 비어 있는 가장 낮은 번호를 받습니다. 그동안 몇 초 끊깁니다.</sys:String>
+  <sys:String x:Key="RenumberSummary" xml:space="preserve">번호가 붙은 연결된 장치 {0}개</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">번호가 붙은 장치 이름 없음</sys:String>
+  <sys:String x:Key="RenumberGhosts" xml:space="preserve">유령 장치 {0}개 · 함께 지워짐</sys:String>
+  <sys:String x:Key="RenumberKeep" xml:space="preserve">같은 장치가 하나 더 연결됨 · #{0} → #{1}</sys:String>
+  <sys:String x:Key="RenumberWarnNet" xml:space="preserve">인터넷이 몇 초 끊김</sys:String>
+  <sys:String x:Key="RenumberWarnAudio" xml:space="preserve">소리가 몇 초 끊김</sys:String>
+  <sys:String x:Key="RenumberWarnDisplay" xml:space="preserve">화면이 깜빡일 수 있음</sys:String>
+  <sys:String x:Key="RenumberWarnInput" xml:space="preserve">몇 초 동안 반응 없음</sys:String>
+  <sys:String x:Key="RenumberWarn" xml:space="preserve">몇 초 동안 연결 끊김</sys:String>
+  <sys:String x:Key="RenumberBlocked" xml:space="preserve">Windows에 꼭 필요한 장치</sys:String>
+  <sys:String x:Key="RenumberConnection" xml:space="preserve">네트워크 이름도</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">장치 {0}개 번호 정리</sys:String>
+  <sys:String x:Key="ConfirmRenumber" xml:space="preserve">장치 {0}개를 다시 설치해 이름 번호를 없앱니다.</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">정리</sys:String>
+  <sys:String x:Key="RenumberingDevice" xml:space="preserve">{0} 다시 설치 중…</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">이름 {0}개 정리</sys:String>
+  <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows가 번호를 유지함</sys:String>
+  <sys:String x:Key="ErrNotBack" xml:space="preserve">다시 연결되지 않음 · 장치 관리자에서 하드웨어 변경 사항 검색</sys:String>
 </ResourceDictionary>

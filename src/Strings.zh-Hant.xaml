@@ -165,4 +165,26 @@
   <sys:String x:Key="Class.WPD" xml:space="preserve">可攜式裝置</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">生物特徵裝置</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">智慧卡讀卡機</sys:String>
+
+  <!-- 이름 번호 정리 -->
+  <sys:String x:Key="NavRenumber" xml:space="preserve">名稱編號</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">如果還留有同名的舊裝置，Windows 會在名稱後加上 #2、#3…。&#10;重新安裝後會使用最小的空閒編號，期間會中斷幾秒。</sys:String>
+  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} 個有編號的已連線裝置</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">沒有編號的裝置名稱</sys:String>
+  <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} 個幽靈裝置 · 將一併移除</sys:String>
+  <sys:String x:Key="RenumberKeep" xml:space="preserve">另一台相同裝置已連線 · #{0} → #{1}</sys:String>
+  <sys:String x:Key="RenumberWarnNet" xml:space="preserve">網路會中斷幾秒</sys:String>
+  <sys:String x:Key="RenumberWarnAudio" xml:space="preserve">聲音會中斷幾秒</sys:String>
+  <sys:String x:Key="RenumberWarnDisplay" xml:space="preserve">螢幕可能閃爍</sys:String>
+  <sys:String x:Key="RenumberWarnInput" xml:space="preserve">幾秒內沒有回應</sys:String>
+  <sys:String x:Key="RenumberWarn" xml:space="preserve">會中斷幾秒</sys:String>
+  <sys:String x:Key="RenumberBlocked" xml:space="preserve">Windows 必要的裝置</sys:String>
+  <sys:String x:Key="RenumberConnection" xml:space="preserve">網路名稱也一起</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">整理 {0} 個裝置的編號</sys:String>
+  <sys:String x:Key="ConfirmRenumber" xml:space="preserve">將重新安裝 {0} 個裝置以移除名稱編號。</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">整理</sys:String>
+  <sys:String x:Key="RenumberingDevice" xml:space="preserve">正在重新安裝 {0}…</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">已整理 {0} 個名稱</sys:String>
+  <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows 保留了編號</sys:String>
+  <sys:String x:Key="ErrNotBack" xml:space="preserve">未重新連線 · 請在裝置管理員中掃描硬體變更</sys:String>
 </ResourceDictionary>

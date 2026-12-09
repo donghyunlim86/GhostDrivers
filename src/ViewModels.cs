@@ -401,6 +401,131 @@ namespace GhostDrivers
         }
     }
 
+    // ── 이름 번호 정리 탭의 한 줄 (번호가 붙은 연결된 장치) ──
+    class RenumberItem : Observable
+    {
+        public MainModel Owner;
+        public NumberedDevice Source;
+        public List<DeviceItem> Ghosts = new List<DeviceItem>();   // 함께 지울 같은 이름의 유령 장치
+
+        bool isChecked;
+        bool matches = true;
+        bool renameConnection = true;
+        string status = "";
+
+        public string Glyph { get { return ClassCatalog.Glyph(Source.ClassName); } }
+        public string OldName { get { return Source.Name; } }
+        public string NewName { get { return Source.NewName; } }
+        public Visibility NewNameVisibility { get { return Source.Blocked ? Visibility.Collapsed : Visibility.Visible; } }
+
+        public List<DeviceItem> RemainingGhosts { get { return Ghosts.Where(g => g.Status != "Removed").ToList(); } }
+
+        public string GhostsText
+        {
+            get
+            {
+                int count = RemainingGhosts.Count;
+                return count == 0 ? null : Loc.N("RenumberGhosts", count);
+            }
+        }
+        public Visibility GhostsVisibility { get { return Visible(GhostsText != null && !Source.Blocked); } }
+
+        // 같은 장치가 하나 더 연결돼 있어 번호를 없앨 수는 없고 당기기만 함
+        public string KeepText
+        {
+            get { return Source.NewNumber > 1 ? Loc.T("RenumberKeep", Source.Number, Source.NewNumber) : null; }
+        }
+        public Visibility KeepVisibility { get { return Visible(KeepText != null && !Source.Blocked); } }
+
+        // 다시 설치하는 동안 무엇이 끊기는지
+        public string WarnText
+        {
+            get
+            {
+                if (Source.Blocked) return null;
+                switch (Source.ClassName.ToLowerInvariant())
+                {
+                    case "net": return Loc.T("RenumberWarnNet");
+                    case "media":
+                    case "audioendpoint": return Loc.T("RenumberWarnAudio");
+                    case "display":
+                    case "monitor": return Loc.T("RenumberWarnDisplay");
+                    case "mouse":
+                    case "keyboard":
+                    case "hidclass": return Loc.T("RenumberWarnInput");
+                    default: return Loc.T("RenumberWarn");
+                }
+            }
+        }
+        public Visibility WarnVisibility { get { return Visible(WarnText != null); } }
+
+        public string BlockedText { get { return Source.Blocked ? Loc.T("RenumberBlocked") : null; } }
+        public Visibility BlockedVisibility { get { return Visible(Source.Blocked); } }
+
+        // 네트워크 연결 이름: "이더넷 2" → "이더넷"
+        public string OldConnectionName { get { return Source.ConnectionName; } }
+        public string NewConnectionName { get { return Source.NewConnectionName; } }
+        public bool HasConnectionChange
+        {
+            get { return !Source.Blocked && Source.ConnectionName != null && Source.NewConnectionName != Source.ConnectionName; }
+        }
+        public Visibility ConnectionVisibility { get { return Visible(HasConnectionChange); } }
+
+        public bool RenameConnection
+        {
+            get { return renameConnection; }
+            set { Set(ref renameConnection, value, "RenameConnection"); }
+        }
+
+        public bool IsChecked
+        {
+            get { return isChecked; }
+            set
+            {
+                if (!CanEdit) return;
+                isChecked = value;
+                Raise("IsChecked");
+                Owner.OnSelectionChanged();
+            }
+        }
+
+        public bool Matches
+        {
+            get { return matches; }
+            set { Set(ref matches, value, "Visibility"); }
+        }
+
+        public Visibility Visibility { get { return matches ? Visibility.Visible : Visibility.Collapsed; } }
+
+        public string Status { get { return status; } }
+        public string StatusText { get; private set; }
+        public bool CanEdit { get { return status == "" && !Source.Blocked; } }
+
+        public void SetCheckedSilently(bool value)
+        {
+            if (!CanEdit) return;
+            isChecked = value;
+            Raise("IsChecked");
+        }
+
+        public void SetStatus(string newStatus, string text)
+        {
+            status = newStatus;
+            StatusText = text;
+            Raise("Status", "StatusText", "CanEdit");
+        }
+
+        public void Refresh()
+        {
+            Raise("GhostsText", "GhostsVisibility");
+        }
+
+        static Visibility Visible(bool value)
+        {
+            return value ? Visibility.Visible : Visibility.Collapsed;
+        }
+    }
+
     // ── 창 전체 ──────────────────────────────────────────
     // ── 검사 진행 화면의 단계 (장치 · 드라이버 패키지 · 앱) ──
 
@@ -456,6 +581,7 @@ namespace GhostDrivers
             Groups = new ObservableCollection<GroupItem>();
             Drivers = new ObservableCollection<DriverItem>();
             Apps = new ObservableCollection<AppItem>();
+            Renumbers = new ObservableCollection<RenumberItem>();
             summary = "";
         }
 
@@ -464,6 +590,7 @@ namespace GhostDrivers
         public ObservableCollection<GroupItem> Groups { get; private set; }
         public ObservableCollection<DriverItem> Drivers { get; private set; }
         public ObservableCollection<AppItem> Apps { get; private set; }
+        public ObservableCollection<RenumberItem> Renumbers { get; private set; }
 
         // ── 화면 상태 ────────────────────────────────────
 
@@ -585,6 +712,21 @@ namespace GhostDrivers
         public int DeviceCount { get { return AllDevices.Count; } }
         public int DriverCount { get { return Drivers.Count; } }
         public int AppCount { get { return Apps.Count; } }
+        public int RenumberCount { get { return Renumbers.Count; } }
+
+        public string RenumberSummary
+        {
+            get { return Loc.N("RenumberSummary", Renumbers.Count); }
+        }
+
+        public string RenumberEmptyText
+        {
+            get
+            {
+                if (Renumbers.Count != 0 || contentState == "Loading") return null;
+                return Loc.T("RenumberEmpty");
+            }
+        }
 
         public string DriverSummary
         {
@@ -620,6 +762,12 @@ namespace GhostDrivers
         public int SelectedDeviceCount { get { return AllDevices.Count(d => d.IsPendingRemoval); } }
         public int SelectedDriverCount { get { return Drivers.Count(d => d.IsChecked && d.CanEdit); } }
         public int SelectedAppCount { get { return Apps.Count(a => a.IsChecked && a.CanEdit); } }
+        public int SelectedRenumberCount { get { return Renumbers.Count(r => r.IsChecked && r.CanEdit); } }
+
+        public string RenumberSelectionText
+        {
+            get { return SelectionText(Renumbers.Count(r => !r.Source.Blocked), SelectedRenumberCount); }
+        }
 
         public string DeviceSelectionText
         {
@@ -642,6 +790,7 @@ namespace GhostDrivers
         public const string DevicesTab = "Devices";
         public const string AppsTab = "Apps";
         public const string DriversTab = "Drivers";
+        public const string RenumberTab = "Renumber";
 
         string activeTab = DevicesTab;
 
@@ -654,6 +803,7 @@ namespace GhostDrivers
         public int PendingDeviceCount { get { return activeTab == DevicesTab ? SelectedDeviceCount : 0; } }
         public int PendingAppCount { get { return activeTab == AppsTab ? SelectedAppCount : 0; } }
         public int PendingDriverCount { get { return activeTab == DriversTab ? SelectedDriverCount : 0; } }
+        public int PendingRenumberCount { get { return activeTab == RenumberTab ? SelectedRenumberCount : 0; } }
 
         // 예: "장치 3개 제거"
         public string ActionText
@@ -663,6 +813,7 @@ namespace GhostDrivers
                 if (PendingDeviceCount > 0) return Loc.N("ActionDevices", PendingDeviceCount);
                 if (PendingAppCount > 0) return Loc.N("ActionApps", PendingAppCount);
                 if (PendingDriverCount > 0) return Loc.N("ActionDrivers", PendingDriverCount);
+                if (PendingRenumberCount > 0) return Loc.N("ActionRenumber", PendingRenumberCount);
                 return Loc.T("ActionNone");
             }
         }
@@ -672,7 +823,7 @@ namespace GhostDrivers
             get
             {
                 if (isBusy) return false;
-                return PendingDeviceCount > 0 || PendingAppCount > 0 || PendingDriverCount > 0;
+                return PendingDeviceCount > 0 || PendingAppCount > 0 || PendingDriverCount > 0 || PendingRenumberCount > 0;
             }
         }
 
@@ -698,7 +849,9 @@ namespace GhostDrivers
         {
             foreach (DriverItem driver in Drivers)
                 driver.Refresh();
-            Raise("ActionText", "CanRemove", "DeviceSelectionText", "DriverSelectionText", "AppSelectionText");
+            foreach (RenumberItem item in Renumbers)
+                item.Refresh();
+            Raise("ActionText", "CanRemove", "DeviceSelectionText", "DriverSelectionText", "AppSelectionText", "RenumberSelectionText");
         }
 
         public void SetAllDevices(bool value)
@@ -734,6 +887,7 @@ namespace GhostDrivers
             foreach (GroupItem group in Groups) group.RefreshAll();
             foreach (DriverItem driver in Drivers) driver.RefreshAll();
             foreach (AppItem app in Apps) app.RefreshAll();
+            foreach (RenumberItem item in Renumbers) item.RefreshAll();
             foreach (ScanStepItem step in scanSteps) step.RefreshAll();
         }
 
@@ -762,10 +916,13 @@ namespace GhostDrivers
                 // 앱을 지웠거나, 그 앱이 설치한 드라이버가 다른 탭에서 모두 지워졌으면 목록에서 뺌
                 if (app.Status == "Removed" || app.Drivers.Count == 0) Apps.Remove(app);
             }
+            foreach (RenumberItem item in Renumbers.Where(r => r.Status == "Removed").ToList())
+                Renumbers.Remove(item);
 
             ContentState = AllDevices.Count == 0 ? "Empty" : "List";
             Summary = Loc.N("DeviceSummary", AllDevices.Count);
-            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary");
+            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary",
+                  "RenumberCount", "RenumberSummary", "RenumberEmptyText");
             foreach (AppItem app in Apps) app.RefreshAll();
             OnSelectionChanged();
         }
@@ -777,16 +934,37 @@ namespace GhostDrivers
             Groups.Clear();
             Drivers.Clear();
             Apps.Clear();
+            Renumbers.Clear();
             AllDevices.Clear();
 
             LoadDevices(result, excludeClass, excludeName);
             LoadDrivers(result);
             LoadApps();
+            LoadRenumbers(result);
 
             ContentState = AllDevices.Count == 0 ? "Empty" : "List";
             Summary = Loc.N("DeviceSummary", AllDevices.Count);
-            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary");
+            Raise("DeviceCount", "DriverCount", "DriverEmptyText", "DriverSummary", "AppCount", "AppEmptyText", "AppSummary",
+                  "RenumberCount", "RenumberSummary", "RenumberEmptyText");
             OnSelectionChanged();
+        }
+
+        void LoadRenumbers(ScanResult result)
+        {
+            Dictionary<string, DeviceItem> devicesById =
+                AllDevices.ToDictionary(d => d.InstanceId, StringComparer.OrdinalIgnoreCase);
+            foreach (NumberedDevice numbered in result.Numbered)
+            {
+                RenumberItem item = new RenumberItem();
+                item.Owner = this;
+                item.Source = numbered;
+                foreach (string id in numbered.GhostIds)
+                {
+                    DeviceItem ghost;
+                    if (devicesById.TryGetValue(id, out ghost)) item.Ghosts.Add(ghost);
+                }
+                Renumbers.Add(item);
+            }
         }
 
         // 장치 클래스별로 묶어 이름순으로
@@ -889,6 +1067,8 @@ namespace GhostDrivers
                 driver.Matches = DriverMatches(driver, text);
             foreach (AppItem app in Apps)
                 app.Matches = AppMatches(app, text);
+            foreach (RenumberItem item in Renumbers)
+                item.Matches = text.Length == 0 || ContainsText(item.OldName, text) || ContainsText(item.OldConnectionName ?? "", text);
         }
 
         static bool DeviceMatches(DeviceItem device, string text)

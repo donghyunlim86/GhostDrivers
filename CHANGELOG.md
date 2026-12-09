@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New **Numbered names** tab: devices Windows renamed with #2, #3… because an old one was left behind. Pick a device to remove its same-name ghosts and reinstall it, so it gets the lowest free number. Network adapters can also get their connection name back ("Ethernet 2" → "Ethernet"). Nothing is selected for you, and devices Windows needs are never touched
 - Removed items now leave the list right away, and the counts update. Items that failed stay, with the reason
 
 ## v1.1.0

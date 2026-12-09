@@ -27,8 +27,9 @@ namespace GhostDrivers
         const string DevicesPage = "DevicesPage";
         const string AppsPage = "AppsPage";
         const string DriversPage = "DriversPage";
+        const string RenumberPage = "RenumberPage";
         const string SettingsPage = "SettingsPage";
-        static readonly string[] AllPages = { DevicesPage, AppsPage, DriversPage, SettingsPage };
+        static readonly string[] AllPages = { DevicesPage, AppsPage, DriversPage, RenumberPage, SettingsPage };
 
         static Window window;
         static MainModel model = new MainModel();
@@ -164,6 +165,7 @@ namespace GhostDrivers
             Find<RadioButton>("NavDevices").Checked += (s, e) => ShowPage(DevicesPage);
             Find<RadioButton>("NavApps").Checked += (s, e) => ShowPage(AppsPage);
             Find<RadioButton>("NavDrivers").Checked += (s, e) => ShowPage(DriversPage);
+            Find<RadioButton>("NavRenumber").Checked += (s, e) => ShowPage(RenumberPage);
             Find<RadioButton>("NavSettings").Checked += (s, e) => ShowPage(SettingsPage);
 
             Find<Button>("DevSelectAll").Click += (s, e) => model.SetAllDevices(true);
@@ -225,6 +227,7 @@ namespace GhostDrivers
             if (page == DevicesPage) model.ActiveTab = MainModel.DevicesTab;
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
+            if (page == RenumberPage) model.ActiveTab = MainModel.RenumberTab;
             UpdateStatePanel();
         }
 
@@ -238,7 +241,7 @@ namespace GhostDrivers
 
             bool isLoading = model.ContentState == "Loading";
             bool show = currentPage == DevicesPage
-                     || ((currentPage == DriversPage || currentPage == AppsPage) && isLoading);
+                     || ((currentPage == DriversPage || currentPage == AppsPage || currentPage == RenumberPage) && isLoading);
             Find<FrameworkElement>("StatePanel").Opacity = show ? 1 : 0;
         }
 
@@ -280,6 +283,7 @@ namespace GhostDrivers
             public List<DeviceItem> Devices = new List<DeviceItem>();
             public List<AppItem> Apps = new List<AppItem>();
             public List<DriverItem> Drivers = new List<DriverItem>();
+            public List<RenumberItem> Renumbers = new List<RenumberItem>();
             public int LinkedCount;   // 함께 지워지는 수 (장치 탭이면 드라이버, 드라이버 탭이면 장치)
         }
 
@@ -301,6 +305,13 @@ namespace GhostDrivers
             }
             if (tab == MainModel.AppsTab)
                 plan.Apps = model.Apps.Where(a => a.IsChecked && a.CanEdit).ToList();
+            if (tab == MainModel.RenumberTab)
+            {
+                // 고른 장치 + 같은 이름의 유령 장치 (먼저 지워야 번호가 비음)
+                plan.Renumbers = model.Renumbers.Where(r => r.IsChecked && r.CanEdit).ToList();
+                plan.Devices = plan.Renumbers.SelectMany(r => r.RemainingGhosts).Where(g => g.CanEdit).Distinct().ToList();
+                plan.LinkedCount = plan.Devices.Count;
+            }
             return plan;
         }
 
@@ -324,18 +335,24 @@ namespace GhostDrivers
             {
                 message = Loc.N("ConfirmApps", plan.Apps.Count, string.Join(", ", plan.Apps.Select(a => a.Name)));
             }
+            else if (tab == MainModel.RenumberTab && plan.Renumbers.Count > 0)
+            {
+                message = Loc.N("ConfirmRenumber", plan.Renumbers.Count);
+                if (plan.LinkedCount > 0) linked = Loc.N("RenumberGhosts", plan.LinkedCount);
+            }
             if (message == null) return;
 
             // 새 버전이 없는 드라이버를 지우면, 그 하드웨어를 다시 꽂을 때 드라이버를 새로 받아야 함
             int noNewer = plan.Drivers.Count(d => !d.IsOldVersion);
             string note = noNewer > 0 ? Loc.T("ConfirmNoNewer", noNewer) : null;
+            if (tab == MainModel.RenumberTab) note = Loc.T("RenumberWarn");
 
             Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
             Find<TextBlock>("ConfirmMessage").Text = message;
             ShowConfirmLine("ConfirmLinked", linked);
             ShowConfirmLine("ConfirmNote", note);
             Find<TextBlock>("ConfirmFooter").Text = Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : "");
-            Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : "Remove");
+            Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : tab == MainModel.RenumberTab ? "RenumberOk" : "Remove");
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Visible;
         }
 
@@ -361,6 +378,7 @@ namespace GhostDrivers
             public int DevicesRemoved, DevicesFailed;
             public int AppsRemoved, AppsFailed;
             public int DriversDeleted, DriversFailed;
+            public int Renumbered, RenumberFailed;
             public string InfFolder;
             public StreamWriter Log;
         }
@@ -374,7 +392,7 @@ namespace GhostDrivers
 
             Removal run = new Removal();
             run.Drivers = plan.Drivers;
-            run.Total = devices.Count + apps.Count + run.Drivers.Count;
+            run.Total = devices.Count + apps.Count + run.Drivers.Count + plan.Renumbers.Count;
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
 
@@ -386,6 +404,7 @@ namespace GhostDrivers
                 await RemoveDevices(run, devices);
                 await RemoveApps(run, apps);
                 await RemoveDrivers(run);
+                await RenumberDevices(run, plan.Renumbers);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
             }
@@ -546,6 +565,47 @@ namespace GhostDrivers
             }
         }
 
+        // 연결된 장치를 다시 설치해 이름 번호를 당김 (같은 이름의 유령 장치는 RemoveDevices 에서 먼저 지움)
+        static async Task RenumberDevices(Removal run, List<RenumberItem> items)
+        {
+            foreach (RenumberItem item in items)
+            {
+                NumberedDevice device = item.Source;
+                model.StatusText = Loc.T("RenumberingDevice", device.Name);
+                string newName = null;
+                string id = device.InstanceId;
+                int result = await Task.Run(() => Renumber.Reinstall(id, out newName));
+
+                if (result != 0)
+                {
+                    run.RenumberFailed++;
+                    item.SetStatus("Failed", result == Renumber.ERROR_NOT_BACK ? Loc.T("ErrNotBack") : DeviceScanner.DescribeError(result));
+                    Log(run.Log, "RENUMBER_FAILED", device.ClassName, device.Name, id, ErrorCode(result));
+                }
+                else if (string.Equals(newName, device.Name, StringComparison.OrdinalIgnoreCase))
+                {
+                    run.RenumberFailed++;
+                    item.SetStatus("Failed", Loc.T("RenumberUnchanged"));
+                    Log(run.Log, "RENUMBER_UNCHANGED", device.ClassName, device.Name, id, "");
+                }
+                else
+                {
+                    run.Renumbered++;
+                    item.SetStatus("Removed", newName);
+                    Log(run.Log, "RENUMBERED", device.ClassName, device.Name, id, newName);
+                }
+
+                if (result == 0 && item.HasConnectionChange && item.RenameConnection)
+                {
+                    string target = device.NewConnectionName;
+                    string error = await Task.Run(() => Renumber.RenameConnection(id, target));
+                    Log(run.Log, error == null ? "CONNECTION_RENAMED" : "CONNECTION_RENAME_FAILED", device.ClassName,
+                        device.ConnectionName ?? "", id, error ?? target);
+                }
+                StepProgress(run);
+            }
+        }
+
         // 예: "완료 — 장치 4개 제거, 2개 실패 · 드라이버 1개 삭제   로그: GhostDrivers_….log"
         static string BuildSummary(Removal run, int deviceCount, int appCount)
         {
@@ -556,6 +616,8 @@ namespace GhostDrivers
                 parts.Add(Loc.N("DoneApps", run.AppsRemoved) + FailedSuffix(run.AppsFailed));
             if (run.DriversDeleted + run.DriversFailed > 0)
                 parts.Add(Loc.N("DoneDrivers", run.DriversDeleted) + FailedSuffix(run.DriversFailed));
+            if (run.Renumbered + run.RenumberFailed > 0)
+                parts.Add(Loc.N("DoneRenumbered", run.Renumbered) + FailedSuffix(run.RenumberFailed));
 
             string summary = Loc.T("Done", string.Join(" · ", parts));
             if (run.Log != null)
@@ -716,6 +778,30 @@ namespace GhostDrivers
                                               .Concat(model.Drivers.Where(d => d.IsOldVersion).Take(1)))
                     driver.IsChecked = true;
                 typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+            }
+            if (mode == "renumber" || mode == "confirm-renumber")
+            {
+                // 이 PC 의 실제 결과에 화면 확인용 예시 두 개를 더함 (같은 장치 2개 연결, 시스템 장치)
+                NumberedDevice audio = new NumberedDevice();
+                audio.InstanceId = "USB\\VID_0D8C&PID_0014\\PREVIEW"; audio.ClassName = "MEDIA";
+                audio.Name = "USB Audio Device #3"; audio.BaseName = "USB Audio Device"; audio.Number = 3; audio.NewNumber = 2;
+                NumberedDevice disk = new NumberedDevice();
+                disk.InstanceId = "PCI\\PREVIEW"; disk.ClassName = "SCSIAdapter";
+                disk.Name = "Standard NVM Express Controller #2"; disk.BaseName = "Standard NVM Express Controller"; disk.Number = 2; disk.NewNumber = 1;
+                disk.Blocked = true;
+                foreach (NumberedDevice extra in new[] { audio, disk })
+                {
+                    RenumberItem item = new RenumberItem();
+                    item.Owner = model;
+                    item.Source = extra;
+                    if (extra == audio && model.AllDevices.Count > 0) item.Ghosts.Add(model.AllDevices[0]);
+                    model.Renumbers.Add(item);
+                }
+                model.RefreshTexts();   // 개수 다시 그리기
+                ((RadioButton)window.FindName("NavRenumber")).IsChecked = true;
+                if (model.Renumbers.Count > 0) model.Renumbers[0].IsChecked = true;
+                if (mode == "confirm-renumber")
+                    typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             }
             if (mode == "collapsed")
             {

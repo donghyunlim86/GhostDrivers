@@ -165,4 +165,26 @@
   <sys:String x:Key="Class.WPD" xml:space="preserve">Portable devices</sys:String>
   <sys:String x:Key="Class.Biometric" xml:space="preserve">Biometric devices</sys:String>
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">Smart card readers</sys:String>
+
+  <!-- 이름 번호 정리 -->
+  <sys:String x:Key="NavRenumber" xml:space="preserve">Numbered names</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows adds #2, #3… to a device&apos;s name when an older one with the same name is still registered.&#10;Reinstalling the device gives it the lowest free number. It disconnects for a few seconds.</sys:String>
+  <sys:String x:Key="RenumberSummary" xml:space="preserve">{0} connected device with a number|{0} connected devices with a number</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">No numbered device names</sys:String>
+  <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} ghost device · removed with it|{0} ghost devices · removed with it</sys:String>
+  <sys:String x:Key="RenumberKeep" xml:space="preserve">Another one is connected · #{0} → #{1}</sys:String>
+  <sys:String x:Key="RenumberWarnNet" xml:space="preserve">Internet drops for a few seconds</sys:String>
+  <sys:String x:Key="RenumberWarnAudio" xml:space="preserve">Sound stops for a few seconds</sys:String>
+  <sys:String x:Key="RenumberWarnDisplay" xml:space="preserve">Screen may flicker</sys:String>
+  <sys:String x:Key="RenumberWarnInput" xml:space="preserve">Stops responding for a few seconds</sys:String>
+  <sys:String x:Key="RenumberWarn" xml:space="preserve">Disconnects for a few seconds</sys:String>
+  <sys:String x:Key="RenumberBlocked" xml:space="preserve">Needed by Windows</sys:String>
+  <sys:String x:Key="RenumberConnection" xml:space="preserve">Network name too</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">Renumber {0} device|Renumber {0} devices</sys:String>
+  <sys:String x:Key="ConfirmRenumber" xml:space="preserve">Reinstalls {0} device to drop its number.|Reinstalls {0} devices to drop their numbers.</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">Renumber</sys:String>
+  <sys:String x:Key="RenumberingDevice" xml:space="preserve">Reinstalling {0}…</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} name tidied|{0} names tidied</sys:String>
+  <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows kept the number</sys:String>
+  <sys:String x:Key="ErrNotBack" xml:space="preserve">Didn&apos;t come back · Scan for hardware changes in Device Manager</sys:String>
 </ResourceDictionary>

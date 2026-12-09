@@ -607,6 +607,17 @@
               <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavDrivers}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
+          <RadioButton x:Name="NavRenumber" Style="{StaticResource NavItem}">
+            <DockPanel>
+              <TextBlock Text="{Binding RenumberCount}" Style="{StaticResource NavCount}"/>
+              <!-- # 모양 아이콘 -->
+              <Border Width="16" Height="16" BorderThickness="1.3" CornerRadius="3" VerticalAlignment="Center"
+                      BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}">
+                <TextBlock Text="#" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+              </Border>
+              <TextBlock Text="{DynamicResource NavRenumber}" Margin="16,0,0,1"/>
+            </DockPanel>
+          </RadioButton>
         </StackPanel>
       </DockPanel>
 
@@ -906,6 +917,97 @@
                         <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}"/>
                         <Setter TargetName="PillIcon" Property="Text" Value="&#xE73E;"/>
                         <Setter TargetName="PillIcon" Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Status}" Value="Failed">
+                        <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
+                        <Setter TargetName="PillIcon" Property="Text" Value="&#xE711;"/>
+                        <Setter TargetName="PillIcon" Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+
+          <!-- ── 이름 번호 정리 페이지 (모두 선택 없음: 하나씩 직접 고름) ──────────── -->
+          <Grid x:Name="RenumberPage" Margin="40,32,40,0" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource TitleText}"/>
+                <TextBlock Style="{StaticResource InfoTip}" ToolTip="{DynamicResource RenumberInfo}" Margin="10,6,0,0"/>
+              </StackPanel>
+              <TextBlock Text="{Binding RenumberSummary}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="{Binding RenumberSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" HorizontalAlignment="Right" Margin="0,20,0,8"/>
+
+            <TextBlock Grid.Row="2" Text="{Binding RenumberEmptyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Margin="0,40,0,0"/>
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
+              <ItemsControl ItemsSource="{Binding Renumbers}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border x:Name="Card" Style="{StaticResource Card}" Margin="0,0,0,4" Padding="16,12" MinHeight="64" Visibility="{Binding Visibility}">
+                      <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" Padding="16,0,0,0">
+                        <Grid>
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                          <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" VerticalAlignment="Top" Margin="0,2,16,0"/>
+                          <StackPanel Grid.Column="1">
+                            <!-- 지금 이름 → 바뀔 이름 -->
+                            <WrapPanel>
+                              <TextBlock x:Name="OldName" Text="{Binding OldName}" Style="{StaticResource BodyStrongText}"/>
+                              <StackPanel Orientation="Horizontal" Visibility="{Binding NewNameVisibility}">
+                                <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="12" Margin="10,0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="{Binding NewName}" Style="{StaticResource BodyStrongText}"/>
+                              </StackPanel>
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding GhostsVisibility}" Margin="0,2,0,0">
+                              <TextBlock Text="&#xE71B;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding GhostsText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding KeepVisibility}" Margin="0,2,0,0">
+                              <TextBlock Text="&#xE946;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding KeepText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding WarnVisibility}" Margin="0,2,0,0">
+                              <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource SystemFillColorCautionBrush}" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding WarnText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding BlockedVisibility}" Margin="0,2,0,0">
+                              <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding BlockedText}" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <!-- 네트워크 연결 이름도 함께: 이더넷 2 → 이더넷 -->
+                            <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding RenameConnection, Mode=TwoWay}" Visibility="{Binding ConnectionVisibility}"
+                                      Margin="0,8,0,0" Padding="10,0,0,0">
+                              <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource RenumberConnection}" Style="{StaticResource CaptionText}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                <TextBlock Text="{Binding OldConnectionName}" Style="{StaticResource CaptionText}" FontSize="13" Margin="8,0,0,0"/>
+                                <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="11" Margin="8,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="{Binding NewConnectionName}" Style="{StaticResource CaptionText}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                              </StackPanel>
+                            </CheckBox>
+                          </StackPanel>
+                          <Border x:Name="Pill" Grid.Column="2" Style="{StaticResource StatusPill}">
+                            <StackPanel Orientation="Horizontal">
+                              <TextBlock x:Name="PillIcon" Style="{StaticResource Icon}" FontSize="12"/>
+                              <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                          </Border>
+                        </Grid>
+                      </CheckBox>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
+                      </Trigger>
+                      <!-- 다시 설치할 장치는 지금 이름을 흐리게 -->
+                      <DataTrigger Binding="{Binding NewNameVisibility}" Value="Visible">
+                        <Setter TargetName="OldName" Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <Setter TargetName="OldName" Property="FontWeight" Value="Normal"/>
+                        <Setter TargetName="OldName" Property="TextDecorations" Value="Strikethrough"/>
                       </DataTrigger>
                       <DataTrigger Binding="{Binding Status}" Value="Failed">
                         <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>

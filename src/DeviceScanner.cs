@@ -41,6 +41,9 @@ namespace GhostDrivers
 
         // 지울 수 있는 별도 설치 드라이버(oem*.inf) = 연결된 장치·프린터가 쓰지 않는 것
         public List<OemPackage> Candidates = new List<OemPackage>();
+
+        // 이름 뒤에 Windows 가 번호(#2 …)를 붙인, 연결된 장치
+        public List<NumberedDevice> Numbered = new List<NumberedDevice>();
     }
 
     class OemPackage
@@ -150,6 +153,7 @@ namespace GhostDrivers
 
                 result.Total = CollectDevices(deviceSet, result, ghostUsersByInf, reporter);
                 FindRemovablePackages(result, ghostUsersByInf, reporter);
+                result.Numbered = Renumber.Find(result.Ghosts);
             }
             finally
             {
@@ -677,7 +681,7 @@ namespace GhostDrivers
 
         // ── SetupAPI 도우미 ──────────────────────────────
 
-        static bool IsGhost(uint devInst)
+        internal static bool IsGhost(uint devInst)
         {
             uint status, problem;
             // 연결되지 않은 장치는 devnode가 없어서 CR_NO_SUCH_DEVINST 를 돌려줍니다.
@@ -716,7 +720,7 @@ namespace GhostDrivers
             }
         }
 
-        static string GetInstanceId(IntPtr deviceSet, ref Native.SP_DEVINFO_DATA device)
+        internal static string GetInstanceId(IntPtr deviceSet, ref Native.SP_DEVINFO_DATA device)
         {
             StringBuilder buffer = new StringBuilder(512);
             int requiredSize;
@@ -732,7 +736,7 @@ namespace GhostDrivers
         }
 
         // SPDRP_* 문자열 속성 하나를 읽습니다. 비어 있으면 null.
-        static string GetProperty(IntPtr deviceSet, ref Native.SP_DEVINFO_DATA device, uint property)
+        internal static string GetProperty(IntPtr deviceSet, ref Native.SP_DEVINFO_DATA device, uint property)
         {
             uint type, size;
             // 첫 호출은 필요한 버퍼 크기만 알아냅니다.
