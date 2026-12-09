@@ -117,7 +117,7 @@
   <sys:String x:Key="ScanningDevices" xml:space="preserve">デバイスを確認しています…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">ドライバー パッケージを確認しています…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">アプリを照合しています…</sys:String>
-  <sys:String x:Key="ScanningRenumber" xml:space="preserve">名前の番号を確認しています…</sys:String>
+  <sys:String x:Key="ScanningRenumber" xml:space="preserve">番号を確認しています…</sys:String>
   <sys:String x:Key="ScanWaiting" xml:space="preserve">待機中</sys:String>
   <sys:String x:Key="ScanFound" xml:space="preserve">{0} 個検出</sys:String>
 
@@ -165,9 +165,9 @@
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">スマート カード リーダー</sys:String>
 
   <!-- 이름 번호 정리 -->
-  <sys:String x:Key="NavRenumber" xml:space="preserve">名前の番号</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">古いデバイスが残っていると、Windows は名前の後ろに #2、#3… を付けます。再インストールして番号を整理します。その間、数秒切断されます。</sys:String>
-  <sys:String x:Key="RenumberEmpty" xml:space="preserve">番号付きのデバイス名はありません</sys:String>
+  <sys:String x:Key="NavRenumber" xml:space="preserve">番号の整理</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">古いデバイスやネットワークが残っていると、新しい名前の後ろに #2 などの番号が付きます。整理中、デバイスが数秒切断されることがあります。</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">整理する番号はありません</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">ゴースト デバイス {0} 個 · 一緒に削除</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">同じデバイスがもう 1 台接続中 · #{0} → #{1}</sys:String>
   <sys:String x:Key="RenumberWarnNet" xml:space="preserve">インターネットが数秒切断されます</sys:String>
@@ -177,11 +177,11 @@
   <sys:String x:Key="RenumberWarn" xml:space="preserve">数秒間切断されます</sys:String>
   <sys:String x:Key="RenumberBlocked" xml:space="preserve">Windows に必要なデバイス</sys:String>
   <sys:String x:Key="RenumberConnection" xml:space="preserve">ネットワーク名も</sys:String>
-  <sys:String x:Key="ActionRenumber" xml:space="preserve">デバイス {0} 個の番号を整理</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">番号 {0} 個を整理</sys:String>
   <sys:String x:Key="ConfirmRenumber" xml:space="preserve">デバイス {0} 個を再インストールして名前の番号を外します。</sys:String>
   <sys:String x:Key="RenumberOk" xml:space="preserve">整理</sys:String>
   <sys:String x:Key="RenumberingDevice" xml:space="preserve">{0} を再インストール中…</sys:String>
-  <sys:String x:Key="DoneRenumbered" xml:space="preserve">名前 {0} 個を整理</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">番号 {0} 個を整理</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows が番号を維持しました</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">再接続されませんでした · デバイス マネージャーでハードウェア変更のスキャンを実行してください</sys:String>
 
@@ -189,4 +189,33 @@
   <sys:String x:Key="ExDeviceManager" xml:space="preserve">デバイス マネージャー</sys:String>
   <sys:String x:Key="ExApps" xml:space="preserve">アプリ</sys:String>
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">インストールされているアプリ</sys:String>
+
+  <!-- Dates, sizes, backup, networks, COM ports -->
+  <sys:String x:Key="SelectOld" xml:space="preserve">1年以上前を選択</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">最後の接続から 1 年以上経ったデバイス</sys:String>
+  <sys:String x:Key="SeenToday" xml:space="preserve">今日</sys:String>
+  <sys:String x:Key="SeenDays" xml:space="preserve">{0} 日前</sys:String>
+  <sys:String x:Key="SeenMonths" xml:space="preserve">{0} か月前</sys:String>
+  <sys:String x:Key="SeenYears" xml:space="preserve">{0} 年前</sys:String>
+  <sys:String x:Key="SeenTip" xml:space="preserve">最後の接続: {0}</sys:String>
+  <sys:String x:Key="SizeMB" xml:space="preserve">{0} MB</sys:String>
+  <sys:String x:Key="SizeGB" xml:space="preserve">{0} GB</sys:String>
+  <sys:String x:Key="HomeFree" xml:space="preserve">最大 {0} を解放できます</sys:String>
+  <sys:String x:Key="SaveReport" xml:space="preserve">レポートを保存</sys:String>
+  <sys:String x:Key="Backup" xml:space="preserve">最初にドライバーをバックアップする</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">アプリと同じ場所の Backup フォルダーに保存されます</sys:String>
+  <sys:String x:Key="Restore" xml:space="preserve">復元</sys:String>
+  <sys:String x:Key="BackupNone" xml:space="preserve">ドライバーのバックアップはまだありません。</sys:String>
+  <sys:String x:Key="RestoreDone" xml:space="preserve">ドライバー {0} 個を復元</sys:String>
+  <sys:String x:Key="BackingUp" xml:space="preserve">{0} をバックアップしています…</sys:String>
+  <sys:String x:Key="StatusBackupFailed" xml:space="preserve">バックアップに失敗したため残しました</sys:String>
+  <sys:String x:Key="SectionDeviceNames" xml:space="preserve">デバイス名</sys:String>
+  <sys:String x:Key="SectionNetworks" xml:space="preserve">ネットワーク名</sys:String>
+  <sys:String x:Key="SectionComPorts" xml:space="preserve">COM ポート</sys:String>
+  <sys:String x:Key="ComUnused" xml:space="preserve">予約されていますが、使うデバイスはありません</sys:String>
+  <sys:String x:Key="NetConnected" xml:space="preserve">接続済み</sys:String>
+  <sys:String x:Key="ConfirmNetworkRename" xml:space="preserve">ネットワーク {0} 個の名前を変更します。</sys:String>
+  <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">古いネットワーク {0} 個の記録をバックアップしてから削除します。</sys:String>
+  <sys:String x:Key="ConfirmComPorts" xml:space="preserve">予約済みの COM ポート番号 {0} 個を解放します。</sys:String>
+  <sys:String x:Key="CleaningNumbers" xml:space="preserve">番号を整理しています…</sys:String>
 </ResourceDictionary>

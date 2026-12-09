@@ -62,6 +62,12 @@ namespace GhostDrivers
         public static readonly DEVPROPKEY DEVPKEY_Device_DriverExtensionInfs =
             new DEVPROPKEY { fmtid = new Guid("A8B865DD-2E3D-4094-AD97-E593A70C75D6"), pid = 20 };
 
+        // 장치를 마지막으로 연결한 때 · 뺀 때
+        public static readonly DEVPROPKEY DEVPKEY_Device_LastArrivalDate =
+            new DEVPROPKEY { fmtid = new Guid("83DA6326-97A6-4088-9453-A1923F573B29"), pid = 102 };
+        public static readonly DEVPROPKEY DEVPKEY_Device_LastRemovalDate =
+            new DEVPROPKEY { fmtid = new Guid("83DA6326-97A6-4088-9453-A1923F573B29"), pid = 103 };
+
         // ── 장치 목록 ────────────────────────────────────
 
         [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiGetClassDevsW")]

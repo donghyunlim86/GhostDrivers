@@ -26,6 +26,7 @@ namespace GhostDrivers
         public string Provider;
         public string DriverVersion;
         public string DriverDate;
+        public DateTime? LastSeen;    // 마지막으로 연결돼 있던 때 (모르면 null)
     }
 
     class ScanResult
@@ -44,6 +45,12 @@ namespace GhostDrivers
 
         // 이름 뒤에 Windows 가 번호(#2 …)를 붙인, 연결된 장치
         public List<NumberedDevice> Numbered = new List<NumberedDevice>();
+
+        // 번호가 붙은 네트워크 이름과 그 예전 기록
+        public List<NetworkName> Networks = new List<NetworkName>();
+
+        // 장치 없이 예약만 남은 COM 포트 번호
+        public List<int> ComPorts = new List<int>();
     }
 
     class OemPackage
@@ -55,6 +62,7 @@ namespace GhostDrivers
         public string Version;
         public string Date;
         public string StorePath;      // 드라이버 저장소 안의 INF 전체 경로
+        public long Size;             // 저장소에서 차지하는 용량 (바이트)
         public bool InUse;            // 연결된 장치·프린터가 사용 중
         public bool IsOldVersion;     // 같은 드라이버의 더 새 버전(또는 같은 버전이 사용 중)이 있음
         public InstalledApp App;      // 이 드라이버를 설치한 앱 (없으면 null)
@@ -174,6 +182,9 @@ namespace GhostDrivers
                 result.Total = CollectDevices(deviceSet, result, ghostUsersByInf, reporter);
                 FindRemovablePackages(result, ghostUsersByInf, reporter, searchFolders);
                 result.Numbered = Renumber.Find(result.Ghosts, reporter);
+                result.Networks = GhostDrivers.Networks.Find();
+                result.ComPorts = GhostDrivers.ComPorts.FindUnused();
+                reporter.Finish(ScanProgress.Renumber, 1, result.Numbered.Count + result.Networks.Count + result.ComPorts.Count);
             }
             finally
             {
@@ -253,6 +264,8 @@ namespace GhostDrivers
                 ghost.Provider = ValueOrNull(driverInfo, "ProviderName");
                 ghost.DriverVersion = ValueOrNull(driverInfo, "DriverVersion");
                 ghost.DriverDate = ValueOrNull(driverInfo, "DriverDate");
+                ghost.LastSeen = Latest(GetDate(deviceSet, ref device, Native.DEVPKEY_Device_LastArrivalDate),
+                                        GetDate(deviceSet, ref device, Native.DEVPKEY_Device_LastRemovalDate));
                 result.Ghosts.Add(ghost);
             }
             reporter.Finish(ScanProgress.Devices, total, result.Ghosts.Count);
@@ -323,6 +336,7 @@ namespace GhostDrivers
             {
                 if (!package.InUse)
                 {
+                    package.Size = FolderSize(package.StorePath);
                     result.Candidates.Add(package);
                 }
             }
@@ -809,6 +823,54 @@ namespace GhostDrivers
                 }
             }
             return list;
+        }
+
+        // 드라이버 패키지 폴더의 용량. 패키지 내용은 바뀌지 않으므로 한 번만 셈.
+        static readonly Dictionary<string, long> folderSizes = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+
+        static long FolderSize(string infPath)
+        {
+            if (infPath == null) return 0;
+            string folder = Path.GetDirectoryName(infPath);
+            lock (folderSizes)
+            {
+                long size;
+                if (folderSizes.TryGetValue(folder, out size)) return size;
+                try
+                {
+                    size = new DirectoryInfo(folder).EnumerateFiles("*", SearchOption.AllDirectories).Sum(x => x.Length);
+                }
+                catch
+                {
+                    return 0;
+                }
+                folderSizes[folder] = size;
+                return size;
+            }
+        }
+
+        // 날짜 속성(FILETIME)을 읽습니다. 없으면 null.
+        static DateTime? GetDate(IntPtr deviceSet, ref Native.SP_DEVINFO_DATA device, Native.DEVPROPKEY key)
+        {
+            uint type, size;
+            byte[] buffer = new byte[8];
+            if (!Native.SetupDiGetDeviceProperty(deviceSet, ref device, ref key, out type, buffer, 8, out size, 0) || size != 8) return null;
+            long ticks = BitConverter.ToInt64(buffer, 0);
+            if (ticks <= 0) return null;
+            try
+            {
+                return DateTime.FromFileTime(ticks);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        static DateTime? Latest(DateTime? a, DateTime? b)
+        {
+            if (a == null || b == null) return a ?? b;
+            return a > b ? a : b;
         }
 
         static string ValueOrNull(Dictionary<string, string> values, string key)

@@ -100,7 +100,6 @@ namespace GhostDrivers
                     item.ConnectionName = ReadConnectionName(device.InstanceId);
                 result.Add(item);
             }
-            reporter.Finish(ScanProgress.Renumber, present.Count, result.Count);
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
         }
 

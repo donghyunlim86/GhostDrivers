@@ -166,8 +166,8 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Nummerierte Namen</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Ist ein älteres Gerät noch registriert, hängt Windows #2, #3 … an den Gerätenamen. Eine Neuinstallation bereinigt die Nummer. Das Gerät ist dabei einige Sekunden getrennt.</sys:String>
-  <sys:String x:Key="RenumberEmpty" xml:space="preserve">Keine nummerierten Gerätenamen</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Sind ältere Geräte oder Netzwerke noch registriert, hängt Windows Nummern wie #2 an neue Namen. Beim Bereinigen kann ein Gerät einige Sekunden getrennt sein.</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">Keine Nummern zu bereinigen</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} Geistergerät · wird mit entfernt|{0} Geistergeräte · werden mit entfernt</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Ein weiteres ist angeschlossen · #{0} → #{1}</sys:String>
   <sys:String x:Key="RenumberWarnNet" xml:space="preserve">Internet ist einige Sekunden getrennt</sys:String>
@@ -177,11 +177,11 @@
   <sys:String x:Key="RenumberWarn" xml:space="preserve">Einige Sekunden getrennt</sys:String>
   <sys:String x:Key="RenumberBlocked" xml:space="preserve">Für Windows erforderlich</sys:String>
   <sys:String x:Key="RenumberConnection" xml:space="preserve">Auch Netzwerkname</sys:String>
-  <sys:String x:Key="ActionRenumber" xml:space="preserve">{0} Gerät neu nummerieren|{0} Geräte neu nummerieren</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">{0} Nummer bereinigen|{0} Nummern bereinigen</sys:String>
   <sys:String x:Key="ConfirmRenumber" xml:space="preserve">Installiert {0} Gerät neu, um die Nummer zu entfernen.|Installiert {0} Geräte neu, um die Nummern zu entfernen.</sys:String>
-  <sys:String x:Key="RenumberOk" xml:space="preserve">Neu nummerieren</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">Bereinigen</sys:String>
   <sys:String x:Key="RenumberingDevice" xml:space="preserve">{0} wird neu installiert …</sys:String>
-  <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} Name bereinigt|{0} Namen bereinigt</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">{0} Nummer bereinigt|{0} Nummern bereinigt</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows hat die Nummer behalten</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Nicht wieder verbunden · Im Geräte-Manager nach geänderter Hardware suchen</sys:String>
 
@@ -189,4 +189,33 @@
   <sys:String x:Key="ExDeviceManager" xml:space="preserve">Geräte-Manager</sys:String>
   <sys:String x:Key="ExApps" xml:space="preserve">Apps</sys:String>
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Installierte Apps</sys:String>
+
+  <!-- Dates, sizes, backup, networks, COM ports -->
+  <sys:String x:Key="SelectOld" xml:space="preserve">Älter als 1 Jahr auswählen</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Vor mehr als einem Jahr zuletzt verbunden</sys:String>
+  <sys:String x:Key="SeenToday" xml:space="preserve">Heute</sys:String>
+  <sys:String x:Key="SeenDays" xml:space="preserve">vor {0} Tag|vor {0} Tagen</sys:String>
+  <sys:String x:Key="SeenMonths" xml:space="preserve">vor {0} Monat|vor {0} Monaten</sys:String>
+  <sys:String x:Key="SeenYears" xml:space="preserve">vor {0} Jahr|vor {0} Jahren</sys:String>
+  <sys:String x:Key="SeenTip" xml:space="preserve">Zuletzt verbunden: {0}</sys:String>
+  <sys:String x:Key="SizeMB" xml:space="preserve">{0} MB</sys:String>
+  <sys:String x:Key="SizeGB" xml:space="preserve">{0} GB</sys:String>
+  <sys:String x:Key="HomeFree" xml:space="preserve">Bis zu {0} können freigegeben werden</sys:String>
+  <sys:String x:Key="SaveReport" xml:space="preserve">Bericht speichern</sys:String>
+  <sys:String x:Key="Backup" xml:space="preserve">Treiber zuerst sichern</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Im Ordner „Backup“ neben der App gespeichert</sys:String>
+  <sys:String x:Key="Restore" xml:space="preserve">Wiederherstellen</sys:String>
+  <sys:String x:Key="BackupNone" xml:space="preserve">Es gibt noch keine Treibersicherungen.</sys:String>
+  <sys:String x:Key="RestoreDone" xml:space="preserve">{0} Treiber wiederhergestellt</sys:String>
+  <sys:String x:Key="BackingUp" xml:space="preserve">{0} wird gesichert…</sys:String>
+  <sys:String x:Key="StatusBackupFailed" xml:space="preserve">Behalten: Sicherung fehlgeschlagen</sys:String>
+  <sys:String x:Key="SectionDeviceNames" xml:space="preserve">Gerätenamen</sys:String>
+  <sys:String x:Key="SectionNetworks" xml:space="preserve">Netzwerknamen</sys:String>
+  <sys:String x:Key="SectionComPorts" xml:space="preserve">COM-Anschlüsse</sys:String>
+  <sys:String x:Key="ComUnused" xml:space="preserve">Reserviert, aber von keinem Gerät verwendet</sys:String>
+  <sys:String x:Key="NetConnected" xml:space="preserve">Verbunden</sys:String>
+  <sys:String x:Key="ConfirmNetworkRename" xml:space="preserve">Benennt {0} Netzwerk um.|Benennt {0} Netzwerke um.</sys:String>
+  <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Löscht den Eintrag von {0} alten Netzwerk nach einer Sicherung.|Löscht die Einträge von {0} alten Netzwerken nach einer Sicherung.</sys:String>
+  <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Gibt {0} reservierte COM-Anschlussnummer frei.|Gibt {0} reservierte COM-Anschlussnummern frei.</sys:String>
+  <sys:String x:Key="CleaningNumbers" xml:space="preserve">Nummern werden bereinigt…</sys:String>
 </ResourceDictionary>

@@ -117,7 +117,7 @@
   <sys:String x:Key="ScanningDevices" xml:space="preserve">正在检查设备…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">正在检查驱动程序包…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">正在匹配应用…</sys:String>
-  <sys:String x:Key="ScanningRenumber" xml:space="preserve">正在检查名称编号…</sys:String>
+  <sys:String x:Key="ScanningRenumber" xml:space="preserve">正在检查编号…</sys:String>
   <sys:String x:Key="ScanWaiting" xml:space="preserve">等待中</sys:String>
   <sys:String x:Key="ScanFound" xml:space="preserve">找到 {0} 个</sys:String>
 
@@ -165,9 +165,9 @@
   <sys:String x:Key="Class.SmartCardReader" xml:space="preserve">智能卡读卡器</sys:String>
 
   <!-- 이름 번호 정리 -->
-  <sys:String x:Key="NavRenumber" xml:space="preserve">名称编号</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">如果还留有旧设备，Windows 会在设备名称后加上 #2、#3…。重新安装可整理编号，期间会断开几秒。</sys:String>
-  <sys:String x:Key="RenumberEmpty" xml:space="preserve">没有带编号的设备名称</sys:String>
+  <sys:String x:Key="NavRenumber" xml:space="preserve">编号整理</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">如果还留有旧设备或旧网络，新名称后会加上 #2 之类的编号。整理时，设备可能会断开几秒。</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">没有需要整理的编号</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} 个幽灵设备 · 将一并移除</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">另一台相同设备已连接 · #{0} → #{1}</sys:String>
   <sys:String x:Key="RenumberWarnNet" xml:space="preserve">网络会断开几秒</sys:String>
@@ -177,11 +177,11 @@
   <sys:String x:Key="RenumberWarn" xml:space="preserve">会断开几秒</sys:String>
   <sys:String x:Key="RenumberBlocked" xml:space="preserve">Windows 必需的设备</sys:String>
   <sys:String x:Key="RenumberConnection" xml:space="preserve">网络名称也一起</sys:String>
-  <sys:String x:Key="ActionRenumber" xml:space="preserve">整理 {0} 个设备的编号</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">整理 {0} 个编号</sys:String>
   <sys:String x:Key="ConfirmRenumber" xml:space="preserve">将重新安装 {0} 个设备以去掉名称编号。</sys:String>
   <sys:String x:Key="RenumberOk" xml:space="preserve">整理</sys:String>
   <sys:String x:Key="RenumberingDevice" xml:space="preserve">正在重新安装 {0}…</sys:String>
-  <sys:String x:Key="DoneRenumbered" xml:space="preserve">已整理 {0} 个名称</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">已整理 {0} 个编号</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows 保留了编号</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">未重新连接 · 请在设备管理器中扫描检测硬件改动</sys:String>
 
@@ -189,4 +189,33 @@
   <sys:String x:Key="ExDeviceManager" xml:space="preserve">设备管理器</sys:String>
   <sys:String x:Key="ExApps" xml:space="preserve">应用</sys:String>
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">安装的应用</sys:String>
+
+  <!-- Dates, sizes, backup, networks, COM ports -->
+  <sys:String x:Key="SelectOld" xml:space="preserve">选择超过 1 年的</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">上次连接超过一年的设备</sys:String>
+  <sys:String x:Key="SeenToday" xml:space="preserve">今天</sys:String>
+  <sys:String x:Key="SeenDays" xml:space="preserve">{0} 天前</sys:String>
+  <sys:String x:Key="SeenMonths" xml:space="preserve">{0} 个月前</sys:String>
+  <sys:String x:Key="SeenYears" xml:space="preserve">{0} 年前</sys:String>
+  <sys:String x:Key="SeenTip" xml:space="preserve">上次连接：{0}</sys:String>
+  <sys:String x:Key="SizeMB" xml:space="preserve">{0} MB</sys:String>
+  <sys:String x:Key="SizeGB" xml:space="preserve">{0} GB</sys:String>
+  <sys:String x:Key="HomeFree" xml:space="preserve">最多可释放 {0}</sys:String>
+  <sys:String x:Key="SaveReport" xml:space="preserve">保存报告</sys:String>
+  <sys:String x:Key="Backup" xml:space="preserve">先备份驱动程序</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">保存到应用所在位置的 Backup 文件夹</sys:String>
+  <sys:String x:Key="Restore" xml:space="preserve">还原</sys:String>
+  <sys:String x:Key="BackupNone" xml:space="preserve">还没有驱动程序备份。</sys:String>
+  <sys:String x:Key="RestoreDone" xml:space="preserve">已还原 {0} 个驱动程序</sys:String>
+  <sys:String x:Key="BackingUp" xml:space="preserve">正在备份 {0}…</sys:String>
+  <sys:String x:Key="StatusBackupFailed" xml:space="preserve">备份失败，已保留</sys:String>
+  <sys:String x:Key="SectionDeviceNames" xml:space="preserve">设备名称</sys:String>
+  <sys:String x:Key="SectionNetworks" xml:space="preserve">网络名称</sys:String>
+  <sys:String x:Key="SectionComPorts" xml:space="preserve">COM 端口</sys:String>
+  <sys:String x:Key="ComUnused" xml:space="preserve">已保留，但没有设备使用</sys:String>
+  <sys:String x:Key="NetConnected" xml:space="preserve">已连接</sys:String>
+  <sys:String x:Key="ConfirmNetworkRename" xml:space="preserve">将重命名 {0} 个网络。</sys:String>
+  <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">将备份并删除 {0} 个旧网络的记录。</sys:String>
+  <sys:String x:Key="ConfirmComPorts" xml:space="preserve">将释放 {0} 个保留的 COM 端口号。</sys:String>
+  <sys:String x:Key="CleaningNumbers" xml:space="preserve">正在整理编号…</sys:String>
 </ResourceDictionary>

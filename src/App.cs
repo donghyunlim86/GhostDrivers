@@ -57,6 +57,15 @@ namespace GhostDrivers
 
             LoadConfig();
             Loc.Use(language ?? Loc.FromWindows(), null);
+
+            // 명령이 있으면 창 없이 실행
+            if (args.Length > 0 && args[0] != "--preview")
+            {
+                CommandLine command = CommandLine.Parse(args);
+                if (command.Help) MessageBox.Show(CommandLine.Usage, "Ghost Drivers");
+                return command.Help ? 0 : command.Run(model, excludeClass, excludeName);
+            }
+
             try
             {
                 window = LoadWindow();
@@ -111,6 +120,7 @@ namespace GhostDrivers
                     case "excludename": excludeName.AddRange(list); break;
                     case "restorepoint": model.RestorePoint = flag; break;
                     case "log": model.WriteLog = flag; break;
+                    case "backup": model.Backup = flag; break;
                     case "language": if (value.Length > 0) language = value; break;
                 }
             }
@@ -175,6 +185,7 @@ namespace GhostDrivers
 
             Find<Button>("DevSelectAll").Click += (s, e) => model.SetAllDevices(true);
             Find<Button>("DevSelectNone").Click += (s, e) => model.SetAllDevices(false);
+            Find<Button>("DevSelectOld").Click += (s, e) => model.SelectOldDevices();
             Find<Button>("AppSelectAll").Click += (s, e) => model.SetAllApps(true);
             Find<Button>("AppSelectNone").Click += (s, e) => model.SetAllApps(false);
             Find<Button>("DrvSelectAll").Click += (s, e) => model.SetAllDrivers(true);
@@ -182,6 +193,8 @@ namespace GhostDrivers
 
             Find<Button>("ScanButton").Click += async (s, e) => await Rescan();
             Find<Button>("RescanButton").Click += async (s, e) => await Rescan();
+            Find<Button>("ReportButton").Click += (s, e) => SaveReport();
+            Find<Button>("RestoreButton").Click += async (s, e) => await RestoreDrivers();
             Find<Button>("DevRescan").Click += async (s, e) => await RescanTab(false);
             Find<Button>("AppRescan").Click += async (s, e) => await RescanTab(true);
             Find<Button>("DrvRescan").Click += async (s, e) => await RescanTab(false);
@@ -431,6 +444,18 @@ namespace GhostDrivers
             public List<AppItem> Apps = new List<AppItem>();
             public List<DriverItem> Drivers = new List<DriverItem>();
             public List<RenumberItem> Renumbers = new List<RenumberItem>();
+            public List<NumberItem> Numbers = new List<NumberItem>();
+
+            // 지울 예전 네트워크 기록: 고른 것 + 바꿀 이름을 차지하고 있는 것
+            public List<Guid> NetworksToDelete
+            {
+                get
+                {
+                    List<NetworkName> networks = Numbers.Where(n => n.Network != null).Select(n => n.Network).ToList();
+                    return networks.Where(n => n.NewName == null).Select(n => n.Id)
+                                   .Concat(networks.SelectMany(n => n.Blockers)).Distinct().ToList();
+                }
+            }
             public int LinkedCount;   // 함께 지워지는 수 (장치 탭이면 드라이버, 드라이버 탭이면 장치)
         }
 
@@ -458,6 +483,7 @@ namespace GhostDrivers
                 plan.Renumbers = model.Renumbers.Where(r => r.IsChecked && r.CanEdit).ToList();
                 plan.Devices = plan.Renumbers.SelectMany(r => r.RemainingGhosts).Where(g => g.CanEdit).Distinct().ToList();
                 plan.LinkedCount = plan.Devices.Count;
+                plan.Numbers = model.NumberItems.Where(n => n.IsChecked && n.CanEdit).ToList();
             }
             return plan;
         }
@@ -482,9 +508,9 @@ namespace GhostDrivers
             {
                 message = Loc.N("ConfirmApps", plan.Apps.Count, string.Join(", ", plan.Apps.Select(a => a.Name)));
             }
-            else if (tab == MainModel.RenumberTab && plan.Renumbers.Count > 0)
+            else if (tab == MainModel.RenumberTab && plan.Renumbers.Count + plan.Numbers.Count > 0)
             {
-                message = Loc.N("ConfirmRenumber", plan.Renumbers.Count);
+                message = ConfirmNumbers(plan);
                 if (plan.LinkedCount > 0) linked = Loc.N("RenumberGhosts", plan.LinkedCount);
             }
             if (message == null) return;
@@ -492,7 +518,7 @@ namespace GhostDrivers
             // 새 버전이 없는 드라이버를 지우면, 그 하드웨어를 다시 꽂을 때 드라이버를 새로 받아야 함
             int noNewer = plan.Drivers.Count(d => !d.IsOldVersion);
             string note = noNewer > 0 ? Loc.T("ConfirmNoNewer", noNewer) : null;
-            if (tab == MainModel.RenumberTab) note = Loc.T("RenumberWarn");
+            if (tab == MainModel.RenumberTab && plan.Renumbers.Count > 0) note = Loc.T("RenumberWarn");
 
             Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
             Find<TextBlock>("ConfirmMessage").Text = message;
@@ -501,6 +527,19 @@ namespace GhostDrivers
             Find<TextBlock>("ConfirmFooter").Text = Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : "");
             Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : tab == MainModel.RenumberTab ? "RenumberOk" : "Remove");
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Visible;
+        }
+
+        // 번호 정리 탭의 확인 문구: 하는 일마다 한 줄
+        static string ConfirmNumbers(RemovalPlan plan)
+        {
+            List<string> lines = new List<string>();
+            int renames = plan.Numbers.Count(n => n.NewName != null), deletes = plan.NetworksToDelete.Count;
+            int ports = plan.Numbers.Where(n => n.Ports != null).Sum(n => n.Ports.Count);
+            if (plan.Renumbers.Count > 0) lines.Add(Loc.N("ConfirmRenumber", plan.Renumbers.Count));
+            if (renames > 0) lines.Add(Loc.N("ConfirmNetworkRename", renames));
+            if (deletes > 0) lines.Add(Loc.N("ConfirmNetworkDelete", deletes));
+            if (ports > 0) lines.Add(Loc.N("ConfirmComPorts", ports));
+            return string.Join("\n", lines);
         }
 
         static void ShowConfirmLine(string name, string text)
@@ -540,7 +579,7 @@ namespace GhostDrivers
 
             Removal run = new Removal();
             run.Drivers = plan.Drivers;
-            run.Total = devices.Count + apps.Count + run.Drivers.Count + plan.Renumbers.Count;
+            run.Total = devices.Count + apps.Count + run.Drivers.Count + plan.Renumbers.Count + plan.Numbers.Count;
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
 
@@ -554,6 +593,7 @@ namespace GhostDrivers
                 await RemoveApps(run, apps);
                 await RemoveDrivers(run);
                 await RenumberDevices(run, plan.Renumbers);
+                await CleanNumbers(run, plan);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
             }
@@ -698,6 +738,21 @@ namespace GhostDrivers
                     continue;
                 }
 
+                if (model.Backup)
+                {
+                    model.StatusText = Loc.T("BackingUp", inf);
+                    string original = driver.OriginalInf, version = driver.Version;
+                    if (!await Task.Run(() => DriverBackup.Save(inf, original, version)))
+                    {
+                        // 백업하지 못한 드라이버는 지우지 않음
+                        run.DriversFailed++;
+                        driver.SetStatus("Failed", Loc.T("StatusBackupFailed"));
+                        Log(run.Log, "BACKUP_FAILED", "", driver.Provider ?? "", inf, "");
+                        StepProgress(run);
+                        continue;
+                    }
+                }
+
                 model.StatusText = Loc.T("DeletingDriver", driver.InfName);
                 int result = await Task.Run(() => DeviceScanner.DeleteDriverPackage(inf));
                 if (result == 0)
@@ -758,6 +813,54 @@ namespace GhostDrivers
             }
         }
 
+        // 네트워크 이름과 COM 포트 번호를 정리
+        static async Task CleanNumbers(Removal run, RemovalPlan plan)
+        {
+            if (plan.Numbers.Count == 0) return;
+            model.StatusText = Loc.T("CleaningNumbers");
+
+            // 1) 예전 네트워크 기록을 지움 (백업하지 못하면 지우지 않음)
+            Dictionary<Guid, string> errors = new Dictionary<Guid, string>();
+            List<Guid> deletes = plan.NetworksToDelete;
+            bool backedUp = deletes.Count == 0 || await Task.Run(() => Networks.Backup());
+            foreach (Guid id in deletes)
+            {
+                Guid target = id;
+                string error = backedUp ? await Task.Run(() => Networks.Delete(target)) : Loc.T("StatusBackupFailed");
+                if (error != null) errors[id] = error;
+                else
+                    foreach (NumberItem gone in model.Networks.Where(n => n.Network.Id == target))
+                        gone.SetStatus("Removed", Loc.T("StatusRemoved"));
+                Log(run.Log, error == null ? "NETWORK_DELETED" : "NETWORK_DELETE_FAILED", "", "", id.ToString("B"), error ?? "");
+            }
+
+            foreach (NumberItem item in plan.Numbers)
+            {
+                string error = null;
+                NetworkName network = item.Network;
+                if (item.Ports != null)
+                {
+                    List<int> ports = item.Ports;
+                    error = await Task.Run(() => ComPorts.Release(ports));
+                    Log(run.Log, error == null ? "COM_RELEASED" : "COM_RELEASE_FAILED", "Ports", item.OldName, "", error ?? "");
+                }
+                else if (network.NewName == null) errors.TryGetValue(network.Id, out error);
+                else
+                {
+                    // 2) 비워진 이름으로 바꿈
+                    Guid blocked = network.Blockers.FirstOrDefault(errors.ContainsKey);
+                    if (!errors.TryGetValue(blocked, out error))
+                        error = await Task.Run(() => Networks.Rename(network.Id, network.NewName));
+                    Log(run.Log, error == null ? "NETWORK_RENAMED" : "NETWORK_RENAME_FAILED", "", network.Name, network.Id.ToString("B"), error ?? network.NewName);
+                }
+
+                if (error == null) run.Renumbered++;
+                else run.RenumberFailed++;
+                item.SetStatus(error == null ? "Removed" : "Failed", error ?? Loc.T("StatusRemoved"));
+                StepProgress(run);
+            }
+        }
+
         // 예: "완료 — 장치 4개 제거, 2개 실패 · 드라이버 1개 삭제   로그: GhostDrivers_….log"
         static string BuildSummary(Removal run, int deviceCount, int appCount)
         {
@@ -793,14 +896,14 @@ namespace GhostDrivers
             return File.Exists(Path.Combine(run.InfFolder, infName));
         }
 
-        static string ErrorCode(int result)
+        internal static string ErrorCode(int result)
         {
             return "0x" + result.ToString("X");
         }
 
         // ── 로그 파일 ────────────────────────────────────
 
-        static StreamWriter OpenLog()
+        internal static StreamWriter OpenLog()
         {
             try
             {
@@ -820,11 +923,60 @@ namespace GhostDrivers
         }
 
         // 탭으로 구분한 한 줄을 쓰고 바로 저장 (도중에 멈춰도 기록이 남도록)
-        static void Log(StreamWriter writer, params string[] columns)
+        internal static void Log(StreamWriter writer, params string[] columns)
         {
             if (writer == null) return;
             writer.WriteLine(string.Join("\t", columns));
             writer.Flush();
+        }
+
+        // ── 보고서 · 드라이버 복원 ───────────────────────
+
+        static void SaveReport()
+        {
+            Microsoft.Win32.SaveFileDialog dialog = new Microsoft.Win32.SaveFileDialog();
+            dialog.FileName = "GhostDrivers_report_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
+            dialog.Filter = "TXT|*.txt";
+            if (dialog.ShowDialog(window) == true) Report.Save(model, dialog.FileName);
+        }
+
+        // 백업 폴더에서 INF 를 골라 다시 설치
+        static async Task RestoreDrivers()
+        {
+            if (model.IsBusy) return;
+            if (!Directory.Exists(DriverBackup.DriverFolder))
+            {
+                Tell(Loc.T("BackupNone"));
+                return;
+            }
+            Microsoft.Win32.OpenFileDialog dialog = new Microsoft.Win32.OpenFileDialog();
+            dialog.InitialDirectory = DriverBackup.DriverFolder;
+            dialog.Filter = "INF|*.inf";
+            dialog.Multiselect = true;
+            if (dialog.ShowDialog(window) != true) return;
+
+            changeCount++;
+            model.IsBusy = true;
+            int failed = 0;
+            try
+            {
+                foreach (string path in dialog.FileNames)
+                {
+                    string inf = path;
+                    if (!await Task.Run(() => DriverBackup.Restore(inf))) failed++;
+                }
+            }
+            finally
+            {
+                model.IsBusy = false;
+                RefreshSoon();
+            }
+            Tell(Loc.N("RestoreDone", dialog.FileNames.Length - failed) + FailedSuffix(failed));
+        }
+
+        static void Tell(string message)
+        {
+            MessageBox.Show(window, message, "Ghost Drivers", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         // ── 작은 도우미 ──────────────────────────────────
@@ -854,6 +1006,7 @@ namespace GhostDrivers
                               List<string> excludeClass, List<string> excludeName)
         {
             ScanResult result = DeviceScanner.Scan();
+            if (result.Ghosts.Count == 0) AddSamples(result);
             model.Load(result, excludeClass, excludeName);
             model.IsBusy = false;
 
@@ -905,13 +1058,31 @@ namespace GhostDrivers
             return 0;
         }
 
+        // 이 PC 에 유령 장치가 없을 때 화면 확인용 예시
+        static void AddSamples(ScanResult result)
+        {
+            string[] names = { "Logitech Wireless Mouse", "Samsung SSD T7", "Realtek USB GbE Family Controller", "Xbox Wireless Controller" };
+            string[] classes = { "Mouse", "DiskDrive", "Net", "Mouse" };
+            int[] days = { 800, 0, 95, -1 };
+            for (int i = 0; i < names.Length; i++)
+                result.Ghosts.Add(new GhostDevice { InstanceId = "SAMPLE\\" + i, Name = names[i], ClassName = classes[i], InfName = "oem" + (900 + i) + ".inf", Provider = "Vendor",
+                                                    LastSeen = days[i] < 0 ? (DateTime?)null : DateTime.Now.AddDays(-days[i]) });
+            string[] infs = { "nvlt.inf", "rtux64w10.inf", "dc1-controller.inf" };
+            long[] sizes = { 1400L << 20, 12L << 20, 300L << 10 };
+            for (int i = 0; i < infs.Length; i++)
+                result.Candidates.Add(new OemPackage { InfName = "oem" + (902 + i) + ".inf", OriginalInf = infs[i], Provider = "Vendor", ClassName = i == 0 ? "Display" : "Net", Version = "1.2.3", Size = sizes[i], IsOldVersion = i == 0 });
+        }
+
         static void SetUpMode(Window window, MainModel model, string mode)
         {
             // start·scanning·home 은 홈 화면, 나머지는 장치 탭에서 시작
             if (mode != "start" && mode != "scanning" && mode != "rescanning" && mode != "home")
                 ((RadioButton)window.FindName("NavDevices")).IsChecked = true;
             if (mode == "drivers")
+            {
                 ((RadioButton)window.FindName("NavDrivers")).IsChecked = true;
+                model.SetAllDrivers(true);
+            }
             if (mode == "apps")
                 ((RadioButton)window.FindName("NavApps")).IsChecked = true;
             if (mode == "settings")
@@ -953,6 +1124,12 @@ namespace GhostDrivers
                     if (extra == audio && model.AllDevices.Count > 0) item.Ghosts.Add(model.AllDevices[0]);
                     model.Renumbers.Add(item);
                 }
+                model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
+                    Name = "네트워크 2", NewName = "네트워크", IsConnected = true } });
+                model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
+                    Name = "네트워크 3", LastSeen = DateTime.Today.AddDays(-800) } });
+                model.ComPortItems.Add(new NumberItem { Owner = model, Ports = new List<int> { 3, 4, 7 } });
+                model.Networks[0].IsChecked = true;
                 model.RefreshTexts();   // 개수 다시 그리기
                 ((RadioButton)window.FindName("NavRenumber")).IsChecked = true;
                 if (model.Renumbers.Count > 0) model.Renumbers[0].IsChecked = true;

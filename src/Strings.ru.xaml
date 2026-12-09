@@ -166,8 +166,8 @@
 
   <!-- 이름 번호 정리 -->
   <sys:String x:Key="NavRenumber" xml:space="preserve">Номера в именах</sys:String>
-  <sys:String x:Key="RenumberInfo" xml:space="preserve">Windows добавляет #2, #3… к имени устройства, если старое ещё зарегистрировано. Переустановка исправляет номер. Устройство отключится на несколько секунд.</sys:String>
-  <sys:String x:Key="RenumberEmpty" xml:space="preserve">Нет устройств с номером в имени</sys:String>
+  <sys:String x:Key="RenumberInfo" xml:space="preserve">Если старые устройства или сети ещё зарегистрированы, Windows добавляет к новым именам номера вроде #2. При исправлении устройство может отключиться на несколько секунд.</sys:String>
+  <sys:String x:Key="RenumberEmpty" xml:space="preserve">Нет номеров для исправления</sys:String>
   <sys:String x:Key="RenumberGhosts" xml:space="preserve">{0} фантомное устройство · будет удалено вместе с ним|{0} фантомных устройства · будут удалены вместе с ним|{0} фантомных устройств · будут удалены вместе с ним</sys:String>
   <sys:String x:Key="RenumberKeep" xml:space="preserve">Подключено ещё одно такое же · #{0} → #{1}</sys:String>
   <sys:String x:Key="RenumberWarnNet" xml:space="preserve">Интернет пропадет на несколько секунд</sys:String>
@@ -177,11 +177,11 @@
   <sys:String x:Key="RenumberWarn" xml:space="preserve">Отключится на несколько секунд</sys:String>
   <sys:String x:Key="RenumberBlocked" xml:space="preserve">Необходимо для Windows</sys:String>
   <sys:String x:Key="RenumberConnection" xml:space="preserve">И имя сети</sys:String>
-  <sys:String x:Key="ActionRenumber" xml:space="preserve">Перенумеровать {0} устройство|Перенумеровать {0} устройства|Перенумеровать {0} устройств</sys:String>
+  <sys:String x:Key="ActionRenumber" xml:space="preserve">Исправить номера: {0}</sys:String>
   <sys:String x:Key="ConfirmRenumber" xml:space="preserve">Переустанавливает {0} устройство, чтобы убрать номер.|Переустанавливает {0} устройства, чтобы убрать номера.|Переустанавливает {0} устройств, чтобы убрать номера.</sys:String>
-  <sys:String x:Key="RenumberOk" xml:space="preserve">Перенумеровать</sys:String>
+  <sys:String x:Key="RenumberOk" xml:space="preserve">Исправить</sys:String>
   <sys:String x:Key="RenumberingDevice" xml:space="preserve">Переустановка {0}…</sys:String>
-  <sys:String x:Key="DoneRenumbered" xml:space="preserve">Исправлено имен: {0}</sys:String>
+  <sys:String x:Key="DoneRenumbered" xml:space="preserve">Исправлено номеров: {0}</sys:String>
   <sys:String x:Key="RenumberUnchanged" xml:space="preserve">Windows сохранила номер</sys:String>
   <sys:String x:Key="ErrNotBack" xml:space="preserve">Не подключилось снова · Обновите конфигурацию оборудования в диспетчере устройств</sys:String>
 
@@ -189,4 +189,33 @@
   <sys:String x:Key="ExDeviceManager" xml:space="preserve">Диспетчер устройств</sys:String>
   <sys:String x:Key="ExApps" xml:space="preserve">Приложения</sys:String>
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Установленные приложения</sys:String>
+
+  <!-- Dates, sizes, backup, networks, COM ports -->
+  <sys:String x:Key="SelectOld" xml:space="preserve">Выбрать старше года</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Последнее подключение больше года назад</sys:String>
+  <sys:String x:Key="SeenToday" xml:space="preserve">Сегодня</sys:String>
+  <sys:String x:Key="SeenDays" xml:space="preserve">{0} день назад|{0} дня назад|{0} дней назад</sys:String>
+  <sys:String x:Key="SeenMonths" xml:space="preserve">{0} месяц назад|{0} месяца назад|{0} месяцев назад</sys:String>
+  <sys:String x:Key="SeenYears" xml:space="preserve">{0} год назад|{0} года назад|{0} лет назад</sys:String>
+  <sys:String x:Key="SeenTip" xml:space="preserve">Последнее подключение: {0}</sys:String>
+  <sys:String x:Key="SizeMB" xml:space="preserve">{0} МБ</sys:String>
+  <sys:String x:Key="SizeGB" xml:space="preserve">{0} ГБ</sys:String>
+  <sys:String x:Key="HomeFree" xml:space="preserve">Можно освободить до {0}</sys:String>
+  <sys:String x:Key="SaveReport" xml:space="preserve">Сохранить отчёт</sys:String>
+  <sys:String x:Key="Backup" xml:space="preserve">Сначала создавать резервную копию драйверов</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Сохраняется в папке Backup рядом с приложением</sys:String>
+  <sys:String x:Key="Restore" xml:space="preserve">Восстановить</sys:String>
+  <sys:String x:Key="BackupNone" xml:space="preserve">Резервных копий драйверов пока нет.</sys:String>
+  <sys:String x:Key="RestoreDone" xml:space="preserve">Восстановлено драйверов: {0}</sys:String>
+  <sys:String x:Key="BackingUp" xml:space="preserve">Резервное копирование {0}…</sys:String>
+  <sys:String x:Key="StatusBackupFailed" xml:space="preserve">Оставлено: ошибка копирования</sys:String>
+  <sys:String x:Key="SectionDeviceNames" xml:space="preserve">Имена устройств</sys:String>
+  <sys:String x:Key="SectionNetworks" xml:space="preserve">Имена сетей</sys:String>
+  <sys:String x:Key="SectionComPorts" xml:space="preserve">COM-порты</sys:String>
+  <sys:String x:Key="ComUnused" xml:space="preserve">Зарезервировано, но не используется</sys:String>
+  <sys:String x:Key="NetConnected" xml:space="preserve">Подключено</sys:String>
+  <sys:String x:Key="ConfirmNetworkRename" xml:space="preserve">Переименовывает {0} сеть.|Переименовывает {0} сети.|Переименовывает {0} сетей.</sys:String>
+  <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Удаляет записи о старых сетях после резервного копирования: {0}.</sys:String>
+  <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Освобождает зарезервированные номера COM-портов: {0}.</sys:String>
+  <sys:String x:Key="CleaningNumbers" xml:space="preserve">Исправление номеров…</sys:String>
 </ResourceDictionary>

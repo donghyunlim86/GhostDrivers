@@ -23,6 +23,9 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 - **Devices**: lists devices that aren't connected anymore, grouped by type
 - **Apps**: cleans up apps whose uninstall failed or left traces behind
 - **Driver packages**: deletes third-party driver packages (oem*.inf) that no device uses, including old versions replaced by newer ones
+- **Numbered names**: cleans up the numbers Windows adds, like "#2" on a device, "Network 2", or COM ports that stay reserved without a device
+- Shows when each device was **last connected**, and how much **disk space** each driver package takes
+- Can **back up drivers** before deleting them, and restore them later
 - Devices and their drivers go together: delete a driver package and the ghost devices that use it go with it. A driver still used by a connected device is never touched
 - Creates a **system restore point** before removing (can be turned off in Settings)
 - Writes a removal log to `GhostDrivers_date_time.log`
@@ -38,6 +41,17 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 
 > Removing devices can't be undone. Keeping the restore point option on is recommended.
 > When you reconnect hardware, Windows Update usually reinstalls its driver.
+
+### Command line
+
+For cleaning up several PCs. Run it from an elevated prompt; it opens no window.
+
+```
+GhostDrivers.exe /report [file]
+GhostDrivers.exe /remove devices|drivers|all [/olderthan days] [/restorepoint] [/backup]
+```
+
+`/report` saves what was found and removes nothing. `/remove` removes **without asking**, except what `GhostDrivers.ini` excludes. Use `start /wait` to wait for it and get the exit code: 0 done, 1 some items failed, 2 wrong command, 3 no restore point, 4 scan failed.
 
 ## Build
 
