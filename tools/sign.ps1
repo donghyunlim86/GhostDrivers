@@ -2,8 +2,8 @@
 # Usage: powershell -File tools\sign.ps1 <GhostDrivers.exe> <key.pfx>     (makes GhostDrivers.exe.sig)
 param([Parameter(Mandatory = $true)][string]$Exe, [Parameter(Mandatory = $true)][string]$Key)
 $ErrorActionPreference = "Stop"
-$exePath = (Resolve-Path -LiteralPath $Exe).Path
-$keyPath = (Resolve-Path -LiteralPath $Key).Path
+$exePath = (Resolve-Path -LiteralPath $Exe).ProviderPath
+$keyPath = (Resolve-Path -LiteralPath $Key).ProviderPath
 $source = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "..\src\UpdateKey.cs"))
 $public = [regex]::Match($source, 'PublicKey = "([^"]+)"').Groups[1].Value
 if (-not $public) { throw "Run tools\make-key.ps1 first." }

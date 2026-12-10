@@ -4,7 +4,7 @@
 param([Parameter(Mandatory = $true)][string]$Folder)
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Split-Path $PSScriptRoot)).Path
-$folderPath = (Resolve-Path -LiteralPath $Folder).Path
+$folderPath = (Resolve-Path -LiteralPath $Folder).ProviderPath
 if ($folderPath.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw "Choose a folder outside the project, so the key never ends up on GitHub." }
 $file = Join-Path $folderPath "GhostDrivers-update-key.pfx"
 if (Test-Path -LiteralPath $file) { throw "There is already a key: $file" }
