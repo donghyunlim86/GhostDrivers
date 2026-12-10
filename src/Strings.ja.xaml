@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">最大 {0} を解放できます</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">レポートを保存</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">最初にドライバーをバックアップする</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">アプリと同じ場所の Backup フォルダーに保存されます</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">ログと同じく、アプリのフォルダー内の DriverBackup フォルダーに保存されます</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">復元</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">ドライバーのバックアップはまだありません。</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">ドライバー {0} 個を復元</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">古いネットワーク {0} 個の記録をバックアップしてから削除します。</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">予約済みの COM ポート番号 {0} 個を解放します。</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">番号を整理しています…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">痕跡</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">削除したプログラムやデバイスが残した設定です。</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">痕跡はありません</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">痕跡を確認しています…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">デバイスを妨げるフィルター</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">プログラムを削除した後も残り、デバイスが動作しなくなることがある設定です。削除する前にバックアップします。</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">番号を解放すると、次に接続するデバイスがその番号を使えます。</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">ファイルなし</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">痕跡 {0} 個を整理</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">痕跡 {0} 個を整理</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">フィルター {0} 個をバックアップしてから削除します。</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">PC を再起動すると適用されます。</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">痕跡を整理しています…</sys:String>
 </ResourceDictionary>

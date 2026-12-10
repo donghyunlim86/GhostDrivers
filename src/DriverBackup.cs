@@ -1,4 +1,4 @@
-﻿// 드라이버를 지우기 전에 exe 옆 Backup 폴더에 저장하고, 나중에 다시 설치합니다. (Windows 의 pnputil 사용)
+﻿// 드라이버를 지우기 전에 exe 옆 DriverBackup 폴더에 저장하고, 나중에 다시 설치합니다. (Windows 의 pnputil 사용)
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -10,12 +10,12 @@ namespace GhostDrivers
     {
         public static string Root
         {
-            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Backup"); }
+            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DriverBackup"); }
         }
 
-        public static string DriverFolder { get { return Path.Combine(Root, "Drivers"); } }
+        public static string DriverFolder { get { return Root; } }
 
-        // 예: Backup\Drivers\nvlt 31.0.15.3623\  (성공하면 true)
+        // 예: DriverBackup\nvlt 31.0.15.3623\  (성공하면 true)
         public static bool Save(string infName, string originalInf, string version)
         {
             string folder = null;

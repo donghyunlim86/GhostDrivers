@@ -614,6 +614,57 @@
         </Setter.Value>
       </Setter>
     </Style>
+
+    <!-- 발자국 아이콘 (흔적 탭, 20×20) -->
+    <GeometryGroup x:Key="Footprints">
+      <EllipseGeometry Center="6,9.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="6,16.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="14,5.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="14,12.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
+    </GeometryGroup>
+
+    <!-- 네트워크 이름 · 필터 · COM 포트 한 줄 -->
+    <DataTemplate x:Key="NumberRow">
+      <Border x:Name="Card" Style="{StaticResource Card}" Margin="0,0,0,4" Padding="16,12" MinHeight="64" Visibility="{Binding Visibility}">
+        <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" Padding="16,0,0,0">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+              <StackPanel>
+            <TextBlock x:Name="OldName" Text="{Binding OldName}" Style="{StaticResource BodyStrongText}" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Detail}" Style="{StaticResource CaptionText}" Visibility="{Binding DetailVisibility}"/>
+          </StackPanel>
+              <StackPanel Orientation="Horizontal" Visibility="{Binding NewNameVisibility}">
+                <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="12" Margin="10,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <TextBlock Text="{Binding NewName}" Style="{StaticResource BodyStrongText}"/>
+              </StackPanel>
+            </WrapPanel>
+            <TextBlock Grid.Column="2" Text="{Binding Note}" ToolTip="{Binding NoteTip}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="16,0,0,0" Background="Transparent"/>
+            <Border x:Name="Pill" Grid.Column="3" Style="{StaticResource StatusPill}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="6,0,0,0"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </CheckBox>
+      </Border>
+      <DataTemplate.Triggers>
+        <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+          <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
+        </Trigger>
+        <DataTrigger Binding="{Binding IsStruck}" Value="True">
+          <Setter TargetName="OldName" Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+          <Setter TargetName="OldName" Property="FontWeight" Value="Normal"/>
+          <Setter TargetName="OldName" Property="TextDecorations" Value="Strikethrough"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Status}" Value="Failed">
+          <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
   </Window.Resources>
 
   <!-- ── 화면: 1행 제목 표시줄 / 2행 탐색 창 + 콘텐츠 ──────────── -->
@@ -683,6 +734,13 @@
                 <TextBlock Text="#" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
               </Border>
               <TextBlock Text="{DynamicResource NavRenumber}" Margin="16,0,0,1"/>
+            </DockPanel>
+          </RadioButton>
+          <RadioButton x:Name="NavTraces" Style="{StaticResource NavItem}" IsEnabled="{Binding HasScanned}">
+            <DockPanel>
+              <TextBlock Text="{Binding TraceCount}" Style="{StaticResource NavCount}"/>
+              <Viewbox Width="18" Height="18" Margin="-1" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.6"/></Canvas></Viewbox>
+              <TextBlock Text="{DynamicResource NavTraces}" Margin="16,0,0,1"/>
             </DockPanel>
           </RadioButton>
         </StackPanel>
@@ -1011,47 +1069,6 @@
 
           <!-- ── 번호 정리 페이지 (모두 선택 없음: 하나씩 직접 고름) ──────────── -->
           <Grid x:Name="RenumberPage" Margin="40,32,40,0" Visibility="Collapsed">
-            <Grid.Resources>
-              <!-- 네트워크 이름 · COM 포트 한 줄 -->
-              <DataTemplate x:Key="NumberRow">
-                <Border x:Name="Card" Style="{StaticResource Card}" Margin="0,0,0,4" Padding="16,12" MinHeight="64" Visibility="{Binding Visibility}">
-                  <CheckBox Style="{StaticResource FluentCheckBox}" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanEdit}" Padding="16,0,0,0">
-                    <Grid>
-                      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                      <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                      <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock x:Name="OldName" Text="{Binding OldName}" Style="{StaticResource BodyStrongText}" TextWrapping="Wrap"/>
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding NewNameVisibility}">
-                          <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="12" Margin="10,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                          <TextBlock Text="{Binding NewName}" Style="{StaticResource BodyStrongText}"/>
-                        </StackPanel>
-                      </WrapPanel>
-                      <TextBlock Grid.Column="2" Text="{Binding Note}" ToolTip="{Binding NoteTip}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="16,0,0,0" Background="Transparent"/>
-                      <Border x:Name="Pill" Grid.Column="3" Style="{StaticResource StatusPill}">
-                        <StackPanel Orientation="Horizontal">
-                          <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="12" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                          <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="6,0,0,0"/>
-                        </StackPanel>
-                      </Border>
-                    </Grid>
-                  </CheckBox>
-                </Border>
-                <DataTemplate.Triggers>
-                  <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
-                  </Trigger>
-                  <DataTrigger Binding="{Binding IsStruck}" Value="True">
-                    <Setter TargetName="OldName" Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <Setter TargetName="OldName" Property="FontWeight" Value="Normal"/>
-                    <Setter TargetName="OldName" Property="TextDecorations" Value="Strikethrough"/>
-                  </DataTrigger>
-                  <DataTrigger Binding="{Binding Status}" Value="Failed">
-                    <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>
-                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
-                  </DataTrigger>
-                </DataTemplate.Triggers>
-              </DataTemplate>
-            </Grid.Resources>
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -1139,8 +1156,35 @@
               </ItemsControl>
               <TextBlock Text="{DynamicResource SectionNetworks}" Style="{StaticResource BodyStrongText}" Margin="1,16,0,8" Visibility="{Binding NetworksVisibility}"/>
               <ItemsControl ItemsSource="{Binding Networks}" ItemTemplate="{StaticResource NumberRow}"/>
-              <TextBlock Text="{DynamicResource SectionComPorts}" Style="{StaticResource BodyStrongText}" Margin="1,16,0,8" Visibility="{Binding ComPortsVisibility}"/>
-              <ItemsControl ItemsSource="{Binding ComPortItems}" ItemTemplate="{StaticResource NumberRow}"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+
+          <!-- ── 흔적 페이지 (모두 선택 없음: 하나씩 직접 고름) ──────────── -->
+          <Grid x:Name="TracesPage" Margin="40,32,40,0" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <StackPanel>
+              <TextBlock Text="{DynamicResource NavTraces}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+              <TextBlock Text="{DynamicResource TracesInfo}" Style="{StaticResource PageDescription}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,8">
+              <TextBlock Text="{Binding TraceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+              <Button x:Name="TraceRescan" Style="{StaticResource RescanTabButton}"/>
+            </StackPanel>
+
+            <ContentControl Grid.Row="2" Content="{Binding TraceEmptyText}" Style="{StaticResource EmptyState}"/>
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-28,0" Padding="0,0,28,24" IsEnabled="{Binding IsIdle}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="1,0,0,8" Visibility="{Binding FiltersVisibility}">
+                  <TextBlock Text="{DynamicResource SectionFilters}" Style="{StaticResource BodyStrongText}"/>
+                  <TextBlock Style="{StaticResource InfoTip}" FontSize="12" ToolTip="{DynamicResource FiltersTip}" Margin="6,1,0,0"/>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding FilterItems}" ItemTemplate="{StaticResource NumberRow}" Margin="0,0,0,16"/>
+                <StackPanel Orientation="Horizontal" Margin="1,0,0,8" Visibility="{Binding ComPortsVisibility}">
+                  <TextBlock Text="{DynamicResource SectionComPorts}" Style="{StaticResource BodyStrongText}"/>
+                  <TextBlock Style="{StaticResource InfoTip}" FontSize="12" ToolTip="{DynamicResource ComPortsTip}" Margin="6,1,0,0"/>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding ComPortItems}" ItemTemplate="{StaticResource NumberRow}" Margin="0,0,0,16"/>
               </StackPanel>
             </ScrollViewer>
           </Grid>
@@ -1261,7 +1305,8 @@
                 <TextBlock Text="{Binding HomeFreeText}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
               </Border>
               <!-- 검사 결과: 누르면 그 탭으로 -->
-              <UniformGrid Rows="1" Width="516" Margin="0,16,0,0" Visibility="{Binding CountsVisibility}" IsEnabled="{Binding IsIdle}">
+              <Viewbox StretchDirection="DownOnly" Margin="0,16,0,0" Visibility="{Binding CountsVisibility}">
+              <UniformGrid Rows="1" Width="645" IsEnabled="{Binding IsIdle}">
                 <Button x:Name="HomeDevices" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
                   <StackPanel>
                     <TextBlock Text="&#xE772;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
@@ -1293,7 +1338,15 @@
                     <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
                   </StackPanel>
                 </Button>
+                <Button x:Name="HomeTraces" Style="{StaticResource FluentButton}" Margin="4,0" Padding="4,16">
+                  <StackPanel>
+                    <Viewbox Width="22" Height="22" Margin="-1" HorizontalAlignment="Center"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{DynamicResource TextFillColorPrimaryBrush}" StrokeThickness="1.5"/></Canvas></Viewbox>
+                    <TextBlock Text="{Binding TraceCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+                    <TextBlock Text="{DynamicResource NavTraces}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Button>
               </UniformGrid>
+              </Viewbox>
               <Grid MinHeight="40" Margin="0,32,0,0">
                 <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" HorizontalAlignment="Center" MinWidth="160" Padding="24,0" Visibility="{Binding ScanVisibility}">
                   <StackPanel Orientation="Horizontal">
@@ -1316,10 +1369,11 @@
                   </Button>
                 </StackPanel>
                 <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
-                <StackPanel Width="516" HorizontalAlignment="Center">
-                  <StackPanel.Visibility>
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+                  <Viewbox.Visibility>
                     <Binding Path="IsScanning"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
-                  </StackPanel.Visibility>
+                  </Viewbox.Visibility>
+                <StackPanel Width="645" HorizontalAlignment="Center">
                   <DockPanel Margin="58,0">
                     <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"/>
                     <TextBlock Text="{Binding ScanTitle}" Style="{StaticResource BodyStrongText}"/>
@@ -1340,6 +1394,7 @@
                               <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"
                                          Foreground="{Binding Foreground, ElementName=StepIcon}"/>
                             </Border>
+                            <Viewbox x:Name="StepFeet" Width="20" Height="20" Visibility="Collapsed"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{Binding Foreground, ElementName=StepIcon}" StrokeThickness="1.5"/></Canvas></Viewbox>
                             <TextBlock x:Name="StepCheck" Text="&#xE930;" Style="{StaticResource Icon}" FontSize="12" Visibility="Collapsed"
                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-4"
                                        Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
@@ -1351,6 +1406,10 @@
                           <DataTrigger Binding="{Binding Glyph}" Value="#">
                             <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="StepNumber" Property="Visibility" Value="Visible"/>
+                          </DataTrigger>
+                          <DataTrigger Binding="{Binding Glyph}" Value="Traces">
+                            <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="StepFeet" Property="Visibility" Value="Visible"/>
                           </DataTrigger>
                           <DataTrigger Binding="{Binding State}" Value="Active">
                             <Setter TargetName="Step" Property="Opacity" Value="1"/>
@@ -1365,6 +1424,7 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </StackPanel>
+                </Viewbox>
               </Grid>
               <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding IntroVisibility}"/>
             </StackPanel>

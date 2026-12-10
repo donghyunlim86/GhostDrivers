@@ -23,7 +23,8 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 - **Devices**: lists devices that aren't connected anymore, grouped by type
 - **Apps**: cleans up apps whose uninstall failed or left traces behind
 - **Driver packages**: deletes third-party driver packages (oem*.inf) that no device uses, including old versions replaced by newer ones
-- **Numbered names**: cleans up the numbers Windows adds, like "#2" on a device, "Network 2", or COM ports that stay reserved without a device
+- **Numbered names**: cleans up the numbers Windows adds, like "#2" on a device or "Network 2"
+- **Traces**: removes leftover device filters that can stop a device from working, and frees COM ports that stay reserved without a device
 - Shows when each device was **last connected**, and how much **disk space** each driver package takes
 - Can **back up drivers** before deleting them, and restore them later
 - Devices and their drivers go together: delete a driver package and the ghost devices that use it go with it. A driver still used by a connected device is never touched

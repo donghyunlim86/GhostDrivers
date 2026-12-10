@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Bis zu {0} können freigegeben werden</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Bericht speichern</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Treiber zuerst sichern</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Im Ordner „Backup“ neben der App gespeichert</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Wie die Protokolle im Ordner der App gespeichert, im Unterordner DriverBackup</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Wiederherstellen</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Es gibt noch keine Treibersicherungen.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} Treiber wiederhergestellt</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Löscht den Eintrag von {0} alten Netzwerk nach einer Sicherung.|Löscht die Einträge von {0} alten Netzwerken nach einer Sicherung.</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Gibt {0} reservierte COM-Anschlussnummer frei.|Gibt {0} reservierte COM-Anschlussnummern frei.</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">Nummern werden bereinigt…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">Spuren</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">Einstellungen, die entfernte Programme und Geräte hinterlassen haben.</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">Keine Spuren vorhanden</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">Spuren werden gesucht…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">Filter, die Geräte blockieren</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">Ein entferntes Programm kann einen Filter hinterlassen, der ein Gerät lahmlegt. Vor dem Entfernen wird er gesichert.</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">Eine freigegebene Nummer kann vom nächsten angeschlossenen Gerät verwendet werden.</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">Datei fehlt</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">{0} Spur bereinigen|{0} Spuren bereinigen</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">{0} Spur bereinigt|{0} Spuren bereinigt</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">Entfernt {0} Filter nach einer Sicherung.</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">Starten Sie den PC neu, um den Vorgang abzuschließen.</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">Spuren werden bereinigt…</sys:String>
 </ResourceDictionary>

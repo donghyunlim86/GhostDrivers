@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Можно освободить до {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Сохранить отчёт</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Сначала создавать резервную копию драйверов</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Сохраняется в папке Backup рядом с приложением</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">В папке DriverBackup рядом с приложением и журналами</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Восстановить</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Резервных копий драйверов пока нет.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">Восстановлено драйверов: {0}</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Удаляет записи о старых сетях после резервного копирования: {0}.</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Освобождает зарезервированные номера COM-портов: {0}.</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">Исправление номеров…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">Следы</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">Параметры, оставшиеся от удалённых программ и устройств.</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">Следов нет</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">Поиск следов…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">Фильтры, мешающие устройствам</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">После удаления программы может остаться фильтр, из-за которого устройство не работает. Перед удалением создаётся резервная копия.</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">Освобождённый номер сможет занять следующее подключённое устройство.</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">Файл не найден</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">Убрать следы: {0}</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">Убрано следов: {0}</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">Удаляет фильтры после резервного копирования: {0}.</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">Перезагрузите компьютер, чтобы завершить.</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">Удаление следов…</sys:String>
 </ResourceDictionary>

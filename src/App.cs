@@ -32,8 +32,9 @@ namespace GhostDrivers
         const string AppsPage = "AppsPage";
         const string DriversPage = "DriversPage";
         const string RenumberPage = "RenumberPage";
+        const string TracesPage = "TracesPage";
         const string SettingsPage = "SettingsPage";
-        static readonly string[] AllPages = { HomePage, DevicesPage, AppsPage, DriversPage, RenumberPage, SettingsPage };
+        static readonly string[] AllPages = { HomePage, DevicesPage, AppsPage, DriversPage, RenumberPage, TracesPage, SettingsPage };
 
         static Window window;
         static MainModel model = new MainModel();
@@ -181,6 +182,7 @@ namespace GhostDrivers
             Find<RadioButton>("NavApps").Checked += (s, e) => ShowPage(AppsPage);
             Find<RadioButton>("NavDrivers").Checked += (s, e) => ShowPage(DriversPage);
             Find<RadioButton>("NavRenumber").Checked += (s, e) => ShowPage(RenumberPage);
+            Find<RadioButton>("NavTraces").Checked += (s, e) => ShowPage(TracesPage);
             Find<RadioButton>("NavSettings").Checked += (s, e) => ShowPage(SettingsPage);
 
             Find<Button>("DevSelectAll").Click += (s, e) => model.SetAllDevices(true);
@@ -199,7 +201,8 @@ namespace GhostDrivers
             Find<Button>("AppRescan").Click += async (s, e) => await RescanTab(true);
             Find<Button>("DrvRescan").Click += async (s, e) => await RescanTab(false);
             Find<Button>("NumRescan").Click += async (s, e) => await RescanTab(false);
-            foreach (string tab in new[] { "Devices", "Apps", "Drivers", "Renumber" })
+            Find<Button>("TraceRescan").Click += async (s, e) => await RescanTab(false);
+            foreach (string tab in new[] { "Devices", "Apps", "Drivers", "Renumber", "Traces" })
             {
                 RadioButton nav = Find<RadioButton>("Nav" + tab);
                 Find<Button>("Home" + tab).Click += (s, e) => nav.IsChecked = true;
@@ -276,6 +279,7 @@ namespace GhostDrivers
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;
             if (page == RenumberPage) model.ActiveTab = MainModel.RenumberTab;
+            if (page == TracesPage) model.ActiveTab = MainModel.TracesTab;
             bool isTab = page != HomePage && page != SettingsPage;
             Find<FrameworkElement>("ActionBar").Visibility = isTab ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -316,7 +320,7 @@ namespace GhostDrivers
         // 뒤에서 도는 검사의 기록을 단계마다 같은 시간에 걸쳐 보여 줌. 검사가 더 느리면 거기에 맞춰 기다림.
         static async Task ShowScan(ScanReporter reporter, Task scan)
         {
-            const double StepSeconds = 1.4;
+            const double StepSeconds = 1.1;
             for (int step = 0; step < ScanProgress.StepCount; step++)
             {
                 Stopwatch clock = Stopwatch.StartNew();
@@ -483,8 +487,10 @@ namespace GhostDrivers
                 plan.Renumbers = model.Renumbers.Where(r => r.IsChecked && r.CanEdit).ToList();
                 plan.Devices = plan.Renumbers.SelectMany(r => r.RemainingGhosts).Where(g => g.CanEdit).Distinct().ToList();
                 plan.LinkedCount = plan.Devices.Count;
-                plan.Numbers = model.NumberItems.Where(n => n.IsChecked && n.CanEdit).ToList();
+                plan.Numbers = model.Networks.Where(n => n.IsChecked && n.CanEdit).ToList();
             }
+            if (tab == MainModel.TracesTab)
+                plan.Numbers = model.TraceItems.Where(n => n.IsChecked && n.CanEdit).ToList();
             return plan;
         }
 
@@ -508,7 +514,7 @@ namespace GhostDrivers
             {
                 message = Loc.N("ConfirmApps", plan.Apps.Count, string.Join(", ", plan.Apps.Select(a => a.Name)));
             }
-            else if (tab == MainModel.RenumberTab && plan.Renumbers.Count + plan.Numbers.Count > 0)
+            else if ((tab == MainModel.RenumberTab || tab == MainModel.TracesTab) && plan.Renumbers.Count + plan.Numbers.Count > 0)
             {
                 message = ConfirmNumbers(plan);
                 if (plan.LinkedCount > 0) linked = Loc.N("RenumberGhosts", plan.LinkedCount);
@@ -519,25 +525,27 @@ namespace GhostDrivers
             int noNewer = plan.Drivers.Count(d => !d.IsOldVersion);
             string note = noNewer > 0 ? Loc.T("ConfirmNoNewer", noNewer) : null;
             if (tab == MainModel.RenumberTab && plan.Renumbers.Count > 0) note = Loc.T("RenumberWarn");
+            if (plan.Numbers.Any(n => n.Filter != null)) note = Loc.T("FilterRestart");
 
             Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
             Find<TextBlock>("ConfirmMessage").Text = message;
             ShowConfirmLine("ConfirmLinked", linked);
             ShowConfirmLine("ConfirmNote", note);
             Find<TextBlock>("ConfirmFooter").Text = Loc.T("ConfirmIrreversible") + (model.RestorePoint ? Loc.T("ConfirmRestorePoint") : "");
-            Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : tab == MainModel.RenumberTab ? "RenumberOk" : "Remove");
+            Find<Button>("ConfirmOk").Content = Loc.T(tab == MainModel.DriversTab ? "Delete" : tab == MainModel.RenumberTab || tab == MainModel.TracesTab ? "RenumberOk" : "Remove");
             Find<FrameworkElement>("ConfirmOverlay").Visibility = Visibility.Visible;
         }
 
-        // 번호 정리 탭의 확인 문구: 하는 일마다 한 줄
+        // 번호 정리 · 흔적 탭의 확인 문구: 하는 일마다 한 줄
         static string ConfirmNumbers(RemovalPlan plan)
         {
             List<string> lines = new List<string>();
             int renames = plan.Numbers.Count(n => n.NewName != null), deletes = plan.NetworksToDelete.Count;
-            int ports = plan.Numbers.Where(n => n.Ports != null).Sum(n => n.Ports.Count);
+            int filters = plan.Numbers.Count(n => n.Filter != null), ports = plan.Numbers.Count(n => n.Port > 0);
             if (plan.Renumbers.Count > 0) lines.Add(Loc.N("ConfirmRenumber", plan.Renumbers.Count));
             if (renames > 0) lines.Add(Loc.N("ConfirmNetworkRename", renames));
             if (deletes > 0) lines.Add(Loc.N("ConfirmNetworkDelete", deletes));
+            if (filters > 0) lines.Add(Loc.N("ConfirmFilters", filters));
             if (ports > 0) lines.Add(Loc.N("ConfirmComPorts", ports));
             return string.Join("\n", lines);
         }
@@ -566,6 +574,7 @@ namespace GhostDrivers
             public int AppsRemoved, AppsFailed;
             public int DriversDeleted, DriversFailed;
             public int Renumbered, RenumberFailed;
+            public int TracesCleaned, TracesFailed, FiltersRemoved;
             public string InfFolder;
             public StreamWriter Log;
         }
@@ -813,11 +822,11 @@ namespace GhostDrivers
             }
         }
 
-        // 네트워크 이름과 COM 포트 번호를 정리
+        // 네트워크 이름, 필터, COM 포트 번호를 정리
         static async Task CleanNumbers(Removal run, RemovalPlan plan)
         {
             if (plan.Numbers.Count == 0) return;
-            model.StatusText = Loc.T("CleaningNumbers");
+            model.StatusText = Loc.T(plan.Numbers.Any(n => n.Network != null) ? "CleaningNumbers" : "CleaningTraces");
 
             // 1) 예전 네트워크 기록을 지움 (백업하지 못하면 지우지 않음)
             Dictionary<Guid, string> errors = new Dictionary<Guid, string>();
@@ -838,9 +847,16 @@ namespace GhostDrivers
             {
                 string error = null;
                 NetworkName network = item.Network;
-                if (item.Ports != null)
+                if (item.Filter != null)
                 {
-                    List<int> ports = item.Ports;
+                    FilterEntry filter = item.Filter;
+                    error = await Task.Run(() => Filters.Remove(filter));
+                    if (error == null) run.FiltersRemoved++;
+                    Log(run.Log, error == null ? "FILTER_REMOVED" : "FILTER_REMOVE_FAILED", filter.ClassName ?? "", filter.Service, filter.ClassKey + " " + filter.ValueName, error ?? "");
+                }
+                else if (network == null)
+                {
+                    int[] ports = { item.Port };
                     error = await Task.Run(() => ComPorts.Release(ports));
                     Log(run.Log, error == null ? "COM_RELEASED" : "COM_RELEASE_FAILED", "Ports", item.OldName, "", error ?? "");
                 }
@@ -854,7 +870,12 @@ namespace GhostDrivers
                     Log(run.Log, error == null ? "NETWORK_RENAMED" : "NETWORK_RENAME_FAILED", "", network.Name, network.Id.ToString("B"), error ?? network.NewName);
                 }
 
-                if (error == null) run.Renumbered++;
+                if (network == null)
+                {
+                    if (error == null) run.TracesCleaned++;
+                    else run.TracesFailed++;
+                }
+                else if (error == null) run.Renumbered++;
                 else run.RenumberFailed++;
                 item.SetStatus(error == null ? "Removed" : "Failed", error ?? Loc.T("StatusRemoved"));
                 StepProgress(run);
@@ -873,6 +894,9 @@ namespace GhostDrivers
                 parts.Add(Loc.N("DoneDrivers", run.DriversDeleted) + FailedSuffix(run.DriversFailed));
             if (run.Renumbered + run.RenumberFailed > 0)
                 parts.Add(Loc.N("DoneRenumbered", run.Renumbered) + FailedSuffix(run.RenumberFailed));
+            if (run.TracesCleaned + run.TracesFailed > 0)
+                parts.Add(Loc.N("DoneTraces", run.TracesCleaned) + FailedSuffix(run.TracesFailed));
+            if (run.FiltersRemoved > 0) parts.Add(Loc.T("FilterRestart"));
 
             string summary = Loc.T("Done", string.Join(" · ", parts));
             if (run.Log != null)
@@ -1128,12 +1152,23 @@ namespace GhostDrivers
                     Name = "네트워크 2", NewName = "네트워크", IsConnected = true } });
                 model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
                     Name = "네트워크 3", LastSeen = DateTime.Today.AddDays(-800) } });
-                model.ComPortItems.Add(new NumberItem { Owner = model, Ports = new List<int> { 3, 4, 7 } });
                 model.Networks[0].IsChecked = true;
                 model.RefreshTexts();   // 개수 다시 그리기
                 ((RadioButton)window.FindName("NavRenumber")).IsChecked = true;
                 if (model.Renumbers.Count > 0) model.Renumbers[0].IsChecked = true;
                 if (mode == "confirm-renumber")
+                    typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+            }
+            if (mode == "traces" || mode == "confirm-traces")
+            {
+                // 이 PC 에 없을 때를 위한 예시
+                ScanResult sample = new ScanResult();
+                sample.Filters.Add(new FilterEntry { ClassKey = "{SAMPLE}", ClassName = "CDROM", ValueName = "UpperFilters", Service = "GEARAspiWDM" });
+                sample.ComPorts.AddRange(new[] { 3, 7 });
+                model.Load(sample, new string[0], new string[0]);
+                ((RadioButton)window.FindName("NavTraces")).IsChecked = true;
+                foreach (NumberItem item in model.TraceItems) item.IsChecked = mode == "confirm-traces" || item.Port > 0;
+                if (mode == "confirm-traces")
                     typeof(App).GetMethod("AskConfirm", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             }
             if (mode == "collapsed")

@@ -6,5 +6,5 @@
 # Local reference only (third-party scripts, not published)
 /_archive/
 # Driver and network backups made by the app
-/Backup/
+/DriverBackup/
 /GhostDrivers_report*.txt

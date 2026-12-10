@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">最多可釋放 {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">儲存報告</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">先備份驅動程式</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">儲存到應用程式所在位置的 Backup 資料夾</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">與記錄檔一樣，儲存在應用程式所在資料夾的 DriverBackup 資料夾</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">還原</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">還沒有驅動程式備份。</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">已還原 {0} 個驅動程式</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">將備份並刪除 {0} 個舊網路的記錄。</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">將釋放 {0} 個保留的 COM 連接埠號碼。</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">正在整理編號…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">痕跡</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">已移除的程式和裝置留下的設定。</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">沒有殘留痕跡</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">正在檢查痕跡…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">阻礙裝置的篩選器</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">解除安裝程式後可能殘留篩選器，導致裝置無法運作。刪除前會先備份。</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">釋放後，下次連接的裝置就能使用該號碼。</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">找不到檔案</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">整理 {0} 處痕跡</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">已整理 {0} 處痕跡</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">將備份並刪除 {0} 個篩選器。</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">重新啟動電腦後生效。</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">正在整理痕跡…</sys:String>
 </ResourceDictionary>

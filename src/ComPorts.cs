@@ -1,4 +1,4 @@
-﻿// 번호 정리 탭의 'COM 포트': 장치는 없는데 "사용 중"으로 예약만 남은 COM 번호를 찾아 풀어 줍니다.
+﻿// 흔적 탭의 'COM 포트': 장치는 없는데 "사용 중"으로 예약만 남은 COM 번호를 찾아 풀어 줍니다.
 // 예약을 풀면 다음에 꽂는 장치가 낮은 번호부터 다시 받습니다. Windows 의 공식 함수(msports.dll)를 씁니다.
 using System;
 using System.Collections.Generic;

@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">最多可释放 {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">保存报告</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">先备份驱动程序</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">保存到应用所在位置的 Backup 文件夹</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">与日志一样，保存在应用所在文件夹中的 DriverBackup 文件夹</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">还原</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">还没有驱动程序备份。</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">已还原 {0} 个驱动程序</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">将备份并删除 {0} 个旧网络的记录。</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">将释放 {0} 个保留的 COM 端口号。</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">正在整理编号…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">痕迹</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">已移除的程序和设备留下的设置。</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">没有残留痕迹</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">正在检查痕迹…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">阻碍设备的筛选器</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">卸载程序后可能残留筛选器，导致设备无法工作。删除前会先备份。</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">释放后，下次连接的设备就能使用该编号。</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">找不到文件</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">整理 {0} 处痕迹</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">已整理 {0} 处痕迹</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">将备份并删除 {0} 个筛选器。</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">重启电脑后生效。</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">正在整理痕迹…</sys:String>
 </ResourceDictionary>

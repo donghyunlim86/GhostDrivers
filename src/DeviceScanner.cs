@@ -51,6 +51,9 @@ namespace GhostDrivers
 
         // 장치 없이 예약만 남은 COM 포트 번호
         public List<int> ComPorts = new List<int>();
+
+        // 지운 프로그램이 남긴, 파일 없는 필터
+        public List<FilterEntry> Filters = new List<FilterEntry>();
     }
 
     class OemPackage
@@ -70,14 +73,15 @@ namespace GhostDrivers
         public List<string> GhostUsers = new List<string>();   // 이 드라이버를 쓰는 유령 장치 InstanceId
     }
 
-    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱, 3 장치 번호)의 어디쯤인지
+    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱, 3 장치 번호, 4 흔적)의 어디쯤인지
     class ScanProgress
     {
         public const int Devices = 0;
         public const int Drivers = 1;
         public const int Apps = 2;
         public const int Renumber = 3;
-        public const int StepCount = 4;
+        public const int Traces = 4;
+        public const int StepCount = 5;
 
         public int Step;
         public int Done;
@@ -183,8 +187,10 @@ namespace GhostDrivers
                 FindRemovablePackages(result, ghostUsersByInf, reporter, searchFolders);
                 result.Numbered = Renumber.Find(result.Ghosts, reporter);
                 result.Networks = GhostDrivers.Networks.Find();
+                reporter.Finish(ScanProgress.Renumber, 1, result.Numbered.Count + result.Networks.Count);
+                result.Filters = GhostDrivers.Filters.Find(reporter);
                 result.ComPorts = GhostDrivers.ComPorts.FindUnused();
-                reporter.Finish(ScanProgress.Renumber, 1, result.Numbered.Count + result.Networks.Count + result.ComPorts.Count);
+                reporter.Finish(ScanProgress.Traces, 1, result.Filters.Count + result.ComPorts.Count);
             }
             finally
             {

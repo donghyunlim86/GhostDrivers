@@ -7,14 +7,15 @@
 - Each tab shows what it cleans up, as a small picture of the Windows screen it comes from: Device Manager, Installed apps or the driver store
 - Device class names now match Device Manager's own wording in each language
 - New **Numbered names** tab: devices Windows renamed with #2, #3… because an old one was left behind. Pick a device to remove its same-name ghosts and reinstall it, so it gets the lowest free number. Network adapters can also get their connection name back ("Ethernet 2" → "Ethernet"). Nothing is selected for you, and devices Windows needs are never touched
-- **Numbered names** also covers network names ("Network 2" → "Network") and COM port numbers that stay reserved without a device. Old network records are backed up before they're deleted
+- **Numbered names** also covers network names ("Network 2" → "Network"). Old network records are backed up before they're deleted
+- New **Traces** tab: leftover UpperFilters and LowerFilters entries whose driver file is gone, which can stop a device from working (such as code 39 on a DVD drive), and COM port numbers that stay reserved without a device. Filters are always backed up first, and Windows' own filters are never touched
 - Devices show when they were last connected. **Select older than 1 year** picks the ones you've likely stopped using
 - Driver packages show their size, and Home shows how much space you can free
-- Settings: **Back up drivers first** saves each driver before deleting it. **Restore** puts it back
+- Settings: **Back up drivers first** saves each driver to the `DriverBackup` folder next to the app before deleting it. **Restore** puts it back
 - **Save report** on Home saves what was found as a text file, without your PC name or device IDs
 - Command line: `/report` and `/remove` (see the README)
 - Each tab says what it's for under its title
-- The scan shows four even steps, and finding apps is about five times faster
+- The scan shows five even steps, and finding apps is about five times faster
 - Fixed devices already removed by an app's uninstaller showing as "Not found" failures, and removed rows staying on the Devices tab
 - Removed items now leave the list right away, and the counts update. Items that failed stay, with the reason
 

@@ -108,7 +108,7 @@
   <sys:String x:Key="ClassOther" xml:space="preserve">기타</sys:String>
 
   <!-- 시작 화면 -->
-  <sys:String x:Key="StartTitle" xml:space="preserve">유령 드라이버 일제 단속</sys:String>
+  <sys:String x:Key="StartTitle" xml:space="preserve">유령 드라이버 집중 단속</sys:String>
   <sys:String x:Key="StartDesc" xml:space="preserve">더 이상 쓰지 않는 하드웨어가 남긴 장치, 드라이버, 앱을 찾습니다.</sys:String>
   <sys:String x:Key="Scan" xml:space="preserve">검사</sys:String>
   <sys:String x:Key="StartNote" xml:space="preserve">확인하기 전에는 아무것도 지우지 않습니다.</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">정리하면 {0} 확보</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">보고서 저장</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">제거 전에 드라이버 백업</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">실행 파일과 같은 폴더의 Backup 폴더에 저장됩니다</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">로그와 같이, 앱이 있는 폴더의 DriverBackup 폴더에 저장됩니다</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">복원</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">아직 백업한 드라이버가 없습니다.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">드라이버 {0}개 복원</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">예전 네트워크 {0}개의 기록을 백업한 뒤 삭제합니다.</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">예약된 COM 포트 번호 {0}개를 풉니다.</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">번호 정리 중…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">흔적</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">지운 프로그램과 장치가 남긴 설정입니다.</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">남은 흔적이 없습니다</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">흔적 확인 중…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">장치를 막는 필터</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">프로그램을 지운 뒤에도 남아 장치가 작동하지 않게 할 수 있는 설정입니다. 지우기 전에 백업합니다.</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">번호를 풀면 새로 꽂는 장치가 그 번호를 쓸 수 있습니다.</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">파일 없음</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">흔적 {0}개 정리</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">흔적 {0}개 정리</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">필터 {0}개를 백업한 뒤 삭제합니다.</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">PC를 다시 시작하면 적용됩니다.</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">흔적 정리 중…</sys:String>
 </ResourceDictionary>

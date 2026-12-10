@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Up to {0} can be freed</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Save report</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Back up drivers first</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Saved in the Backup folder next to the app</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Saved in the DriverBackup folder in the app’s folder, next to the logs</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Restore</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">There are no driver backups yet.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} driver restored|{0} drivers restored</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Deletes the record of {0} old network. A backup is saved first.|Deletes the records of {0} old networks. A backup is saved first.</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Frees {0} reserved COM port number.|Frees {0} reserved COM port numbers.</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">Cleaning up numbers…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">Traces</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">Settings left behind by programs and devices you removed.</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">No traces left</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">Checking for traces…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">Filters blocking devices</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">A removed program can leave a filter behind that stops a device from working. A backup is saved before it’s removed.</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">Once a number is free, the next device you plug in can use it.</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">File not found</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">Clean up {0} trace|Clean up {0} traces</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">{0} trace cleaned up|{0} traces cleaned up</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">Removes {0} filter. A backup is saved first.|Removes {0} filters. A backup is saved first.</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">Restart your PC to finish.</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">Cleaning up traces…</sys:String>
 </ResourceDictionary>

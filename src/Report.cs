@@ -44,8 +44,10 @@ namespace GhostDrivers
                 Line(text, item.OldName, item.Source.Blocked ? null : "-> " + item.NewName);
             foreach (NumberItem item in model.Networks)
                 Line(text, Loc.T("SectionNetworks"), item.Note);
-            foreach (NumberItem item in model.ComPortItems)
-                Line(text, item.OldName, item.Note);
+
+            Section(text, "NavTraces", model.TraceCount);
+            foreach (NumberItem item in model.TraceItems)
+                Line(text, item.OldName, item.Detail, item.Note);
             return text.ToString();
         }
 

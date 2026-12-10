@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">É possível liberar até {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Salvar relatório</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Fazer backup dos drivers antes</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Salvo na pasta Backup, ao lado do aplicativo</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Na pasta DriverBackup, dentro da pasta do aplicativo, junto aos logs</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Restaurar</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Ainda não há backups de drivers.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} driver restaurado|{0} drivers restaurados</sys:String>
@@ -218,4 +218,19 @@
   <sys:String x:Key="ConfirmNetworkDelete" xml:space="preserve">Exclui o registro de {0} rede antiga após o backup.|Exclui os registros de {0} redes antigas após o backup.</sys:String>
   <sys:String x:Key="ConfirmComPorts" xml:space="preserve">Libera {0} número de porta COM reservado.|Libera {0} números de porta COM reservados.</sys:String>
   <sys:String x:Key="CleaningNumbers" xml:space="preserve">Corrigindo números…</sys:String>
+
+  <!-- Traces -->
+  <sys:String x:Key="NavTraces" xml:space="preserve">Rastros</sys:String>
+  <sys:String x:Key="TracesInfo" xml:space="preserve">Configurações deixadas por programas e dispositivos removidos.</sys:String>
+  <sys:String x:Key="TracesEmpty" xml:space="preserve">Nenhum rastro</sys:String>
+  <sys:String x:Key="ScanningTraces" xml:space="preserve">Procurando rastros…</sys:String>
+  <sys:String x:Key="SectionFilters" xml:space="preserve">Filtros que bloqueiam dispositivos</sys:String>
+  <sys:String x:Key="FiltersTip" xml:space="preserve">Um programa removido pode deixar um filtro que impede um dispositivo de funcionar. Um backup é salvo antes da remoção.</sys:String>
+  <sys:String x:Key="ComPortsTip" xml:space="preserve">Com o número liberado, o próximo dispositivo conectado pode usá-lo.</sys:String>
+  <sys:String x:Key="FilterMissing" xml:space="preserve">Arquivo ausente</sys:String>
+  <sys:String x:Key="ActionTraces" xml:space="preserve">Limpar {0} rastro|Limpar {0} rastros</sys:String>
+  <sys:String x:Key="DoneTraces" xml:space="preserve">{0} rastro limpo|{0} rastros limpos</sys:String>
+  <sys:String x:Key="ConfirmFilters" xml:space="preserve">Remove {0} filtro após o backup.|Remove {0} filtros após o backup.</sys:String>
+  <sys:String x:Key="FilterRestart" xml:space="preserve">Reinicie o PC para concluir.</sys:String>
+  <sys:String x:Key="CleaningTraces" xml:space="preserve">Limpando rastros…</sys:String>
 </ResourceDictionary>
