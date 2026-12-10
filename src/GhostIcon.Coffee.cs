@@ -29,7 +29,7 @@ namespace GhostDrivers
             if (Mood == GhostMood.Begging)
                 body.Children.Add(Line("M93,73 Q101,65 113,63 M173,73 Q165,65 153,63", Rgb(0xFFB91F3F), 5));
             else
-                body.Children.Add(Line("M96,100 Q110,80 124,100 M142,100 Q156,80 170,100", Colors.White, 7));
+                body.Children.Add(Line("M100,95 A13.46,13.46 0 0 1 126,95 M146,95 A13.46,13.46 0 0 1 172,95", Colors.White, 7));
         }
 
         FrameworkElement BigPupil()
@@ -77,7 +77,7 @@ namespace GhostDrivers
             inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 145), 25, 7), new SolidColorBrush(Rgb(0xD96B1B36))));
             if (Mood == GhostMood.Begging) return inside;
             inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 144), 24, 6.2), new SolidColorBrush(Rgb(0xFF7A4A35))));
-            Path steam = Line("M126,134 q-6,-6 0,-11 t0,-10 M146,134 q-6,-6 0,-11 t0,-10", Colors.White, 4.5);
+            Path steam = Line("M127,147 q-6,-6 0,-11.5 t0,-11.5 t0,-10 M145,147 q-6,-6 0,-11.5 t0,-11.5 t0,-10", Colors.White, 4.5);
             steam.Opacity = 0.85;
             inside.Children.Add(steam);
             return inside;
