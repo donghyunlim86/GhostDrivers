@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check translations
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-strings.ps1
+
+      - name: Build
+        shell: cmd
+        run: |
+          mkdir out
+          call build.cmd "%CD%\out\GhostDrivers.exe"
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: GhostDrivers
+          path: |
+            out/GhostDrivers.exe
+          if-no-files-found: error
+
+      - name: Test
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\test.ps1
+
+      - name: Capture screens
+        if: ${{ !cancelled() }}
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\capture.ps1 screens
+
+      - name: Upload the screens
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screens
+          path: screens/*.png

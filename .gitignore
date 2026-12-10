@@ -8,3 +8,5 @@
 # Driver and network backups made by the app
 /DriverBackup/
 /GhostDrivers_report*.txt
+/out/
+/screens/
