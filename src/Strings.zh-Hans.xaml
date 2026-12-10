@@ -251,4 +251,13 @@
   <sys:String x:Key="Edit" xml:space="preserve">编辑</sys:String>
   <sys:String x:Key="Save" xml:space="preserve">保存</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">打开文件夹</sys:String>
+
+  <!-- Coffee -->
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">行行好吧</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">想做的工具一大堆，Claude 的房租月月催</sys:String>
+  <sys:String x:Key="CoffeeButton" xml:space="preserve">请我喝杯咖啡</sys:String>
+  <sys:String x:Key="CoffeeLater" xml:space="preserve">下次再说</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">好人一生平安</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">多亏了您，下一个工具有着落了</sys:String>
+  <sys:String x:Key="Close" xml:space="preserve">关闭</sys:String>
 </ResourceDictionary>

@@ -77,7 +77,11 @@ namespace GhostDrivers
             AppIcon.Attach(window, "TitleIcon", "AboutIcon");
             GhostIcon ghost = new GhostIcon();
             ghost.SetBinding(GhostIcon.ScanningProperty, "IsScanning");
+            ghost.SetBinding(GhostIcon.MoodProperty, "HomeMood");
             Find<Border>("StartIcon").Child = ghost;
+            GhostIcon beggar = new GhostIcon { HasTile = false, Width = 142, Height = 142 };
+            beggar.SetBinding(GhostIcon.MoodProperty, "AboutMood");
+            Find<Canvas>("AboutGhost").Children.Add(beggar);
             Wire();
 
 #if PREVIEW
@@ -149,6 +153,7 @@ namespace GhostDrivers
                 await RemoveSelected();
             };
 
+            WireCoffee();
             WatchDevices();
             WireSettings();
             ((FrameworkElement)Find<FrameworkElement>(DevicesPage).Parent).SizeChanged += (s, e) => FitExamples();
@@ -164,6 +169,7 @@ namespace GhostDrivers
             foreach (string name in AllPages)
                 Find<FrameworkElement>(name).Visibility = name == page ? Visibility.Visible : Visibility.Collapsed;
             currentPage = page;
+            if (page != HomePage) model.HomeMood = GhostMood.Driving;
             if (page == DevicesPage) model.ActiveTab = MainModel.DevicesTab;
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;

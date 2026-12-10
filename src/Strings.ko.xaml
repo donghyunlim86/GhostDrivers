@@ -251,4 +251,13 @@
   <sys:String x:Key="Edit" xml:space="preserve">편집</sys:String>
   <sys:String x:Key="Save" xml:space="preserve">저장</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">폴더 열기</sys:String>
+
+  <!-- Coffee -->
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">한 푼 줍쇼</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">만들고 싶은 툴은 산더미, 클로드 월세는 다달이</sys:String>
+  <sys:String x:Key="CoffeeButton" xml:space="preserve">커피 사주기</sys:String>
+  <sys:String x:Key="CoffeeLater" xml:space="preserve">다음에</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">복 받으실 겁니다</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">덕분에 다음 툴도 만듭니다</sys:String>
+  <sys:String x:Key="Close" xml:space="preserve">닫기</sys:String>
 </ResourceDictionary>

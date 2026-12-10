@@ -15,7 +15,7 @@ if ($env:CI) {
     "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" | ForEach-Object { Set-Item "Env:$_" $small }
 }
 
-$modes = "start", "scanning", "home", "devices", "apps", "drivers", "renumber", "traces", "settings", "excludes", "confirm", "confirm-traces"
+$modes = "start", "scanning", "home", "devices", "apps", "drivers", "renumber", "traces", "settings", "about", "coffee", "thanks", "excludes", "confirm", "confirm-traces"
 $failed = 0
 function Capture([string]$language, [string]$mode, [string]$theme) {
     $png = "$Out\$language-$mode$(if ($theme) { "-$theme" }).png"
@@ -26,6 +26,6 @@ function Capture([string]$language, [string]$mode, [string]$theme) {
 foreach ($language in "ko", "en") {
     "Language=$language" | Out-File "$folder\GhostDrivers.ini" -Encoding utf8
     foreach ($mode in $modes) { Capture $language $mode "" }
-    foreach ($mode in "home", "devices", "settings") { Capture $language $mode "dark" }
+    foreach ($mode in "home", "devices", "settings", "about") { Capture $language $mode "dark" }
 }
 exit $failed

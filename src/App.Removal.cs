@@ -152,6 +152,16 @@ namespace GhostDrivers
             public int TracesCleaned, TracesFailed, FiltersRemoved;
             public string InfFolder;
             public StreamWriter Log;
+
+            // 지운 게 있고, 탭에 남아 읽어야 할 안내(실패, 다시 시작)가 없음
+            public bool AllDone
+            {
+                get
+                {
+                    return DevicesRemoved + AppsRemoved + DriversDeleted + Renumbered + TracesCleaned > 0
+                        && DevicesFailed + AppsFailed + DriversFailed + RenumberFailed + TracesFailed + FiltersRemoved == 0;
+                }
+            }
         }
 
         static async Task RemoveSelected()
@@ -167,6 +177,7 @@ namespace GhostDrivers
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
 
+            bool allDone = false;
             changeCount++;
             model.IsBusy = true;
             try
@@ -180,6 +191,7 @@ namespace GhostDrivers
                 await CleanNumbers(run, plan);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
+                allDone = run.AllDone;
             }
             finally
             {
@@ -189,6 +201,7 @@ namespace GhostDrivers
                 model.DropRemoved();
                 RefreshSoon();   // 덩달아 사라진 항목까지 반영
             }
+            if (allDone) BegForCoffee();
         }
 
         // 복원 지점을 만들고, 실패하면 그래도 계속할지 묻는다. 그만두면 false.

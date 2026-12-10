@@ -14,7 +14,10 @@ using System.Windows.Threading;
 
 namespace GhostDrivers
 {
-    class GhostIcon : Viewbox
+    // 운전 중(평소), 커피 한 잔 구걸 중, 커피를 받아 고마운 중
+    enum GhostMood { Driving, Begging, Thankful }
+
+    partial class GhostIcon : Viewbox
     {
         const string TileShape = "M167.949,0 C193.303,0 205.98,0 217.412,3.773 L219.626,4.315 C234.525,9.738 246.262,21.475 251.685,36.374 L252.227,38.588 C256,50.02 256,62.697 256,88.051 L256,167.949 C256,193.303 256,205.98 252.227,217.412 L251.685,219.626 C246.262,234.525 234.525,246.262 219.626,251.685 L217.412,252.227 C205.98,256 193.303,256 167.949,256 L88.051,256 C62.697,256 50.02,256 38.588,252.227 L36.374,251.685 C21.475,246.262 9.738,234.525 4.315,219.626 L3.773,217.412 C0,205.98 0,193.303 0,167.949 L0,88.051 C0,62.697 0,50.02 3.773,38.588 L4.315,36.374 C9.738,21.475 21.475,9.738 36.374,4.315 L38.588,3.773 C50.02,0 62.697,0 88.051,0 Z";
         const string GhostShape = "M200,197.5 L200,112 A64,64 0 0 0 72,112 L72,197.5 A20.5,20.5 0 0 0 107,212 A10.25,10.25 0 0 1 121.5,212 A20.5,20.5 0 0 0 150.5,212 A10.25,10.25 0 0 1 165,212 A20.5,20.5 0 0 0 200,197.5 Z";
@@ -69,6 +72,26 @@ namespace GhostDrivers
             set { SetValue(ScanningProperty, value); }
         }
 
+        public static readonly DependencyProperty MoodProperty =
+            DependencyProperty.Register("Mood", typeof(GhostMood), typeof(GhostIcon),
+                new PropertyMetadata(GhostMood.Driving, (icon, e) => ((GhostIcon)icon).ChangeMood()));
+
+        public GhostMood Mood
+        {
+            get { return (GhostMood)GetValue(MoodProperty); }
+            set { SetValue(MoodProperty, value); }
+        }
+
+        public bool HasTile = true;   // 뒤의 남색 타일을 그릴지
+
+        void ChangeMood()
+        {
+            Pose(Rest, Rest, 0);
+            if (IsLoaded) Build(VisualTreeHelper.GetDpi(this).DpiScaleX);
+        }
+
+        Vector Rest { get { return Mood == GhostMood.Driving ? RestGaze : new Vector(); } }
+
         void Watch()
         {
             // Windows 의 애니메이션 효과를 껐거나 그래픽 가속이 없으면 가만히 있음
@@ -91,7 +114,7 @@ namespace GhostDrivers
         // 지금 마우스 자리에 맞는 눈동자와 운전대 (창이 뒤에 있으면 원래 표정)
         void FindTarget(out Vector left, out Vector right, out double angle)
         {
-            left = right = RestGaze;
+            left = right = Rest;
             angle = 0;
             POINT cursor;
             Window window = Window.GetWindow(this);
@@ -188,6 +211,7 @@ namespace GhostDrivers
             double wildX = Math.Sin(circle / 0.53) * 1.6;
             double wildY = Math.Sin(circle / 0.7) * 3.2 + Math.Sin(circle / 0.31) * 0.9;
             Float(wildX * busy * awake, (gentle * (1 - busy) + wildY * busy) * awake);
+            if (Mood == GhostMood.Begging) ShakeCup(now.TotalSeconds, awake);
         }
 
         static double Ease(double keep, double frames) { return 1 - Math.Pow(keep, frames); }
@@ -201,6 +225,8 @@ namespace GhostDrivers
         {
             bodyMove.X = x;
             bodyMove.Y = y;
+            cupMove.X = x;
+            cupMove.Y = y * 0.4;
         }
 
         public void Pose(Vector left, Vector right, double angle)
@@ -209,12 +235,13 @@ namespace GhostDrivers
             gaze[1] = right;
             turn = angle;
             wheelTurn.Angle = angle;
+            double look = Mood == GhostMood.Driving ? 1 : 0.4;   // 큰 눈동자는 조금만 움직여야 흰자 안에 남음
             Matrix rotation = Matrix.Identity;
             rotation.Rotate(angle);
             for (int i = 0; i < 2; i++)
             {
-                pupilMoves[i].X = EyeCenters[i].X + gaze[i].X;
-                pupilMoves[i].Y = EyeCenters[i].Y + gaze[i].Y;
+                pupilMoves[i].X = EyeCenters[i].X + gaze[i].X * look;
+                pupilMoves[i].Y = EyeCenters[i].Y + gaze[i].Y * look;
                 Point hand = WheelCenter + HandOffsets[i] * rotation;
                 handShapes[i].Center = hand;
                 handMoves[i].X = hand.X;
@@ -235,13 +262,15 @@ namespace GhostDrivers
         {
             double size = double.IsNaN(Width) ? 200 : Width;
             double wanted = size / 256 * dpi;
-            if (Child != null && Math.Abs(wanted - scale) < 0.001) return;
+            if (Child != null && Mood == drawn && Math.Abs(wanted - scale) < 0.001) return;
             scale = wanted;
+            drawn = Mood;
             try { Child = Draw(); }
             catch (Exception) { }   // 그림 하나 때문에 앱이 멈추면 안 됨
         }
 
         double scale;   // 그림 1칸이 화면에서 몇 픽셀인지
+        GhostMood drawn;
 
         FrameworkElement Draw()
         {
@@ -253,7 +282,7 @@ namespace GhostDrivers
 
             // ① 배경 타일
             Rect tileLight = new Rect(0, 0, 256, 256);
-            root.Children.Add(Bake(tileLight, scale,
+            if (HasTile) root.Children.Add(Bake(tileLight, scale,
                 Fill(tile, Linear(0.15, 0, 0.85, 1, Stop(0xFF4B5FCB, 0), Stop(0xFF2B2D7A, 0.45), Stop(0xFF171340, 1))),
                 Lit(tileLight, Rim(tile, 7, 6, 0.45)),
                 Lit(tileLight, Rim(tile, 1.6, 1.1, 0.95 * 0.7))));
@@ -274,13 +303,13 @@ namespace GhostDrivers
                 Lit(ghostLight, Rim(ghost, 1.6, 1.1, 0.95))));
 
             // 눈: 흰자 밖으로는 눈동자가 안 나감
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 2 && Mood != GhostMood.Thankful; i++)
             {
                 EllipseGeometry white = new EllipseGeometry(EyeCenters[i], 17, 22);
                 Canvas eye = new Canvas();
                 eye.Clip = white;
                 eye.Children.Add(Fill(white, Radial(0.42, 0.3, Stop(0xFFFFFFFF, 0), Stop(0xFFF6F5FF, 0.7), Stop(0xFFDCDAF4, 1))));
-                FrameworkElement pupil = Pupil();
+                FrameworkElement pupil = Mood == GhostMood.Begging ? BigPupil() : Pupil();
                 pupil.RenderTransform = pupilMoves[i];
                 eye.Children.Add(pupil);
                 Path edge = new Path();
@@ -289,6 +318,13 @@ namespace GhostDrivers
                 edge.StrokeThickness = 1.5;
                 eye.Children.Add(edge);
                 body.Children.Add(eye);
+            }
+
+            if (Mood != GhostMood.Driving)
+            {
+                AddFace(body);
+                AddCup(figure, ghost, red);
+                return root;
             }
 
             // ③ 운전대 (서리 유리): 뒤의 유령이 뿌옇게 비침
@@ -306,7 +342,7 @@ namespace GhostDrivers
             turning.Transform = wheelTurn;
             figure.Children.Add(Fill(turning, Seen(
                 Behind(largeGhost),
-                Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xB8FFFFFF, 0), Stop(0x73F4EEFF, 0.6), Stop(0x66E2DAFF, 1))))));
+                Frost())));
 
             // 빛은 늘 왼쪽 위에서: 테두리는 돌지만 밝은 방향은 그대로
             FrameworkElement wheelRim = Bake(wheelArea, scale * Zoom, Rim(wheel, 1.5, 0.8, 0.35), Rim(wheel, 1.6, 1.1, 0.95));
@@ -318,20 +354,33 @@ namespace GhostDrivers
             paleWheel.Opacity = 0.55;
             Brush handFill = Seen(
                 Behind(Fill(ghost, red), paleWheel),
-                Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xD1FF8E86, 0), Stop(0xE6E02A4A, 1))));
-            Rect handArea = new Rect(-24, -24, 48, 48), handLight = new Rect(-HandRadius, -HandRadius, HandRadius * 2, HandRadius * 2);
-            for (int i = 0; i < 2; i++)
-            {
-                Geometry circle = NewHand();
-                FrameworkElement shadow = Bake(handArea, scale * Zoom, Shadow(circle, 2));
-                shadow.RenderTransform = handMoves[i];
-                figure.Children.Add(shadow);
-                figure.Children.Add(Fill(handShapes[i], handFill));
-                FrameworkElement rim = Bake(handArea, scale * Zoom, Lit(handLight, Rim(circle, 1.5, 0.8, 0.35)), Lit(handLight, Rim(circle, 1.6, 1.1, 0.95)));
-                rim.RenderTransform = handMoves[i];
-                figure.Children.Add(rim);
-            }
+                RedTint());
+            for (int i = 0; i < 2; i++) AddHand(figure, handShapes[i], handMoves[i], handFill);
             return root;
+        }
+
+        void AddHand(Canvas parent, Geometry shape, Transform place, Brush fill)
+        {
+            Rect area = new Rect(-24, -24, 48, 48), light = new Rect(-HandRadius, -HandRadius, HandRadius * 2, HandRadius * 2);
+            Geometry circle = NewHand();
+            FrameworkElement shadow = Bake(area, scale * Zoom, Shadow(circle, 2));
+            shadow.RenderTransform = place;
+            parent.Children.Add(shadow);
+            parent.Children.Add(Fill(shape, fill));
+            FrameworkElement rim = Bake(area, scale * Zoom, Lit(light, Rim(circle, 1.5, 0.8, 0.35)), Lit(light, Rim(circle, 1.6, 1.1, 0.95)));
+            rim.RenderTransform = place;
+            parent.Children.Add(rim);
+        }
+
+        // 유리 색: 하얀 서리 유리(운전대·컵), 빨간 유리(손)
+        static Path Frost()
+        {
+            return Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xB8FFFFFF, 0), Stop(0x73F4EEFF, 0.6), Stop(0x66E2DAFF, 1)));
+        }
+
+        static Path RedTint()
+        {
+            return Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xD1FF8E86, 0), Stop(0xE6E02A4A, 1)));
         }
 
         const double Zoom = 1.18;

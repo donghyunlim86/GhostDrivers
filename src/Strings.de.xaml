@@ -251,4 +251,13 @@
   <sys:String x:Key="Edit" xml:space="preserve">Bearbeiten</sys:String>
   <sys:String x:Key="Save" xml:space="preserve">Speichern</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">Ordner öffnen</sys:String>
+
+  <!-- Coffee -->
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Haste mal ’nen Kaffee?</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">So viele Tools im Kopf, und Claude will jeden Monat Miete</sys:String>
+  <sys:String x:Key="CoffeeButton" xml:space="preserve">Kaffee spendieren</sys:String>
+  <sys:String x:Key="CoffeeLater" xml:space="preserve">Ein andermal</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">Vergelt’s Gott!</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">Dank dir entsteht das nächste Tool</sys:String>
+  <sys:String x:Key="Close" xml:space="preserve">Schließen</sys:String>
 </ResourceDictionary>

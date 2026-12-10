@@ -104,6 +104,16 @@ namespace GhostDrivers
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
                 model.RestorePoint = true;
             }
+            if (mode == "coffee" || mode == "thanks")
+            {
+                ((RadioButton)window.FindName("NavHome")).IsChecked = true;
+                model.HomeMood = mode == "coffee" ? GhostMood.Begging : GhostMood.Thankful;
+            }
+            if (mode == "about")
+            {
+                ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
+                ((ScrollViewer)window.FindName("SettingsPage")).ScrollToEnd();
+            }
             if (mode == "excludes")
             {
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;

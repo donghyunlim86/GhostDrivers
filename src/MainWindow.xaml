@@ -1353,6 +1353,23 @@
                   </StackPanel>
                 </Grid>
               </Border>
+              <!-- 커피 한 잔: 유령이 카드 아래에서 올라옴 -->
+              <Border Style="{StaticResource Card}" Margin="0,4,0,0" MinHeight="120" ClipToBounds="True">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="144"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Canvas x:Name="AboutGhost" Margin="0,3,0,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{Binding AboutTitle}" Style="{StaticResource SubtitleText}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding AboutNote}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <Button x:Name="AboutCoffee" Style="{StaticResource AccentButton}" Grid.Column="2" VerticalAlignment="Center" Margin="16,0">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="&#xEC32;" Style="{StaticResource Icon}" FontSize="16"/>
+                      <TextBlock Text="{DynamicResource CoffeeButton}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
             </StackPanel>
           </ScrollViewer>
 
@@ -1379,7 +1396,9 @@
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0">
               <Border x:Name="StartIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
-              <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
+              <TextBlock Text="{Binding HomeTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
+              <TextBlock Text="{Binding HomeNote}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560" Margin="0,7,0,7"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" Visibility="{Binding CoffeeVisibility}"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding IntroVisibility}"/>
               <TextBlock Text="{Binding ScanError}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,8,0,0"
@@ -1444,7 +1463,7 @@
                     <TextBlock Text="{DynamicResource Scan}" Margin="8,0,0,0" FontSize="16"/>
                   </StackPanel>
                 </Button>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="{Binding HomeVisibility}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="{Binding HomeButtonsVisibility}">
                   <Button x:Name="RescanButton" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}">
                     <StackPanel Orientation="Horizontal">
                       <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/>
@@ -1457,6 +1476,16 @@
                       <TextBlock Text="{DynamicResource SaveReport}" Margin="8,0,0,0"/>
                     </StackPanel>
                   </Button>
+                </StackPanel>
+                <!-- 정리가 끝난 뒤: 커피 한 잔 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="{Binding CoffeeVisibility}">
+                  <Button x:Name="CoffeeButton" Style="{StaticResource AccentButton}" Margin="0,0,8,0" Visibility="{Binding CoffeeButtonVisibility}">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="&#xEC32;" Style="{StaticResource Icon}" FontSize="16"/>
+                      <TextBlock Text="{DynamicResource CoffeeButton}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="CoffeeLater" Style="{StaticResource FluentButton}" MinWidth="72" Content="{Binding CoffeeLaterText}"/>
                 </StackPanel>
                 <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">

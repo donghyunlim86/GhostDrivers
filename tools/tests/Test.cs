@@ -93,6 +93,11 @@ static class Test {
     Click(w,"ExcludeButton"); foreach(CheckBox x in ((Panel)w.FindName("ExcludeList")).Children) x.IsChecked=(string)x.Tag=="Net"; ((TextBox)w.FindName("ExcludeNames")).Text="Citrix,  VMware"; Click(w,"ExcludeSave");
     Check("exclusions saved",I().Contains("ExcludeClass=Net")&&I().Contains("ExcludeName=Citrix,VMware")&&((TextBlock)w.FindName("ExcludedText")).Text.Contains("VMware")&&!((FrameworkElement)w.FindName("ExcludeOverlay")).IsVisible);
     Click(w,"HomeDrivers"); Check("card opens tab",((FrameworkElement)w.FindName("DriversPage")).IsVisible && !((FrameworkElement)w.FindName("HomePage")).IsVisible);
+    Action beg=()=>typeof(App).GetMethod("BegForCoffee",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null); Func<string,bool> see=x=>((FrameworkElement)w.FindName(x)).IsVisible;
+    beg(); await Task.Delay(100); Check("begs on Home after a cleanup",see("HomePage")&&see("CoffeeButton")&&see("CoffeeLater")&&!see("RescanButton")&&ghost.Mood==GhostMood.Begging&&ghost.Child!=null);
+    Click(w,"CoffeeLater"); await Task.Delay(100); Check("later brings Home back",!see("CoffeeButton")&&see("RescanButton")&&ghost.Mood==GhostMood.Driving);
+    m.HomeMood=GhostMood.Thankful; await Task.Delay(100); Check("thanks",!see("CoffeeButton")&&see("CoffeeLater")&&m.HomeTitle==Loc.T("ThanksTitle"));
+    Click(w,"HomeDrivers"); Check("leaving Home ends it",m.HomeMood==GhostMood.Driving); beg(); Check("begs only once",see("DriversPage")&&m.HomeMood==GhostMood.Driving);
     var sw=System.Diagnostics.Stopwatch.StartNew(); Click(w,"DrvRescan"); Check("tab rescan busy, list still usable",m.IsRefreshing && m.IsIdle && !((Button)w.FindName("DrvRescan")).IsEnabled);
     await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     quick scan "+sw.ElapsedMilliseconds+" ms");
     sw.Restart(); Click(w,"AppRescan"); await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     apps scan "+sw.ElapsedMilliseconds+" ms");

@@ -251,4 +251,13 @@
   <sys:String x:Key="Edit" xml:space="preserve">編集</sys:String>
   <sys:String x:Key="Save" xml:space="preserve">保存</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">フォルダーを開く</sys:String>
+
+  <!-- Coffee -->
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">どうかお恵みを</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">作りたいツールは山ほど、Claude の家賃は毎月</sys:String>
+  <sys:String x:Key="CoffeeButton" xml:space="preserve">コーヒーをおごる</sys:String>
+  <sys:String x:Key="CoffeeLater" xml:space="preserve">また今度</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">ご恩は忘れません</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">おかげで次のツールも作れます</sys:String>
+  <sys:String x:Key="Close" xml:space="preserve">閉じる</sys:String>
 </ResourceDictionary>
