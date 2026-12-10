@@ -1,4 +1,5 @@
 ﻿// 시작 화면의 움직이는 유령 아이콘. 눈동자와 운전대가 마우스를 따라감.
+// 유리 효과(흐림·빛 번짐)는 비싸므로 부품마다 한 번만 그려 두고(Bake), 그 뒤로는 옮기고 돌리기만 함.
 // 그림은 assets\icon-glass.svg 와 같은 도형을 벡터로 그린 것 (좌표도 SVG 와 같음).
 using System;
 using System.Runtime.InteropServices;
@@ -7,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -33,6 +35,8 @@ namespace GhostDrivers
         readonly EllipseGeometry[] handShapes = { NewHand(), NewHand() };
         readonly TranslateTransform[] handMoves = { new TranslateTransform(), new TranslateTransform() };
 
+        readonly TranslateTransform bodyMove = new TranslateTransform();   // 몸통만 둥둥 (운전대와 손은 제자리)
+
         readonly Vector[] gaze = { RestGaze, RestGaze };
         double turn;
         readonly DispatcherTimer watch;
@@ -41,8 +45,8 @@ namespace GhostDrivers
         public GhostIcon()
         {
             IsHitTestVisible = false;
-            Child = Draw();
             Pose(gaze[0], gaze[1], turn);
+            Loaded += (s, e) => Build(VisualTreeHelper.GetDpi(this).DpiScaleX);
 
             // 마우스를 가끔 확인하다가, 움직일 게 있을 때만 화면 주사율로 움직임
             watch = new DispatcherTimer(DispatcherPriority.Background);
@@ -112,11 +116,18 @@ namespace GhostDrivers
 
         bool NeedsMove()
         {
-            if (Scanning) return true;
+            if (Scanning || IsAwake()) return true;
             Vector left, right;
             double angle;
             FindTarget(out left, out right, out angle);
             return Far(left, right, angle);
+        }
+
+        // 앱 창을 쓰고 있을 때만 둥둥 뜸
+        bool IsAwake()
+        {
+            Window window = Window.GetWindow(this);
+            return window != null && window.IsActive;
         }
 
         bool Far(Vector left, Vector right, double angle)
@@ -139,36 +150,57 @@ namespace GhostDrivers
         }
 
         TimeSpan lastFrame;
+        double awake, busy;   // 0~1: 둥둥 뜨는 정도, 검사 중인 정도 (서서히 바뀜)
 
         void Move(object sender, EventArgs e)
         {
             TimeSpan now = ((RenderingEventArgs)e).RenderingTime;
             if (now == lastFrame) return;   // 한 프레임에 여러 번 불릴 수 있음
-            double frames = lastFrame == TimeSpan.MinValue ? 1 : Math.Min(6, (now - lastFrame).TotalSeconds * 60);
-            lastFrame = now;
 
             Vector left, right;
             double angle;
-            if (Scanning)
-            {
-                double eyes = now.TotalSeconds * 2 * Math.PI / 0.93, hands = now.TotalSeconds * 2 * Math.PI / 1.4;
-                left = right = new Vector(Math.Cos(eyes) * GazeX, Math.Sin(eyes) * GazeY);
-                angle = Math.Sin(hands) * 42 + Math.Sin(hands * 3 + 0.6) * 7;
-                Follow(left, right, angle, 1 - Math.Pow(0.65, frames), 1 - Math.Pow(0.65, frames));
-                return;
-            }
             FindTarget(out left, out right, out angle);
-            if (!Far(left, right, angle))
+            bool far = Far(left, right, angle);
+            bool wantsAwake = Scanning || IsAwake();
+            if (!wantsAwake && !far && awake < 0.01 && busy < 0.01)
             {
                 StopMoving();
                 return;
             }
-            Follow(left, right, angle, 1 - Math.Pow(0.82, frames), 1 - Math.Pow(0.88, frames));   // 주사율과 상관없이 같은 빠르기
+            // 살살 뜨기만 할 때는 초당 30장이면 충분
+            if (!Scanning && !far && busy < 0.01 && lastFrame != TimeSpan.MinValue && (now - lastFrame).TotalMilliseconds < 30) return;
+
+            double frames = lastFrame == TimeSpan.MinValue ? 1 : Math.Min(6, (now - lastFrame).TotalSeconds * 60);   // 주사율과 상관없이 같은 빠르기
+            lastFrame = now;
+            double circle = now.TotalSeconds * 2 * Math.PI;
+
+            if (Scanning)
+            {
+                left = right = new Vector(Math.Cos(circle / 0.93) * GazeX, Math.Sin(circle / 0.93) * GazeY);
+                angle = Math.Sin(circle / 1.4) * 42 + Math.Sin(circle / 1.4 * 3 + 0.6) * 7;
+                Follow(left, right, angle, Ease(0.65, frames), Ease(0.65, frames));
+            }
+            else Follow(left, right, angle, Ease(0.82, frames), Ease(0.88, frames));
+
+            awake += ((wantsAwake ? 1 : 0) - awake) * Ease(0.94, frames);
+            busy += ((Scanning ? 1 : 0) - busy) * Ease(0.9, frames);
+            double gentle = Math.Sin(circle / 2.8) * 2;
+            double wildX = Math.Sin(circle / 0.53) * 1.6;
+            double wildY = Math.Sin(circle / 0.7) * 3.2 + Math.Sin(circle / 0.31) * 0.9;
+            Float(wildX * busy * awake, (gentle * (1 - busy) + wildY * busy) * awake);
         }
+
+        static double Ease(double keep, double frames) { return 1 - Math.Pow(keep, frames); }
 
         void Follow(Vector left, Vector right, double angle, double look, double steer)
         {
             Pose(gaze[0] + (left - gaze[0]) * look, gaze[1] + (right - gaze[1]) * look, turn + (angle - turn) * steer);
+        }
+
+        public void Float(double x, double y)
+        {
+            bodyMove.X = x;
+            bodyMove.Y = y;
         }
 
         public void Pose(Vector left, Vector right, double angle)
@@ -192,35 +224,54 @@ namespace GhostDrivers
 
         // ── 그리기 ───────────────────────────────────────
 
+        // 배율이 다른 모니터로 옮기면 다시 그림 (Window.DpiChanged 는 안쪽 Image 들의 것까지 올라와서 쓰면 안 됨)
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            Dispatcher.BeginInvoke(new Action(() => Build(newDpi.DpiScaleX)), DispatcherPriority.Loaded);
+        }
+
+        public void Build(double dpi)
+        {
+            double size = double.IsNaN(Width) ? 200 : Width;
+            double wanted = size / 256 * dpi;
+            if (Child != null && Math.Abs(wanted - scale) < 0.001) return;
+            scale = wanted;
+            try { Child = Draw(); }
+            catch (Exception) { }   // 그림 하나 때문에 앱이 멈추면 안 됨
+        }
+
+        double scale;   // 그림 1칸이 화면에서 몇 픽셀인지
+
         FrameworkElement Draw()
         {
-            Geometry tile = Geometry.Parse(TileShape), ghost = Geometry.Parse(GhostShape);
-            Geometry wheel = Wheel();
-            wheel.Transform = wheelTurn;
-            GeometryGroup hands = new GeometryGroup();
-            hands.FillRule = FillRule.Nonzero;
-            foreach (EllipseGeometry hand in handShapes) hands.Children.Add(hand);
+            Geometry tile = Geometry.Parse(TileShape), ghost = Geometry.Parse(GhostShape), wheel = Wheel();
             Brush red = Linear(0.3, 0, 0.7, 1, Stop(0xFFFF6E72, 0), Stop(0xFFE83A55, 1));
 
             Canvas root = new Canvas();
             root.Width = root.Height = 256;
 
             // ① 배경 타일
-            root.Children.Add(Fill(tile, Linear(0.15, 0, 0.85, 1, Stop(0xFF4B5FCB, 0), Stop(0xFF2B2D7A, 0.45), Stop(0xFF171340, 1))));
             Rect tileLight = new Rect(0, 0, 256, 256);
-            root.Children.Add(Rim(tile, tileLight, 7, 6, 0.45));
-            root.Children.Add(Rim(tile, tileLight, 1.6, 1.1, 0.95 * 0.7));
+            root.Children.Add(Bake(tileLight, scale,
+                Fill(tile, Linear(0.15, 0, 0.85, 1, Stop(0xFF4B5FCB, 0), Stop(0xFF2B2D7A, 0.45), Stop(0xFF171340, 1))),
+                Lit(tileLight, Rim(tile, 7, 6, 0.45)),
+                Lit(tileLight, Rim(tile, 1.6, 1.1, 0.95 * 0.7))));
 
             Canvas figure = new Canvas();
-            figure.RenderTransform = new MatrixTransform(1.18, 0, 0, 1.18, 128 - 132.5 * 1.18, 128 - 132.5 * 1.18);
+            figure.RenderTransform = new MatrixTransform(Zoom, 0, 0, Zoom, 128 - 132.5 * Zoom, 128 - 132.5 * Zoom);
             root.Children.Add(figure);
 
             // ② 유령
-            figure.Children.Add(Shadow(ghost));
-            figure.Children.Add(Fill(ghost, red));
+            Canvas body = new Canvas();
+            body.RenderTransform = bodyMove;
+            figure.Children.Add(body);
             Rect ghostLight = new Rect(72, 48, 128, 170);
-            figure.Children.Add(Rim(ghost, ghostLight, 1.5, 0.8, 0.35));
-            figure.Children.Add(Rim(ghost, ghostLight, 1.6, 1.1, 0.95));
+            body.Children.Add(Bake(new Rect(62, 38, 148, 192), scale * Zoom,
+                Shadow(ghost, 2),
+                Fill(ghost, red),
+                Lit(ghostLight, Rim(ghost, 1.5, 0.8, 0.35)),
+                Lit(ghostLight, Rim(ghost, 1.6, 1.1, 0.95))));
 
             // 눈: 흰자 밖으로는 눈동자가 안 나감
             for (int i = 0; i < 2; i++)
@@ -229,7 +280,7 @@ namespace GhostDrivers
                 Canvas eye = new Canvas();
                 eye.Clip = white;
                 eye.Children.Add(Fill(white, Radial(0.42, 0.3, Stop(0xFFFFFFFF, 0), Stop(0xFFF6F5FF, 0.7), Stop(0xFFDCDAF4, 1))));
-                Canvas pupil = Pupil();
+                FrameworkElement pupil = Pupil();
                 pupil.RenderTransform = pupilMoves[i];
                 eye.Children.Add(pupil);
                 Path edge = new Path();
@@ -237,43 +288,96 @@ namespace GhostDrivers
                 edge.Stroke = Brushes.White;
                 edge.StrokeThickness = 1.5;
                 eye.Children.Add(edge);
-                figure.Children.Add(eye);
+                body.Children.Add(eye);
             }
 
             // ③ 운전대 (서리 유리): 뒤의 유령이 뿌옇게 비침
-            Canvas behindWheel = Behind();
+            Rect wheelArea = new Rect(62, 114, 100, 100);
+            FrameworkElement wheelShadow = Bake(wheelArea, scale * Zoom, Shadow(wheel, 0));
+            Spin(wheelShadow, wheelArea);
+            Canvas below = new Canvas();   // 그림자는 돌아도 늘 아래로
+            below.RenderTransform = new TranslateTransform(0, 2);
+            below.Children.Add(wheelShadow);
+            figure.Children.Add(below);
+
             Path largeGhost = Fill(ghost, red);
             largeGhost.RenderTransform = new ScaleTransform(1.08, 1.08, WheelCenter.X, WheelCenter.Y);
-            ((Canvas)behindWheel.Children[0]).Children.Add(largeGhost);
-            behindWheel.Children.Add(Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xB8FFFFFF, 0), Stop(0x73F4EEFF, 0.6), Stop(0x66E2DAFF, 1))));
-            figure.Children.Add(Shadow(wheel));
-            figure.Children.Add(Fill(wheel, Seen(behindWheel)));
-            Rect wheelLight = new Rect(71, 123, 82, 82);
-            figure.Children.Add(Rim(wheel, wheelLight, 1.5, 0.8, 0.35));
-            figure.Children.Add(Rim(wheel, wheelLight, 1.6, 1.1, 0.95));
+            Geometry turning = wheel.Clone();
+            turning.Transform = wheelTurn;
+            figure.Children.Add(Fill(turning, Seen(
+                Behind(largeGhost),
+                Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xB8FFFFFF, 0), Stop(0x73F4EEFF, 0.6), Stop(0x66E2DAFF, 1))))));
+
+            // 빛은 늘 왼쪽 위에서: 테두리는 돌지만 밝은 방향은 그대로
+            FrameworkElement wheelRim = Bake(wheelArea, scale * Zoom, Rim(wheel, 1.5, 0.8, 0.35), Rim(wheel, 1.6, 1.1, 0.95));
+            Spin(wheelRim, wheelArea);
+            figure.Children.Add(Lit(new Rect(71, 123, 82, 82), wheelRim));
 
             // ④ 손 (빨간 유리): 뒤의 유령과 운전대가 비침
-            Canvas behindHands = Behind();
-            Canvas blurred = (Canvas)behindHands.Children[0];
-            blurred.Children.Add(Fill(ghost, red));
             Path paleWheel = Fill(wheel, Brushes.White);
             paleWheel.Opacity = 0.55;
-            blurred.Children.Add(paleWheel);
-            behindHands.Children.Add(Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xD1FF8E86, 0), Stop(0xE6E02A4A, 1))));
-            figure.Children.Add(Shadow(hands));
-            figure.Children.Add(Fill(hands, Seen(behindHands)));
+            Brush handFill = Seen(
+                Behind(Fill(ghost, red), paleWheel),
+                Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xD1FF8E86, 0), Stop(0xE6E02A4A, 1))));
+            Rect handArea = new Rect(-24, -24, 48, 48), handLight = new Rect(-HandRadius, -HandRadius, HandRadius * 2, HandRadius * 2);
             for (int i = 0; i < 2; i++)
             {
-                // 빛은 늘 왼쪽 위에서: 손이 돌아도 하이라이트는 안 돎
-                Geometry circle = new EllipseGeometry(new Point(), HandRadius, HandRadius);
-                Rect handLight = new Rect(-HandRadius, -HandRadius, HandRadius * 2, HandRadius * 2);
-                Canvas rim = new Canvas();
+                Geometry circle = NewHand();
+                FrameworkElement shadow = Bake(handArea, scale * Zoom, Shadow(circle, 2));
+                shadow.RenderTransform = handMoves[i];
+                figure.Children.Add(shadow);
+                figure.Children.Add(Fill(handShapes[i], handFill));
+                FrameworkElement rim = Bake(handArea, scale * Zoom, Lit(handLight, Rim(circle, 1.5, 0.8, 0.35)), Lit(handLight, Rim(circle, 1.6, 1.1, 0.95)));
                 rim.RenderTransform = handMoves[i];
-                rim.Children.Add(Rim(circle, handLight, 1.5, 0.8, 0.35));
-                rim.Children.Add(Rim(circle, handLight, 1.6, 1.1, 0.95));
                 figure.Children.Add(rim);
             }
             return root;
+        }
+
+        const double Zoom = 1.18;
+
+        // 운전대 중심으로 돌림
+        void Spin(FrameworkElement part, Rect area)
+        {
+            RotateTransform spin = new RotateTransform();
+            spin.CenterX = WheelCenter.X - area.X;
+            spin.CenterY = WheelCenter.Y - area.Y;
+            System.Windows.Data.BindingOperations.SetBinding(spin, RotateTransform.AngleProperty,
+                new System.Windows.Data.Binding("Angle") { Source = wheelTurn });
+            part.RenderTransform = spin;
+        }
+
+        // 도형들을 그림 한 장으로 구워 둠 (area: 잘라 낼 자리, density: 1칸의 픽셀 수)
+        static BitmapSource Shoot(Rect area, double density, params UIElement[] parts)
+        {
+            Canvas canvas = new Canvas();
+            canvas.Width = area.Width;
+            canvas.Height = area.Height;
+            foreach (UIElement part in parts)
+            {
+                Canvas.SetLeft(part, -area.X);
+                Canvas.SetTop(part, -area.Y);
+                canvas.Children.Add(part);
+            }
+            canvas.Measure(area.Size);
+            canvas.Arrange(new Rect(area.Size));
+            RenderTargetBitmap bitmap = new RenderTargetBitmap((int)Math.Ceiling(area.Width * density), (int)Math.Ceiling(area.Height * density),
+                96 * density, 96 * density, PixelFormats.Pbgra32);
+            bitmap.Render(canvas);
+            bitmap.Freeze();
+            return bitmap;
+        }
+
+        static Image Bake(Rect area, double density, params UIElement[] parts)
+        {
+            Image image = new Image();
+            image.Source = Shoot(area, density, parts);
+            image.Width = area.Width;
+            image.Height = area.Height;
+            image.Stretch = Stretch.Fill;
+            Canvas.SetLeft(image, area.X);
+            Canvas.SetTop(image, area.Y);
+            return image;
         }
 
         static EllipseGeometry NewHand() { return new EllipseGeometry(new Point(), HandRadius, HandRadius); }
@@ -292,7 +396,7 @@ namespace GhostDrivers
 
         static Geometry Circle(double radius) { return new EllipseGeometry(WheelCenter, radius, radius); }
 
-        static Canvas Pupil()
+        FrameworkElement Pupil()
         {
             Canvas pupil = new Canvas();
             pupil.Children.Add(Fill(new EllipseGeometry(new Point(), 10, 12),
@@ -302,7 +406,7 @@ namespace GhostDrivers
             gleam.Opacity = 0.3;
             pupil.Children.Add(gleam);
             pupil.Children.Add(Fill(new EllipseGeometry(new Point(-4, -6), 3, 3), Brushes.White));
-            return pupil;
+            return Bake(new Rect(-11, -13, 22, 26), scale * Zoom, pupil);
         }
 
         static Path Fill(Geometry shape, Brush brush)
@@ -313,17 +417,17 @@ namespace GhostDrivers
             return path;
         }
 
-        static Path Shadow(Geometry shape)
+        static Path Shadow(Geometry shape, double down)
         {
             Path path = Fill(shape, Brushes.Black);
             path.Opacity = 0.25;
             path.Effect = Blur(2);
-            path.RenderTransform = new TranslateTransform(0, 2);
+            path.RenderTransform = new TranslateTransform(0, down);
             return path;
         }
 
-        // 가장자리 안쪽으로 번지는 빛 띠 (왼쪽 위와 오른쪽 아래가 밝음)
-        static Canvas Rim(Geometry shape, Rect light, double width, double blur, double opacity)
+        // 가장자리 안쪽으로 번지는 빛 띠
+        static Canvas Rim(Geometry shape, double width, double blur, double opacity)
         {
             Path band = new Path();
             band.Data = shape;
@@ -333,34 +437,39 @@ namespace GhostDrivers
             band.Effect = Blur(blur);
             Canvas rim = new Canvas();
             rim.Clip = shape;
-            rim.OpacityMask = Absolute(light.TopLeft, light.BottomRight,
-                Stop(0xFFFFFFFF, 0), Stop(0x73FFFFFF, 0.4), Stop(0x40FFFFFF, 0.6), Stop(0xE6FFFFFF, 1));
             rim.Children.Add(band);
             return rim;
         }
 
-        // 유리 뒤로 비치는 그림: 첫 번째 칸(흐린 것)에 더 그려 넣음
-        static Canvas Behind()
+        // 왼쪽 위와 오른쪽 아래가 밝은 빛
+        static Canvas Lit(Rect light, UIElement part)
+        {
+            Canvas lit = new Canvas();
+            lit.OpacityMask = Absolute(light.TopLeft, light.BottomRight,
+                Stop(0xFFFFFFFF, 0), Stop(0x73FFFFFF, 0.4), Stop(0x40FFFFFF, 0.6), Stop(0xE6FFFFFF, 1));
+            lit.Children.Add(part);
+            return lit;
+        }
+
+        // 유리 뒤로 흐리게 비치는 그림
+        static Canvas Behind(params UIElement[] parts)
         {
             Canvas blurred = new Canvas();
             blurred.Effect = Blur(3.2);
             blurred.Children.Add(Cover(new SolidColorBrush(Rgb(0xFF2A2C78))));
-            Canvas canvas = new Canvas();
-            canvas.Width = canvas.Height = 265;
-            canvas.Children.Add(blurred);
-            return canvas;
+            foreach (UIElement part in parts) blurred.Children.Add(part);
+            return blurred;
         }
 
         static Path Cover(Brush brush) { return Fill(new RectangleGeometry(new Rect(0, 0, 265, 265)), brush); }
 
-        static Brush Seen(Canvas canvas)
+        Brush Seen(params UIElement[] parts)
         {
             Rect all = new Rect(0, 0, 265, 265);
-            canvas.Measure(all.Size);
-            canvas.Arrange(all);
-            VisualBrush brush = new VisualBrush(canvas);
-            brush.ViewboxUnits = brush.ViewportUnits = BrushMappingMode.Absolute;
-            brush.Viewbox = brush.Viewport = all;
+            ImageBrush brush = new ImageBrush(Shoot(all, scale * Zoom, parts));
+            brush.ViewportUnits = BrushMappingMode.Absolute;
+            brush.Viewport = all;
+            brush.Transform = bodyMove;
             return brush;
         }
 
