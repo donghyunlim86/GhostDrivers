@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">Excluído</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">A desinstalação de '{0}' não terminou.{1}&#10;&#10;Forçar uma limpeza?&#10;· Excluir a pasta e o desinstalador deste aplicativo&#10;· Removê-lo da lista de aplicativos instalados&#10;· Excluir os pacotes de driver que ele instalou&#10;&#10;Essa ação não pode ser desfeita.</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">Concluído — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">{0} dispositivo removido|{0} dispositivos removidos</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">{0} aplicativo desinstalado|{0} aplicativos desinstalados</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">{0} driver excluído|{0} drivers excluídos</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">Abrir pasta</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Uma esmolinha, por favor</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">Tantas ferramentas para criar, e o aluguel do Claude vence todo mês</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Seu apoio mantém este aplicativo</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">Um café ajuda a criar a próxima atualização</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">Pagar um café</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">Fica pra próxima</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">Deus lhe pague!</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">Graças a você, vem aí a próxima ferramenta</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">Ajudou?</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">Muito obrigado</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">Graças a você, o aplicativo continua</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Fechar</sys:String>
 
   <!-- Update -->
@@ -267,5 +268,8 @@
   <sys:String x:Key="Updated" xml:space="preserve">Atualizado</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">Tentar novamente</sys:String>
   <sys:String x:Key="CheckUpdates" xml:space="preserve">Verificar se há atualizações</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">Automático</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">Você está em dia</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">Não foi possível verificar</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">O arquivo baixado não é autêntico e não foi instalado</sys:String>
 </ResourceDictionary>

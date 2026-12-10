@@ -36,23 +36,23 @@ namespace GhostDrivers
         // 지금보다 새 버전. 없거나 인터넷이 안 되면 null
         public static Version Find()
         {
-            if (PublicKey.Length == 0) return null;
-            try
+            try { return FindOrThrow(); }
+            catch (Exception) { return null; }
+        }
+
+        // 지금보다 새 버전. 없으면 null, 확인하지 못하면 예외
+        public static Version FindOrThrow()
+        {
+            if (PublicKey.Length == 0) throw new InvalidOperationException();
+            // 최신 릴리스 주소는 그 버전의 주소로 넘겨줌
+            HttpWebRequest request = Request(Site + "/releases/latest");
+            request.AllowAutoRedirect = false;
+            using (WebResponse response = request.GetResponse())
             {
-                // 최신 릴리스 주소는 그 버전의 주소로 넘겨줌
-                HttpWebRequest request = Request(Site + "/releases/latest");
-                request.AllowAutoRedirect = false;
-                using (WebResponse response = request.GetResponse())
-                {
-                    Match match = Regex.Match(response.Headers["Location"] ?? "", @"/releases/tag/v(\d{1,5}\.\d{1,5}\.\d{1,5})$");
-                    if (!match.Success) return null;
-                    Version found = new Version(match.Groups[1].Value);
-                    return found > Current ? found : null;
-                }
-            }
-            catch (Exception)
-            {
-                return null;
+                Match match = Regex.Match(response.Headers["Location"] ?? "", @"/releases/tag/v(\d{1,5}\.\d{1,5}\.\d{1,5})$");
+                if (!match.Success) throw new InvalidOperationException();
+                Version found = new Version(match.Groups[1].Value);
+                return found > Current ? found : null;
             }
         }
 

@@ -104,13 +104,19 @@ namespace GhostDrivers
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
                 model.RestorePoint = true;
             }
-            if (mode == "coffee" || mode == "thanks")
+            if (mode == "result" || mode == "result-failed")
             {
-                ((RadioButton)window.FindName("NavHome")).IsChecked = true;
-                model.HomeMood = mode == "coffee" ? GhostMood.Begging : GhostMood.Thankful;
+                System.Collections.Generic.List<ResultItem> items = model.AllDevices.Select(d => new ResultItem { Glyph = ClassCatalog.Glyph(d.Source.ClassName), Name = d.Name, Note = ClassCatalog.DisplayName(d.Source.ClassName) }).ToList();
+                if (mode == "result-failed")
+                {
+                    items[1].Failed = true;
+                    items[1].Note = DeviceScanner.DescribeError(5);
+                }
+                App.ShowResult(items, Loc.T("ResultTitle", Loc.N("DoneDevices", items.Count(i => !i.Failed)) + (mode == "result" ? "" : Loc.T("DoneFailed", 1))), null);
             }
-            if (mode == "about")
+            if (mode == "about" || mode == "thanks")
             {
+                if (mode == "thanks") model.AboutMood = GhostMood.Thankful;
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
                 ((ScrollViewer)window.FindName("SettingsPage")).ScrollToEnd();
             }

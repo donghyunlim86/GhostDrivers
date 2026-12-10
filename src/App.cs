@@ -78,7 +78,6 @@ namespace GhostDrivers
             AppIcon.Attach(window, "TitleIcon", "AboutIcon");
             GhostIcon ghost = new GhostIcon();
             ghost.SetBinding(GhostIcon.ScanningProperty, "IsScanning");
-            ghost.SetBinding(GhostIcon.MoodProperty, "HomeMood");
             Find<Border>("StartIcon").Child = ghost;
             GhostIcon beggar = new GhostIcon { HasTile = false, Width = 142, Height = 142 };
             beggar.SetBinding(GhostIcon.MoodProperty, "AboutMood");
@@ -113,6 +112,7 @@ namespace GhostDrivers
             Find<TextBox>("SearchBox").TextChanged += (s, e) =>
             {
                 model.ApplyFilter(((TextBox)s).Text);
+                HideResult();
                 if (model.HasScanned && (currentPage == HomePage || currentPage == SettingsPage))
                     Find<RadioButton>("NavDevices").IsChecked = true;
             };
@@ -156,6 +156,7 @@ namespace GhostDrivers
             };
 
             WireCoffee();
+            WireResult();
             WatchDevices();
             WireSettings();
             ((FrameworkElement)Find<FrameworkElement>(DevicesPage).Parent).SizeChanged += (s, e) => FitExamples();
@@ -171,7 +172,7 @@ namespace GhostDrivers
             foreach (string name in AllPages)
                 Find<FrameworkElement>(name).Visibility = name == page ? Visibility.Visible : Visibility.Collapsed;
             currentPage = page;
-            if (page != HomePage) model.HomeMood = GhostMood.Driving;
+            HideResult();
             if (page == DevicesPage) model.ActiveTab = MainModel.DevicesTab;
             if (page == AppsPage) model.ActiveTab = MainModel.AppsTab;
             if (page == DriversPage) model.ActiveTab = MainModel.DriversTab;

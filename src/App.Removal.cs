@@ -152,16 +152,6 @@ namespace GhostDrivers
             public int TracesCleaned, TracesFailed, FiltersRemoved;
             public string InfFolder;
             public StreamWriter Log;
-
-            // 지운 게 있고, 탭에 남아 읽어야 할 안내(실패, 다시 시작)가 없음
-            public bool AllDone
-            {
-                get
-                {
-                    return DevicesRemoved + AppsRemoved + DriversDeleted + Renumbered + TracesCleaned > 0
-                        && DevicesFailed + AppsFailed + DriversFailed + RenumberFailed + TracesFailed + FiltersRemoved == 0;
-                }
-            }
         }
 
         static async Task RemoveSelected()
@@ -177,7 +167,7 @@ namespace GhostDrivers
             run.InfFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF");
             run.Log = model.WriteLog ? OpenLog() : null;
 
-            bool allDone = false;
+            bool finished = false;
             changeCount++;
             model.IsBusy = true;
             try
@@ -191,7 +181,7 @@ namespace GhostDrivers
                 await CleanNumbers(run, plan);
 
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
-                allDone = run.AllDone;
+                finished = true;
             }
             finally
             {
@@ -201,7 +191,9 @@ namespace GhostDrivers
                 model.DropRemoved();
                 RefreshSoon();   // 덩달아 사라진 항목까지 반영
             }
-            if (allDone) BegForCoffee();
+            if (finished)
+                ShowResult(ResultItems(run, plan), Loc.T("ResultTitle", string.Join(" · ", SummaryParts(run, devices.Count, apps.Count))),
+                           run.FiltersRemoved > 0 ? Loc.T("FilterRestart") : null);
         }
 
         // 복원 지점을 만들고, 실패하면 그래도 계속할지 묻는다. 그만두면 false.
@@ -473,6 +465,17 @@ namespace GhostDrivers
         // 예: "완료 — 장치 4개 제거, 2개 실패 · 드라이버 1개 삭제   로그: GhostDrivers_….log"
         static string BuildSummary(Removal run, int deviceCount, int appCount)
         {
+            List<string> parts = SummaryParts(run, deviceCount, appCount);
+            if (run.FiltersRemoved > 0) parts.Add(Loc.T("FilterRestart"));
+
+            string summary = Loc.T("Done", string.Join(" · ", parts));
+            if (run.Log != null)
+                summary += Loc.T("DoneLog", Path.GetFileName(((FileStream)run.Log.BaseStream).Name));
+            return summary;
+        }
+
+        static List<string> SummaryParts(Removal run, int deviceCount, int appCount)
+        {
             List<string> parts = new List<string>();
             if (deviceCount > 0)
                 parts.Add(Loc.N("DoneDevices", run.DevicesRemoved) + FailedSuffix(run.DevicesFailed));
@@ -484,12 +487,7 @@ namespace GhostDrivers
                 parts.Add(Loc.N("DoneRenumbered", run.Renumbered) + FailedSuffix(run.RenumberFailed));
             if (run.TracesCleaned + run.TracesFailed > 0)
                 parts.Add(Loc.N("DoneTraces", run.TracesCleaned) + FailedSuffix(run.TracesFailed));
-            if (run.FiltersRemoved > 0) parts.Add(Loc.T("FilterRestart"));
-
-            string summary = Loc.T("Done", string.Join(" · ", parts));
-            if (run.Log != null)
-                summary += Loc.T("DoneLog", Path.GetFileName(((FileStream)run.Log.BaseStream).Name));
-            return summary;
+            return parts;
         }
 
         static string FailedSuffix(int failed)

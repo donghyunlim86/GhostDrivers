@@ -77,23 +77,25 @@
     <GradientStop Color="#18FFFFFF" Offset="0.33"/>
     <GradientStop Color="#12FFFFFF" Offset="1"/>
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="AccentControlElevationBorderBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,3">
-    <LinearGradientBrush.RelativeTransform><ScaleTransform ScaleY="-1" CenterY="0.5"/></LinearGradientBrush.RelativeTransform>
-    <GradientStop Color="#23000000" Offset="0.33"/>
-    <GradientStop Color="#14FFFFFF" Offset="1"/>
+  <!-- 홈의 큰 카드용 -->
+  <LinearGradientBrush x:Key="CardElevationBorderBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#18FFFFFF" Offset="0.009"/>
+    <GradientStop Color="#12FFFFFF" Offset="0.028"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="AccentControlElevationBorderBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#14FFFFFF" Offset="0.906"/>
+    <GradientStop Color="#23000000" Offset="0.969"/>
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="CircleElevationBorderBrush" MappingMode="RelativeToBoundingBox" StartPoint="0,0" EndPoint="0,1">
     <GradientStop Color="#18FFFFFF" Offset="0.7"/>
     <GradientStop Color="#12FFFFFF" Offset="0.5"/>
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TextControlElevationBorderBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
-    <LinearGradientBrush.RelativeTransform><ScaleTransform ScaleY="-1" CenterY="0.5"/></LinearGradientBrush.RelativeTransform>
-    <GradientStop Color="#8BFFFFFF" Offset="0.5"/>
-    <GradientStop Color="#12FFFFFF" Offset="1"/>
+  <LinearGradientBrush x:Key="TextControlElevationBorderBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#12FFFFFF" Offset="0.9375"/>
+    <GradientStop Color="#8BFFFFFF" Offset="0.969"/>
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TextControlElevationBorderFocusedBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
-    <LinearGradientBrush.RelativeTransform><ScaleTransform ScaleY="-1" CenterY="0.5"/></LinearGradientBrush.RelativeTransform>
-    <GradientStop Color="#FF4CC2FF" Offset="1"/>
-    <GradientStop Color="#12FFFFFF" Offset="1"/>
+  <LinearGradientBrush x:Key="TextControlElevationBorderFocusedBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#12FFFFFF" Offset="0.9375"/>
+    <GradientStop Color="#FF4CC2FF" Offset="0.9375"/>
   </LinearGradientBrush>
 </ResourceDictionary>

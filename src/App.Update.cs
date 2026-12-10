@@ -25,6 +25,7 @@ namespace GhostDrivers
                 if (model.Update == UpdateState.Done) model.Update = UpdateState.None;
                 else await RunUpdate();
             };
+            Find<Button>("CheckUpdateButton").Click += async (s, e) => await CheckUpdateNow();
             if (justUpdated)
             {
                 model.UpdateDetail = typeof(App).Assembly.GetName().Version.ToString(3);
@@ -42,6 +43,28 @@ namespace GhostDrivers
             if (!model.CheckUpdates || model.Update == UpdateState.Downloading) return;
             Version found = await Task.Run(() => Updater.Find());
             if (found == null || !model.CheckUpdates || model.Update == UpdateState.Downloading) return;
+            ShowUpdate(found);
+        }
+
+        // 설정의 '새 버전 확인' 버튼: 결과를 버전 옆에 알려줌
+        static async Task CheckUpdateNow()
+        {
+            if (model.Update == UpdateState.Downloading) return;
+            Button button = Find<Button>("CheckUpdateButton");
+            button.IsEnabled = false;
+            model.CheckNote = null;
+            Version found = null;
+            string note = null;
+            try { found = await Task.Run(() => Updater.FindOrThrow()); }
+            catch (Exception) { note = "CheckFailed"; }
+            button.IsEnabled = true;
+
+            if (found != null && model.Update != UpdateState.Downloading) ShowUpdate(found);
+            else if (found == null) model.CheckNote = note ?? "UpToDate";
+        }
+
+        static void ShowUpdate(Version found)
+        {
             newVersion = found;
             model.UpdateDetail = found.ToString();
             model.Update = UpdateState.Ready;

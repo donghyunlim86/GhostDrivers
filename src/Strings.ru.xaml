@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">Удалено</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">Удаление «{0}» не завершено.{1}&#10;&#10;Выполнить принудительную очистку?&#10;· Удалить папку приложения и программу удаления&#10;· Убрать его из списка установленных приложений&#10;· Удалить установленные им пакеты драйверов&#10;&#10;Это действие нельзя отменить.</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">Готово — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">{0} устройство удалено|{0} устройства удалено|{0} устройств удалено</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">{0} приложение удалено|{0} приложения удалено|{0} приложений удалено</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">{0} драйвер удален|{0} драйвера удалено|{0} драйверов удалено</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">Открыть папку</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Подайте на кофе</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">Идей для программ — море, а Claude каждый месяц просит за аренду</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Ваша поддержка помогает развивать приложение</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">Чашка кофе приближает следующее обновление</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">Угостить кофе</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">В другой раз</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">Дай вам бог здоровья!</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">Благодаря вам появится новая программа</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">Помогло?</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">Спасибо</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">Благодаря вам приложение развивается дальше</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Закрыть</sys:String>
 
   <!-- Update -->
@@ -266,6 +267,9 @@
   <sys:String x:Key="Downloading" xml:space="preserve">Загрузка</sys:String>
   <sys:String x:Key="Updated" xml:space="preserve">Обновлено</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">Повторить</sys:String>
-  <sys:String x:Key="CheckUpdates" xml:space="preserve">Проверять наличие обновлений</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">Проверить наличие обновлений</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">Автоматически</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">Установлена последняя версия</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">Не удалось проверить</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Загруженный файл не подлинный и не был установлен</sys:String>
 </ResourceDictionary>

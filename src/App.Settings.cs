@@ -215,6 +215,9 @@ namespace GhostDrivers
                         break;
                     case "scanonstart": model.ScanOnStart = flag; break;
                     case "checkupdates": model.CheckUpdates = flag; break;
+                    case "coffeeshown":
+                        DateTime.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out coffeeShown);
+                        break;
                     case "oldmonths":
                         int months;
                         if (int.TryParse(value, out months) && OldChoices.Contains(months)) model.OldMonths = months;

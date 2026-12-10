@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">Deleted</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">Uninstalling '{0}' didn't finish.{1}&#10;&#10;Force a cleanup?&#10;· Delete this app's folder and uninstaller&#10;· Remove it from the installed apps list&#10;· Delete the driver packages it installed&#10;&#10;This can't be undone.</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">Done — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">{0} device removed|{0} devices removed</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">{0} app removed|{0} apps removed</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">{0} driver deleted|{0} drivers deleted</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">Open folder</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Spare a coffee?</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">So many tools to build, and Claude’s rent is due every month</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">Your support keeps this app going</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">A cup of coffee helps me make the next update</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">Buy me a coffee</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">Maybe later</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">Bless you, kind human</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">The next tool is on its way, thanks to you</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">Did it help?</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">Thank you</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">You help keep Ghost Drivers going</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Close</sys:String>
 
   <!-- Update -->
@@ -267,5 +268,8 @@
   <sys:String x:Key="Updated" xml:space="preserve">Updated</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">Try again</sys:String>
   <sys:String x:Key="CheckUpdates" xml:space="preserve">Check for updates</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">Automatic</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">You’re up to date</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">Couldn’t check for updates</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">The download isn’t genuine, so it wasn’t installed</sys:String>
 </ResourceDictionary>

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" width="800" alt="Three little ghosts: one drives, one begs for coffee, one is happy with its coffee"></p>
+<p align="center"><img src="docs/banner.png" width="800" alt="Three little ghosts: one drives, one is low on coffee, one is happy with a full cup"></p>
 
 # Ghost Drivers
 
@@ -79,7 +79,7 @@ After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 
 Ghost Drivers is free. If it helped you and you feel like buying me a coffee, the ghost and I will be very thankful.
 
-<a href="https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true"><img src="docs/coffee.png" width="800" alt="Spare a coffee? Support me on Ko-fi"></a>
+<a href="https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true"><img src="docs/coffee.png" width="800" alt="Your coffee keeps this app going. Support me on Ko-fi"></a>
 
 ## Credits
 

@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">삭제됨</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">'{0}' 앱 제거가 끝나지 않았습니다.{1}&#10;&#10;강제로 정리할까요?&#10;· 이 앱의 폴더와 제거 프로그램 파일 삭제&#10;· 설치된 앱 목록에서 삭제&#10;· 이 앱이 설치한 드라이버 패키지 삭제&#10;&#10;되돌릴 수 없습니다.</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">완료 — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}했습니다</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">장치 {0}개 제거</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">앱 {0}개 제거</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">드라이버 {0}개 삭제</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">폴더 열기</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">한 푼 줍쇼</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">만들고 싶은 툴은 산더미, 클로드 월세는 다달이</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">당신의 후원이 이 앱을 유지합니다</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">커피 한 잔이 다음 업데이트로 이어집니다</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">커피 사주기</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">다음에</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">복 받으실 겁니다</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">덕분에 다음 툴도 만듭니다</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">도움이 됐다면</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">고맙습니다</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">덕분에 앱을 계속 만들 수 있습니다</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">닫기</sys:String>
 
   <!-- Update -->
@@ -267,5 +268,8 @@
   <sys:String x:Key="Updated" xml:space="preserve">업데이트됨</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">다시 시도</sys:String>
   <sys:String x:Key="CheckUpdates" xml:space="preserve">새 버전 확인</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">자동 확인</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">최신 버전입니다</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">확인하지 못했습니다</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">받은 파일이 진짜가 아니어서 설치하지 않았습니다</sys:String>
 </ResourceDictionary>

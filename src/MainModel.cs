@@ -25,6 +25,7 @@ namespace GhostDrivers
         bool inStartMenu;
         bool checkUpdates = true;
         UpdateState update;
+        string checkNote;
         string updateDetail;
         string updateError;
         int updatePercent;
@@ -161,14 +162,14 @@ namespace GhostDrivers
         public bool HasScanned
         {
             get { return hasScanned; }
-            set { Set(ref hasScanned, value, "HasScanned", "IntroVisibility", "ScanVisibility", "HomeVisibility", "HomeButtonsVisibility", "CountsVisibility", "HomeFreeVisibility"); }
+            set { Set(ref hasScanned, value, "HasScanned", "IntroVisibility", "ScanVisibility", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
         }
 
         bool isScanning;
         public bool IsScanning
         {
             get { return isScanning; }
-            set { Set(ref isScanning, value, "IsScanning", "ScanVisibility", "HomeVisibility", "HomeButtonsVisibility", "CountsVisibility", "HomeFreeVisibility"); }
+            set { Set(ref isScanning, value, "IsScanning", "ScanVisibility", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
         }
 
         string scanError;
@@ -189,18 +190,6 @@ namespace GhostDrivers
 
         // ── 커피 한 잔 ───────────────────────────────────
 
-        // 홈의 유령: 정리가 끝나면 컵을 내밀고, '커피 사주기'를 누르면 고마워함
-        GhostMood homeMood;
-        public GhostMood HomeMood
-        {
-            get { return homeMood; }
-            set
-            {
-                Set(ref homeMood, value, "HomeMood", "HomeTitle", "HomeNote", "CoffeeLaterText", "HomeButtonsVisibility",
-                    "CoffeeVisibility", "CoffeeButtonVisibility", "HomeFreeVisibility");
-            }
-        }
-
         // 설정 맨 아래의 유령: 늘 컵을 내밀고 있음
         GhostMood aboutMood = GhostMood.Begging;
         public GhostMood AboutMood
@@ -209,14 +198,8 @@ namespace GhostDrivers
             set { Set(ref aboutMood, value, "AboutMood", "AboutTitle", "AboutNote"); }
         }
 
-        public string HomeTitle { get { return homeMood == GhostMood.Driving ? Loc.T("StartTitle") : CoffeeTitle(homeMood); } }
-        public string HomeNote { get { return CoffeeNote(homeMood); } }
         public string AboutTitle { get { return CoffeeTitle(aboutMood); } }
         public string AboutNote { get { return CoffeeNote(aboutMood); } }
-        public string CoffeeLaterText { get { return Loc.T(homeMood == GhostMood.Thankful ? "Close" : "CoffeeLater"); } }
-        public Visibility CoffeeVisibility { get { return homeMood == GhostMood.Driving ? Visibility.Collapsed : Visibility.Visible; } }
-        public Visibility CoffeeButtonVisibility { get { return homeMood == GhostMood.Begging ? Visibility.Visible : Visibility.Collapsed; } }
-        public Visibility HomeButtonsVisibility { get { return homeMood == GhostMood.Driving ? HomeVisibility : Visibility.Collapsed; } }
 
         static string CoffeeTitle(GhostMood mood) { return Loc.T(mood == GhostMood.Thankful ? "ThanksTitle" : "CoffeeTitle"); }
         static string CoffeeNote(GhostMood mood) { return Loc.T(mood == GhostMood.Thankful ? "ThanksNote" : "CoffeeNote"); }
@@ -234,7 +217,18 @@ namespace GhostDrivers
 
         public string AppVersion
         {
-            get { return Loc.T("Version", typeof(MainModel).Assembly.GetName().Version.ToString(3)); }
+            get
+            {
+                string version = Loc.T("Version", typeof(MainModel).Assembly.GetName().Version.ToString(3));
+                return checkNote == null ? version : version + " · " + Loc.T(checkNote);
+            }
+        }
+
+        // '새 버전 확인'의 결과 문구 이름
+        public string CheckNote
+        {
+            get { return checkNote; }
+            set { Set(ref checkNote, value, "CheckNote", "AppVersion"); }
         }
 
         // ── 설정 ─────────────────────────────────────────
@@ -377,7 +371,7 @@ namespace GhostDrivers
                 return size == null ? null : Loc.T("HomeFree", size);
             }
         }
-        public Visibility HomeFreeVisibility { get { return HomeFreeText == null || homeMood != GhostMood.Driving ? Visibility.Collapsed : CountsVisibility; } }
+        public Visibility HomeFreeVisibility { get { return HomeFreeText == null ? Visibility.Collapsed : CountsVisibility; } }
 
         public string RenumberEmptyText
         {

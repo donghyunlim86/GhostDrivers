@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">已刪除</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">「{0}」的解除安裝未完成。{1}&#10;&#10;要強制清除嗎？&#10;· 刪除此應用程式的資料夾和解除安裝程式&#10;· 從已安裝的應用程式清單中移除&#10;· 刪除它安裝的驅動程式套件&#10;&#10;此動作無法復原。</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">完成 — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">已移除 {0} 個裝置</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">已移除 {0} 個應用程式</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">已刪除 {0} 個驅動程式</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">開啟資料夾</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">行行好吧</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">想做的工具一大堆，Claude 的房租月月來</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">您的支持讓這個應用程式持續更新</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">一杯咖啡，就能支持下一次更新</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">請我喝杯咖啡</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">下次再說</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">好心有好報</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">多虧有您，下一個工具有著落了</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">覺得有用？</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">謝謝您</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">有了您的支持，應用程式會繼續更新</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">關閉</sys:String>
 
   <!-- Update -->
@@ -267,5 +268,8 @@
   <sys:String x:Key="Updated" xml:space="preserve">已更新</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">重試</sys:String>
   <sys:String x:Key="CheckUpdates" xml:space="preserve">檢查更新</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">自動檢查</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">已是最新版本</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">無法檢查更新</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">下載的檔案不是官方版本，因此未安裝</sys:String>
 </ResourceDictionary>

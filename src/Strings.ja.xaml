@@ -83,6 +83,7 @@
   <sys:String x:Key="StatusDeleted" xml:space="preserve">削除済み</sys:String>
   <sys:String x:Key="ForceCleanQuestion" xml:space="preserve">「{0}」のアンインストールが完了しませんでした{1}。&#10;&#10;強制的にクリーンアップしますか?&#10;· このアプリのフォルダーとアンインストーラーを削除&#10;· インストールされているアプリの一覧から削除&#10;· このアプリがインストールしたドライバー パッケージを削除&#10;&#10;この操作は元に戻せません。</sys:String>
   <sys:String x:Key="Done" xml:space="preserve">完了 — {0}</sys:String>
+  <sys:String x:Key="ResultTitle" xml:space="preserve">{0}しました</sys:String>
   <sys:String x:Key="DoneDevices" xml:space="preserve">デバイス {0} 個を削除</sys:String>
   <sys:String x:Key="DoneApps" xml:space="preserve">アプリ {0} 個をアンインストール</sys:String>
   <sys:String x:Key="DoneDrivers" xml:space="preserve">ドライバー {0} 個を削除</sys:String>
@@ -253,12 +254,12 @@
   <sys:String x:Key="OpenFolder" xml:space="preserve">フォルダーを開く</sys:String>
 
   <!-- Coffee -->
-  <sys:String x:Key="CoffeeTitle" xml:space="preserve">どうかお恵みを</sys:String>
-  <sys:String x:Key="CoffeeNote" xml:space="preserve">作りたいツールは山ほど、Claude の家賃は毎月</sys:String>
+  <sys:String x:Key="CoffeeTitle" xml:space="preserve">あなたの支援がこのアプリを支えています</sys:String>
+  <sys:String x:Key="CoffeeNote" xml:space="preserve">コーヒー 1 杯が次の更新につながります</sys:String>
   <sys:String x:Key="CoffeeButton" xml:space="preserve">コーヒーをおごる</sys:String>
-  <sys:String x:Key="CoffeeLater" xml:space="preserve">また今度</sys:String>
-  <sys:String x:Key="ThanksTitle" xml:space="preserve">ご恩は忘れません</sys:String>
-  <sys:String x:Key="ThanksNote" xml:space="preserve">おかげで次のツールも作れます</sys:String>
+  <sys:String x:Key="CoffeeAsk" xml:space="preserve">お役に立てたら</sys:String>
+  <sys:String x:Key="ThanksTitle" xml:space="preserve">ありがとうございます</sys:String>
+  <sys:String x:Key="ThanksNote" xml:space="preserve">おかげでこのアプリを続けられます</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">閉じる</sys:String>
 
   <!-- Update -->
@@ -267,5 +268,8 @@
   <sys:String x:Key="Updated" xml:space="preserve">更新済み</sys:String>
   <sys:String x:Key="TryAgain" xml:space="preserve">再試行</sys:String>
   <sys:String x:Key="CheckUpdates" xml:space="preserve">更新プログラムの確認</sys:String>
+  <sys:String x:Key="CheckAuto" xml:space="preserve">自動確認</sys:String>
+  <sys:String x:Key="UpToDate" xml:space="preserve">最新の状態です</sys:String>
+  <sys:String x:Key="CheckFailed" xml:space="preserve">確認できませんでした</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">ダウンロードしたファイルが本物ではないため、インストールしませんでした</sys:String>
 </ResourceDictionary>
