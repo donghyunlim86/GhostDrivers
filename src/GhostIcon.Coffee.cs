@@ -77,8 +77,8 @@ namespace GhostDrivers
             inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 145), 25, 7), new SolidColorBrush(Rgb(0xD96B1B36))));
             if (Mood == GhostMood.Begging) return inside;
             inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 144), 24, 6.2), new SolidColorBrush(Rgb(0xFF7A4A35))));
-            Path steam = Line("M127,147 q-6,-6 0,-11.5 t0,-11.5 t0,-10 M145,147 q-6,-6 0,-11.5 t0,-11.5 t0,-10", Colors.White, 4.5);
-            steam.Opacity = 0.85;
+            Path steam = Line("M122,146 q-4.5,-4 0,-8 t0,-8 t0,-8 M136,147 q-4.5,-5.25 0,-10.5 t0,-10.5 t0,-10.5 M150,146 q-4.5,-4 0,-8 t0,-8 t0,-8", Colors.White, 3);
+            steam.Stroke = Linear(0, 0, 0, 1, Stop(0x33FFFFFF, 0), Stop(0xE6FFFFFF, 0.6), Stop(0xE6FFFFFF, 1));   // 위로 갈수록 옅어짐
             inside.Children.Add(steam);
             return inside;
         }

@@ -7,7 +7,8 @@ namespace GhostDrivers
 {
     static partial class App
     {
-        const string CoffeeLink = "https://ko-fi.com/donghyunlim86";
+        // 뒤의 옵션: 프로필과 글은 빼고 후원 창만 보이게
+        const string CoffeeLink = "https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true";
         static bool begged;   // 귀찮지 않게 앱을 켤 때마다 한 번만
 
         static void WireCoffee()
@@ -32,7 +33,7 @@ namespace GhostDrivers
         // 앱은 관리자 권한이라, 브라우저까지 관리자로 켜지지 않게 탐색기에 맡김
         static bool OpenCoffeePage()
         {
-            try { Process.Start("explorer.exe", CoffeeLink); }
+            try { Process.Start("explorer.exe", "\"" + CoffeeLink + "\""); }
             catch (Exception) { return false; }
             model.AboutMood = GhostMood.Thankful;
             return true;

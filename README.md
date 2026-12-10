@@ -77,7 +77,7 @@ After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 
 Ghost Drivers is free. If it saved you an evening of right-clicking, a coffee keeps the next update coming.
 
-<a href="https://ko-fi.com/donghyunlim86"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+<a href="https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
 
 ## Credits
 
