@@ -8,6 +8,13 @@ New-Item -ItemType Directory -Force $folder | Out-Null
 & "$PSScriptRoot\compile.ps1" -Out "$folder\preview.exe" -Extra "/target:winexe", "/define:PREVIEW"
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
+# GitHub's computer has huge program folders, and searching them takes minutes
+if ($env:CI) {
+    $small = Join-Path ([IO.Path]::GetTempPath()) "GhostDriversPrograms"
+    New-Item -ItemType Directory -Force "$small/Vendor/App" | Out-Null
+    "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" | ForEach-Object { Set-Item "Env:$_" $small }
+}
+
 $modes = "start", "scanning", "home", "devices", "apps", "drivers", "renumber", "traces", "settings", "excludes", "confirm", "confirm-traces"
 $failed = 0
 function Capture([string]$language, [string]$mode, [string]$theme) {
