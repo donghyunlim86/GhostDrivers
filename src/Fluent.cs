@@ -22,6 +22,9 @@ namespace GhostDrivers
         static Window window;
         static ResourceDictionary currentTheme;
 
+        // 설정 › 앱 테마: "" (Windows 설정을 따름), "light", "dark"
+        public static string Choice = "";
+
         public static bool IsDark { get; private set; }
         public static bool MicaEnabled { get; private set; }
 
@@ -78,7 +81,7 @@ namespace GhostDrivers
 
         public static void ApplyTheme()
         {
-            IsDark = ReadAppsUseDark();
+            IsDark = Choice == "" ? ReadAppsUseDark() : Choice == "dark";
             ResourceDictionary theme = LoadTheme(IsDark);
 
             IntPtr hwnd = new WindowInteropHelper(window).Handle;

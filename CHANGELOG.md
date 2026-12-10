@@ -12,6 +12,8 @@
 - Devices show when they were last connected. **Select older than 1 year** picks the ones you've likely stopped using
 - Driver packages show their size, and Home shows how much space you can free
 - Settings: **Back up drivers first** saves each driver to the `DriverBackup` folder next to the app before deleting it. **Restore** puts it back
+- More settings: **App theme** (automatic, light or dark), **Scan when the app starts**, what counts as an old device, which devices **Select all** skips, and a button that opens the app's folder. Language and theme can go back to automatic, which follows Windows
+- Fixed the switches in Settings going back to their defaults when the app restarts
 - **Save report** on Home saves what was found as a text file, without your PC name or device IDs
 - Command line: `/report` and `/remove` (see the README)
 - Each tab says what it's for under its title

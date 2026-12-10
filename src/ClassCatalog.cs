@@ -50,6 +50,8 @@ namespace GhostDrivers
             { "SmartCardReader",        "" },
         };
 
+        public static IEnumerable<string> Classes { get { return glyphs.Keys; } }
+
         // ── 조회 ─────────────────────────────────────────
 
         // 이름은 언어 파일의 "Class.<클래스>" 항목. 없으면 Windows 클래스 이름 그대로.

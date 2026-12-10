@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">Сканировать снова</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">Выбрать все</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Снять выделение</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Исключения из GhostDrivers.ini (например, устройства Bluetooth) пропускаются.</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Пропускает устройства, исключённые в параметрах, например Bluetooth.</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Устройства, которые использовались раньше, но сейчас не подключены. Диспетчер устройств их скрывает. Если снова подключить устройство, Windows настроит его заново.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">Приложения, установившие драйверы, которые больше не используются. Приложения, нужные подключенным устройствам, не показаны.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">Драйверы, которые не использует ни одно подключенное устройство. Встроенные драйверы Windows не показаны.</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Установленные приложения</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">Выбрать старше года</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">Последнее подключение больше года назад</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">Выбрать старше: {0}</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Не подключались дольше: {0}</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">Сегодня</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">{0} день назад|{0} дня назад|{0} дней назад</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">{0} месяц назад|{0} месяца назад|{0} месяцев назад</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">Удаляет фильтры после резервного копирования: {0}.</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">Перезагрузите компьютер, чтобы завершить.</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">Удаление следов…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">Автоматически (как в Windows)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">Тема приложения</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">Светлая</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">Тёмная</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">Проверять при запуске</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">Какие устройства считать старыми</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">Для кнопки выбора на вкладке «Устройства»</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} месяц|{0} месяца|{0} месяцев</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} год|{0} года|{0} лет</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">Не выбирать кнопкой «Выбрать все»</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">Нет</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">А также устройства с этими словами в имени (через запятую)</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">Изменить</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">Сохранить</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">Открыть папку</sys:String>
 </ResourceDictionary>

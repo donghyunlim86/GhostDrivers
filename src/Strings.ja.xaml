@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">再スキャン</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">すべて選択</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">選択を解除</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">GhostDrivers.ini の除外項目 (Bluetooth デバイスなど) は選択されません。</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">設定で除外したデバイス (Bluetooth など) は選択されません。</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">以前使っていて、現在は接続されていないデバイスです。デバイス マネージャーでは非表示になっています。もう一度接続すると、Windows が再びセットアップします。</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">使われていないドライバーをインストールしたアプリです。接続中のデバイスに必要なアプリは表示されません。</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">接続中のどのデバイスも使用していないドライバーです。Windows に組み込まれているドライバーは表示されません。</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">インストールされているアプリ</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">1年以上前を選択</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">最後の接続から 1 年以上経ったデバイス</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">{0}以上前を選択</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">最後の接続から {0}以上経ったデバイス</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">今日</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">{0} 日前</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">{0} か月前</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">フィルター {0} 個をバックアップしてから削除します。</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">PC を再起動すると適用されます。</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">痕跡を整理しています…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">自動 (Windows の設定)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">アプリのテーマ</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">ライト</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">ダーク</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">起動時にスキャンする</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">古いデバイスの基準</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">[デバイス] タブの選択ボタンで使います</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} か月</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} 年</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">[すべて選択] から除外するデバイス</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">なし</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">名前に次の語を含むデバイスも除外 (コンマ区切り)</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">編集</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">保存</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">フォルダーを開く</sys:String>
 </ResourceDictionary>

@@ -57,6 +57,7 @@ namespace GhostDrivers
             };
 
             LoadConfig();
+            if (!Loc.IsKnown(language)) language = null;
             Loc.Use(language ?? Loc.FromWindows(), null);
 
             // 명령이 있으면 창 없이 실행
@@ -87,6 +88,8 @@ namespace GhostDrivers
             if (args.Length >= 2 && args[0] == "--preview")
                 return Preview.Run(app, window, model, args, excludeClass, excludeName);
 #endif
+            SaveSettingsOnChange();
+            if (model.ScanOnStart) window.ContentRendered += async (s, e) => await Rescan();
             return app.Run(window);
         }
 
@@ -123,6 +126,15 @@ namespace GhostDrivers
                     case "log": model.WriteLog = flag; break;
                     case "backup": model.Backup = flag; break;
                     case "language": if (value.Length > 0) language = value; break;
+                    case "theme":
+                        value = value.ToLowerInvariant();
+                        if (value == "light" || value == "dark") Fluent.Choice = value;
+                        break;
+                    case "scanonstart": model.ScanOnStart = flag; break;
+                    case "oldmonths":
+                        int months;
+                        if (int.TryParse(value, out months) && OldChoices.Contains(months)) model.OldMonths = months;
+                        break;
                 }
             }
         }
@@ -152,7 +164,7 @@ namespace GhostDrivers
             }
             catch
             {
-                // 저장할 수 없는 폴더(예: 읽기 전용)여도 언어는 이번 실행 동안 바뀐 상태로 둠
+                // 저장할 수 없는 폴더(예: 읽기 전용)여도 이번 실행 동안은 바뀐 상태로 둠
             }
         }
 
@@ -216,35 +228,150 @@ namespace GhostDrivers
             };
 
             WatchDevices();
-            WireLanguageBox();
+            WireSettings();
             FillExamples();
             window.SizeChanged += (s, e) => FitExamples();
 
             ShowPage(HomePage);
         }
 
-        // 설정 › 언어: 목록을 채우고, 고르면 바로 바꾼 뒤 ini 에 저장
-        static void WireLanguageBox()
-        {
-            ComboBox box = Find<ComboBox>("LanguageBox");
-            foreach (string[] entry in Loc.Languages)
-            {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = entry[1];
-                item.Tag = entry[0];
-                box.Items.Add(item);
-                if (entry[0] == Loc.Language) box.SelectedItem = item;
-            }
+        // ── 설정 화면 ────────────────────────────────────
 
-            box.SelectionChanged += (s, e) =>
+        static readonly int[] OldChoices = { 6, 12, 24 };
+        static bool fillingSettings;   // 목록을 채우는 동안은 고른 것으로 치지 않음
+
+        static void WireSettings()
+        {
+            FillSettings();
+
+            OnChosen("LanguageBox", code =>
             {
-                ComboBoxItem chosen = box.SelectedItem as ComboBoxItem;
-                if (chosen == null || (string)chosen.Tag == Loc.Language) return;
-                Loc.Use((string)chosen.Tag, window);
+                language = code == "" ? null : code;
+                SaveConfigValue("Language", code);
+                string target = language ?? Loc.FromWindows();
+                if (target == Loc.Language) return;
+                Loc.Use(target, window);
                 model.RefreshTexts();
                 FillExamples();
-                SaveConfigValue("Language", Loc.Language);
+                FillSettings();
+            });
+            OnChosen("ThemeBox", choice =>
+            {
+                Fluent.Choice = choice;
+                SaveConfigValue("Theme", choice);
+                Fluent.ApplyTheme();
+            });
+            OnChosen("OldBox", months => model.OldMonths = int.Parse(months));
+
+            Find<Button>("OpenFolderButton").Click += (s, e) =>
+                Process.Start("explorer.exe", "\"" + AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\') + "\"");
+            Find<Button>("ExcludeButton").Click += (s, e) => EditExcludes();
+            Find<Button>("ExcludeCancel").Click += (s, e) => Find<FrameworkElement>("ExcludeOverlay").Visibility = Visibility.Collapsed;
+            Find<Button>("ExcludeSave").Click += (s, e) => SaveExcludes();
+        }
+
+        // 고르는 목록과 제외 목록 요약을 채움 (언어가 바뀌면 다시)
+        static void FillSettings()
+        {
+            fillingSettings = true;
+            string automatic = Loc.T("Automatic");
+            FillBox("LanguageBox", new[] { new[] { "", automatic } }.Concat(Loc.Languages), language ?? "");
+            FillBox("ThemeBox", new[] { new[] { "", automatic }, new[] { "light", Loc.T("ThemeLight") }, new[] { "dark", Loc.T("ThemeDark") } }, Fluent.Choice);
+            FillBox("OldBox", OldChoices.Select(m => new[] { m.ToString(), MainModel.PeriodText(m) }), model.OldMonths.ToString());
+            fillingSettings = false;
+            ShowExcludes();
+        }
+
+        static void FillBox(string name, IEnumerable<string[]> entries, string chosen)
+        {
+            ComboBox box = Find<ComboBox>(name);
+            int index = 0, selected = 0;
+            foreach (string[] entry in entries)
+            {
+                if (index == box.Items.Count) box.Items.Add(new ComboBoxItem());
+                ComboBoxItem item = (ComboBoxItem)box.Items[index];
+                item.Tag = entry[0];
+                item.Content = entry[1];
+                if (entry[0] == chosen) selected = index;
+                index++;
+            }
+            box.SelectedIndex = -1;   // 바뀐 글자가 닫힌 상자에도 보이게 다시 고름
+            box.SelectedIndex = selected;
+        }
+
+        static void OnChosen(string name, Action<string> apply)
+        {
+            ComboBox box = Find<ComboBox>(name);
+            box.SelectionChanged += (s, e) =>
+            {
+                ComboBoxItem item = box.SelectedItem as ComboBoxItem;
+                if (!fillingSettings && item != null) apply((string)item.Tag);
             };
+        }
+
+        // 설정을 바꾸면 바로 ini 에 저장
+        static void SaveSettingsOnChange()
+        {
+            model.PropertyChanged += (s, e) =>
+            {
+                switch (e.PropertyName)
+                {
+                    case "RestorePoint": SaveConfigValue("RestorePoint", Flag(model.RestorePoint)); break;
+                    case "Backup": SaveConfigValue("Backup", Flag(model.Backup)); break;
+                    case "WriteLog": SaveConfigValue("Log", Flag(model.WriteLog)); break;
+                    case "ScanOnStart": SaveConfigValue("ScanOnStart", Flag(model.ScanOnStart)); break;
+                    case "OldMonths": SaveConfigValue("OldMonths", model.OldMonths.ToString()); break;
+                }
+            };
+        }
+
+        static string Flag(bool value)
+        {
+            return value ? "true" : "false";
+        }
+
+        // ── 모두 선택에서 뺄 장치 ────────────────────────
+
+        static void ShowExcludes()
+        {
+            IEnumerable<string> names = excludeClass.Select(ClassCatalog.DisplayName).Concat(excludeName);
+            Find<TextBlock>("ExcludedText").Text = names.Any() ? string.Join(", ", names) : Loc.T("ExcludedNone");
+        }
+
+        // Preview 가 리플렉션으로 이 이름을 찾으므로 이름·static·private 을 유지할 것
+        static void EditExcludes()
+        {
+            Panel list = Find<Panel>("ExcludeList");
+            list.Children.Clear();
+            IEnumerable<string> classes = ClassCatalog.Classes.Concat(model.Groups.Select(g => g.ClassName)).Concat(excludeClass)
+                .Where(c => !string.IsNullOrEmpty(c)).Distinct(StringComparer.OrdinalIgnoreCase);
+            foreach (string name in classes.OrderBy(ClassCatalog.DisplayName, StringComparer.CurrentCultureIgnoreCase))
+            {
+                CheckBox check = new CheckBox();
+                check.Style = (Style)window.FindResource("FluentCheckBox");
+                check.Content = ClassCatalog.DisplayName(name);
+                check.Tag = name;
+                check.Margin = new Thickness(0, 0, 0, 10);
+                check.Padding = new Thickness(10, 0, 0, 0);
+                check.IsChecked = excludeClass.Contains(name, StringComparer.OrdinalIgnoreCase);
+                list.Children.Add(check);
+            }
+            Find<TextBox>("ExcludeNames").Text = string.Join(", ", excludeName);
+            Find<ScrollViewer>("ExcludeScroll").ScrollToTop();
+            Find<FrameworkElement>("ExcludeOverlay").Visibility = Visibility.Visible;
+        }
+
+        static void SaveExcludes()
+        {
+            excludeClass.Clear();
+            excludeClass.AddRange(Find<Panel>("ExcludeList").Children.OfType<CheckBox>().Where(c => c.IsChecked == true).Select(c => (string)c.Tag));
+            excludeName.Clear();
+            excludeName.AddRange(Find<TextBox>("ExcludeNames").Text.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0));
+            SaveConfigValue("ExcludeClass", string.Join(",", excludeClass));
+            SaveConfigValue("ExcludeName", string.Join(",", excludeName));
+            model.ApplyExcludes(excludeClass, excludeName);
+            ShowExcludes();
+            Find<FrameworkElement>("ExcludeOverlay").Visibility = Visibility.Collapsed;
         }
 
         // 각 탭 오른쪽 위의 Windows 화면 예시 (언어가 바뀌면 다시 그림)
@@ -1113,6 +1240,11 @@ namespace GhostDrivers
             {
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
                 model.RestorePoint = true;
+            }
+            if (mode == "excludes")
+            {
+                ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
+                typeof(App).GetMethod("EditExcludes", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             }
             if (mode == "confirm")
             {

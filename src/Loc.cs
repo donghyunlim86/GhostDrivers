@@ -92,7 +92,7 @@ namespace GhostDrivers
         // 탭 설명에만 적용 (모든 글자에 넣으면 검색·복사에 섞임)
         static void KeepKoreanWords(ResourceDictionary dictionary)
         {
-            foreach (string key in new[] { "DevicesInfo", "AppsInfo", "DriversInfo", "RenumberInfo" })
+            foreach (string key in new[] { "DevicesInfo", "AppsInfo", "DriversInfo", "RenumberInfo", "TracesInfo" })
                 dictionary[key] = Regex.Replace((string)dictionary[key], @"(?<=[가-힣])(?=\S)", "⁠");
         }
 

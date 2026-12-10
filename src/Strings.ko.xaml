@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">다시 검사</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">모두 선택</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">모두 해제</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">GhostDrivers.ini 의 제외 목록(예: 블루투스)은 건너뜁니다.</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">설정에서 빼 둔 장치(예: 블루투스)는 건너뜁니다.</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">예전에 쓰다가 지금은 연결돼 있지 않은 장치입니다. 장치 관리자에 흐리게 숨어 있습니다. 지운 뒤 다시 연결하면 Windows가 새로 인식합니다.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">쓰지 않는 드라이버를 설치한 앱입니다. 지금 연결된 장치에 필요한 앱은 나오지 않습니다.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">지금 연결된 어떤 장치도 쓰지 않는 드라이버입니다. Windows 기본 드라이버는 나오지 않습니다.</sys:String>
@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">시스템 복원으로 되돌릴 수 있습니다</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">제거를 시작할 때 1분 정도 더 걸립니다.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">제거 내역 로그 남기기</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">실행 파일과 같은 폴더에 저장됩니다</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">앱이 있는 폴더에 저장됩니다</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">파일 이름: GhostDrivers_날짜_시간.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">정보</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">버전 {0}</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">설치된 앱</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">1년 넘은 것 선택</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">마지막 연결이 1년 넘은 장치</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">{0} 넘은 것 선택</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">마지막 연결이 {0} 넘은 장치</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">오늘 연결</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">{0}일 전 연결</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">{0}개월 전 연결</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">필터 {0}개를 백업한 뒤 삭제합니다.</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">PC를 다시 시작하면 적용됩니다.</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">흔적 정리 중…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">자동 (Windows 설정)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">앱 테마</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">라이트</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">다크</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">시작할 때 바로 검사</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">오래된 장치 기준</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">장치 탭의 오래된 것 선택에 쓰입니다</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0}개월</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0}년</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">모두 선택에서 뺄 장치</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">없음</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">이름에 이 말이 들어간 장치도 뺌 (쉼표로 구분)</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">편집</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">저장</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">폴더 열기</sys:String>
 </ResourceDictionary>

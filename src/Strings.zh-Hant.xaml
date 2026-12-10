@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">重新掃描</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">全選</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">清除選取</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">會略過 GhostDrivers.ini 中的排除項目，例如藍牙裝置。</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">會略過設定中排除的裝置，例如藍牙裝置。</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">以前用過但目前未連接的裝置。裝置管理員會將其隱藏。若再次連接，Windows 會重新設定它。</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">安裝了不再使用之驅動程式的應用程式。不會列出已連接裝置需要的應用程式。</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">沒有任何已連接裝置使用的驅動程式。Windows 內建的驅動程式不會列出。</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">已安裝的應用程式</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">選取超過 1 年的</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">上次連線超過一年的裝置</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">選取超過 {0} 的</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">上次連線超過 {0} 的裝置</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">今天</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">{0} 天前</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">{0} 個月前</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">將備份並刪除 {0} 個篩選器。</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">重新啟動電腦後生效。</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">正在整理痕跡…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">自動（Windows 設定）</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">應用程式主題</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">淺色</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">深色</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">啟動時立即掃描</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">舊裝置的標準</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">用於「裝置」索引標籤的選取按鈕</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} 個月</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} 年</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">「全選」時排除的裝置</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">無</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">同時排除名稱包含下列文字的裝置（以逗號分隔）</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">編輯</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">儲存</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">開啟資料夾</sys:String>
 </ResourceDictionary>

@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">Erneut scannen</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">Alle auswählen</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Auswahl aufheben</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Überspringt die Ausnahmen in GhostDrivers.ini, z. B. Bluetooth-Geräte.</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Überspringt die in den Einstellungen ausgenommenen Geräte, z. B. Bluetooth-Geräte.</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Früher verwendete Geräte, die gerade nicht angeschlossen sind. Der Geräte-Manager blendet sie aus. Wenn Sie ein Gerät wieder anschließen, richtet Windows es neu ein.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">Apps, die nicht mehr verwendete Treiber installiert haben. Apps, die angeschlossene Geräte benötigen, werden nicht aufgeführt.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">Treiber, die kein angeschlossenes Gerät verwendet. In Windows integrierte Treiber werden nicht aufgeführt.</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Installierte Apps</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">Älter als 1 Jahr auswählen</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">Vor mehr als einem Jahr zuletzt verbunden</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">Älter als {0} auswählen</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Letzte Verbindung liegt mehr als {0} zurück</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">Heute</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">vor {0} Tag|vor {0} Tagen</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">vor {0} Monat|vor {0} Monaten</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">Entfernt {0} Filter nach einer Sicherung.</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">Starten Sie den PC neu, um den Vorgang abzuschließen.</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">Spuren werden bereinigt…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">Automatisch (Windows-Einstellung)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">App-Design</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">Hell</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">Dunkel</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">Beim Start der App scannen</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">Ab wann ein Gerät als alt gilt</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">Für die Auswahlschaltfläche auf der Seite „Geräte“</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} Monat|{0} Monate</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} Jahr|{0} Jahre</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">Von „Alle auswählen“ ausnehmen</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">Keine</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">Auch Geräte mit diesen Wörtern im Namen, durch Kommas getrennt</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">Bearbeiten</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">Speichern</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">Ordner öffnen</sys:String>
 </ResourceDictionary>

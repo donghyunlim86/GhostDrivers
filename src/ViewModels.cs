@@ -685,6 +685,8 @@ namespace GhostDrivers
         bool restorePoint;
         bool writeLog = true;
         bool backup;
+        bool scanOnStart;
+        int oldMonths = 12;
 
         public MainModel()
         {
@@ -860,6 +862,30 @@ namespace GhostDrivers
         }
 
         public string BackupText { get { return Loc.T(backup ? "On" : "Off"); } }
+
+        public bool ScanOnStart
+        {
+            get { return scanOnStart; }
+            set { Set(ref scanOnStart, value, "ScanOnStart", "ScanOnStartText"); }
+        }
+
+        public string ScanOnStartText { get { return Loc.T(scanOnStart ? "On" : "Off"); } }
+
+        // '오래된 것 선택'의 기준 (개월)
+        public int OldMonths
+        {
+            get { return oldMonths; }
+            set { Set(ref oldMonths, value, "OldMonths", "SelectOldText", "SelectOldTip"); }
+        }
+
+        public string SelectOldText { get { return Loc.T("SelectOld", PeriodText(oldMonths)); } }
+        public string SelectOldTip { get { return Loc.T("SelectOldTip", PeriodText(oldMonths)); } }
+
+        // 예: 6개월, 1년
+        public static string PeriodText(int months)
+        {
+            return months % 12 == 0 ? Loc.N("PeriodYears", months / 12) : Loc.N("PeriodMonths", months);
+        }
 
         // ── 개수와 안내 문구 ─────────────────────────────
 
@@ -1045,10 +1071,10 @@ namespace GhostDrivers
             OnSelectionChanged();
         }
 
-        // 마지막 연결이 1년 넘은 장치를 선택에 더함 (날짜를 모르는 장치는 빼고)
+        // 마지막 연결이 설정한 기간보다 오래된 장치를 선택에 더함 (날짜를 모르는 장치는 빼고)
         public void SelectOldDevices()
         {
-            DateTime limit = DateTime.Now.AddYears(-1);
+            DateTime limit = DateTime.Now.AddMonths(-oldMonths);
             foreach (DeviceItem device in AllDevices.Where(x => x.Matches && !x.IsExcluded && x.Source.LastSeen < limit))
                 device.SetCheckedSilently(true);
             foreach (GroupItem group in Groups)
@@ -1360,6 +1386,13 @@ namespace GhostDrivers
                 app.Drivers.AddRange(appDrivers);
                 Apps.Add(app);
             }
+        }
+
+        // 설정에서 제외 목록을 바꿨을 때
+        public void ApplyExcludes(IList<string> excludeClass, IList<string> excludeName)
+        {
+            foreach (DeviceItem device in AllDevices)
+                device.IsExcluded = IsExcluded(device.Source, excludeClass, excludeName);
         }
 
         static bool IsExcluded(GhostDevice ghost, IList<string> excludeClass, IList<string> excludeName)

@@ -775,8 +775,8 @@
                 <Button x:Name="DevSelectNone" Style="{StaticResource SubtleButton}" Margin="4,0,0,0">
                   <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8E6;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectNone}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
-                <Button x:Name="DevSelectOld" Style="{StaticResource SubtleButton}" Margin="4,0,0,0" ToolTip="{DynamicResource SelectOldTip}">
-                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE81C;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource SelectOld}" Margin="8,0,0,0"/></StackPanel>
+                <Button x:Name="DevSelectOld" Style="{StaticResource SubtleButton}" Margin="4,0,0,0" ToolTip="{Binding SelectOldTip}">
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE81C;" Style="{StaticResource Icon}"/><TextBlock Text="{Binding SelectOldText}" Margin="8,0,0,0"/></StackPanel>
                 </Button>
               </WrapPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
@@ -1206,6 +1206,51 @@
                   <ComboBox x:Name="LanguageBox" Grid.Column="2" Style="{StaticResource FluentComboBox}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 </Grid>
               </Border>
+              <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="&#xE790;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{DynamicResource Theme}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <ComboBox x:Name="ThemeBox" Grid.Column="2" Style="{StaticResource FluentComboBox}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{DynamicResource ScanOnStart}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ScanOnStart, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"
+                            Content="{Binding ScanOnStartText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                </Grid>
+              </Border>
+
+              <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
+              <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="&#xE787;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{DynamicResource OldLimit}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{DynamicResource OldLimitDesc}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <ComboBox x:Name="OldBox" Grid.Column="2" Style="{StaticResource FluentComboBox}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="&#xEA18;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
+                    <TextBlock Text="{DynamicResource Excluded}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ExcludedText" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <Button x:Name="ExcludeButton" Grid.Column="2" Content="{DynamicResource Edit}" Style="{StaticResource FluentButton}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                </Grid>
+              </Border>
 
               <TextBlock Text="{DynamicResource SectionRemoval}" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
               <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
@@ -1238,7 +1283,7 @@
               </Border>
               <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68" Margin="0,0,0,4">
                 <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <TextBlock Text="&#xE9F9;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,16,0"/>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
                     <StackPanel Orientation="Horizontal">
@@ -1247,7 +1292,8 @@
                     </StackPanel>
                     <TextBlock Text="{DynamicResource WriteLogDesc}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
                   </StackPanel>
-                  <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding WriteLog, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"
+                  <Button x:Name="OpenFolderButton" Grid.Column="2" Content="{DynamicResource OpenFolder}" Style="{StaticResource FluentButton}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <CheckBox Grid.Column="3" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding WriteLog, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"
                             Content="{Binding WriteLogText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 </Grid>
               </Border>
@@ -1466,6 +1512,46 @@
             </Grid>
           </Border>
         </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ── 모두 선택에서 뺄 장치 대화상자 ──────────── -->
+    <Grid x:Name="ExcludeOverlay" Grid.RowSpan="2" Background="{DynamicResource SmokeFillColorDefaultBrush}" Visibility="Collapsed">
+      <Border Width="460" Margin="0,24" MaxHeight="620" HorizontalAlignment="Center" VerticalAlignment="Center"
+              CornerRadius="{DynamicResource OverlayCornerRadius}" BorderThickness="1" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+              Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+        <Border.Effect><DropShadowEffect BlurRadius="64" ShadowDepth="32" Direction="270" Opacity="0.28"/></Border.Effect>
+        <DockPanel>
+          <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="24">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button x:Name="ExcludeSave" Style="{StaticResource AccentButton}" Content="{DynamicResource Save}"/>
+              <Button x:Name="ExcludeCancel" Grid.Column="2" Style="{StaticResource FluentButton}" Content="{DynamicResource Cancel}"/>
+            </Grid>
+          </Border>
+          <Border Background="{DynamicResource LayerFillColorAltBrush}" CornerRadius="8,8,0,0" Padding="24">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Excluded}" Style="{StaticResource SubtitleText}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+              <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+                <TextBlock Text="{DynamicResource ExcludedNames}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBox x:Name="ExcludeNames" Height="32" Padding="8,0" VerticalContentAlignment="Center" BorderThickness="1"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" CaretBrush="{DynamicResource TextFillColorPrimaryBrush}"
+                         Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+                  <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                      <Border CornerRadius="{DynamicResource ControlCornerRadius}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                      </Border>
+                    </ControlTemplate>
+                  </TextBox.Template>
+                </TextBox>
+              </StackPanel>
+              <ScrollViewer x:Name="ExcludeScroll" VerticalScrollBarVisibility="Auto" Margin="0,0,-16,0" Padding="0,0,16,0">
+                <StackPanel x:Name="ExcludeList"/>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+        </DockPanel>
       </Border>
     </Grid>
   </Grid>

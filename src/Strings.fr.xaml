@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">Analyser à nouveau</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">Tout sélectionner</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Effacer la sélection</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Ignore les exclusions de GhostDrivers.ini, comme les périphériques Bluetooth.</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Ignore les périphériques exclus dans les paramètres, comme ceux en Bluetooth.</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Périphériques déjà utilisés, mais non connectés actuellement. Le Gestionnaire de périphériques les masque. Si vous en rebranchez un, Windows le configure à nouveau.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">Applications qui ont installé des pilotes inutilisés. Celles dont un périphérique connecté a besoin ne sont pas listées.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">Pilotes qu’aucun périphérique connecté n’utilise. Les pilotes intégrés à Windows ne sont pas listés.</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Applications installées</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">Sélectionner plus d’un an</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">Dernière connexion il y a plus d’un an</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">Sélectionner plus de {0}</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Dernière connexion il y a plus de {0}</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">Aujourd’hui</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">il y a {0} jour|il y a {0} jours</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">il y a {0} mois</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">Supprime {0} filtre après sauvegarde.|Supprime {0} filtres après sauvegarde.</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">Redémarrez le PC pour terminer.</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">Nettoyage des traces…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">Automatique (paramètre Windows)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">Thème de l’application</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">Clair</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">Sombre</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">Analyser au démarrage</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">Ancienneté des périphériques</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">Utilisée par le bouton de sélection de l’onglet Périphériques</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} mois</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} an|{0} ans</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">Exclure de « Tout sélectionner »</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">Aucun</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">Aussi les périphériques dont le nom contient ces mots, séparés par des virgules</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">Modifier</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">Enregistrer</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">Ouvrir le dossier</sys:String>
 </ResourceDictionary>

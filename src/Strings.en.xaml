@@ -19,7 +19,7 @@
   <sys:String x:Key="Rescan" xml:space="preserve">Scan again</sys:String>
   <sys:String x:Key="SelectAll" xml:space="preserve">Select all</sys:String>
   <sys:String x:Key="SelectNone" xml:space="preserve">Clear selection</sys:String>
-  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Skips the exclusions in GhostDrivers.ini, such as Bluetooth devices.</sys:String>
+  <sys:String x:Key="SelectAllExcludedTip" xml:space="preserve">Skips the devices kept out in Settings, such as Bluetooth devices.</sys:String>
   <sys:String x:Key="DevicesInfo" xml:space="preserve">Devices you used before that aren't connected now. Device Manager keeps them hidden and greyed out. If you plug one in again, Windows sets it up again.</sys:String>
   <sys:String x:Key="AppsInfo" xml:space="preserve">Apps that installed drivers you no longer use. Apps that connected devices need aren't listed.</sys:String>
   <sys:String x:Key="DriversInfo" xml:space="preserve">Drivers that no connected device uses. Built-in Windows drivers aren't listed.</sys:String>
@@ -191,8 +191,8 @@
   <sys:String x:Key="ExInstalledApps" xml:space="preserve">Installed apps</sys:String>
 
   <!-- Dates, sizes, backup, networks, COM ports -->
-  <sys:String x:Key="SelectOld" xml:space="preserve">Select older than 1 year</sys:String>
-  <sys:String x:Key="SelectOldTip" xml:space="preserve">Last connected more than a year ago</sys:String>
+  <sys:String x:Key="SelectOld" xml:space="preserve">Select older than {0}</sys:String>
+  <sys:String x:Key="SelectOldTip" xml:space="preserve">Last connected more than {0} ago</sys:String>
   <sys:String x:Key="SeenToday" xml:space="preserve">Today</sys:String>
   <sys:String x:Key="SeenDays" xml:space="preserve">{0} day ago|{0} days ago</sys:String>
   <sys:String x:Key="SeenMonths" xml:space="preserve">{0} month ago|{0} months ago</sys:String>
@@ -233,4 +233,21 @@
   <sys:String x:Key="ConfirmFilters" xml:space="preserve">Removes {0} filter. A backup is saved first.|Removes {0} filters. A backup is saved first.</sys:String>
   <sys:String x:Key="FilterRestart" xml:space="preserve">Restart your PC to finish.</sys:String>
   <sys:String x:Key="CleaningTraces" xml:space="preserve">Cleaning up traces…</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Automatic" xml:space="preserve">Automatic (Windows setting)</sys:String>
+  <sys:String x:Key="Theme" xml:space="preserve">App theme</sys:String>
+  <sys:String x:Key="ThemeLight" xml:space="preserve">Light</sys:String>
+  <sys:String x:Key="ThemeDark" xml:space="preserve">Dark</sys:String>
+  <sys:String x:Key="ScanOnStart" xml:space="preserve">Scan when the app starts</sys:String>
+  <sys:String x:Key="OldLimit" xml:space="preserve">What counts as old</sys:String>
+  <sys:String x:Key="OldLimitDesc" xml:space="preserve">Used by the select button on the Devices tab</sys:String>
+  <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} month|{0} months</sys:String>
+  <sys:String x:Key="PeriodYears" xml:space="preserve">{0} year|{0} years</sys:String>
+  <sys:String x:Key="Excluded" xml:space="preserve">Keep out of Select all</sys:String>
+  <sys:String x:Key="ExcludedNone" xml:space="preserve">None</sys:String>
+  <sys:String x:Key="ExcludedNames" xml:space="preserve">Also devices with these words in the name, separated by commas</sys:String>
+  <sys:String x:Key="Edit" xml:space="preserve">Edit</sys:String>
+  <sys:String x:Key="Save" xml:space="preserve">Save</sys:String>
+  <sys:String x:Key="OpenFolder" xml:space="preserve">Open folder</sys:String>
 </ResourceDictionary>
