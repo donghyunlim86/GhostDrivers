@@ -1,0 +1,21 @@
+name: Removal test
+
+# Really removes devices and drivers from GitHub's throwaway computer. Started by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/tests/RemovalTest.cs", "tools/test-removal.ps1", ".github/workflows/removal.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  removal:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Remove and restore
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\test-removal.ps1
