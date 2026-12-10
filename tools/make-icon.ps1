@@ -20,6 +20,9 @@ param(
   # 그라데이션·투명도·블러 등 전체 SVG 기능이 필요할 때: Microsoft Edge 로 1024px 렌더 후 크기별 축소
   [switch]$Edge,
 
+  # 이 크기 하나만 만들기 (시작 화면용 512px 처럼 .ico 에 없는 크기)
+  [int]$Only = 0,
+
   # 이미 만든 icon-{크기}.png 들을 그대로 .ico 로 묶기 (크기별로 다른 그림을 쓸 때, tools\build-icon.ps1 이 사용)
   [string]$PackDir = ""
 )
@@ -28,6 +31,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName PresentationCore, WindowsBase
 
 $sizes = 16, 20, 24, 32, 40, 48, 64, 256
+if ($Only -gt 0) { $sizes = @($Only) }
 $invariant = [Globalization.CultureInfo]::InvariantCulture   # 소수점은 항상 "." 으로 읽기
 
 # PowerShell 은 함수를 쓰기 전에 정의해야 하므로 도우미가 먼저 오고, 실제 실행 순서는 맨 아래 '실행' 부분에 있습니다.
