@@ -8,6 +8,8 @@ using System.Windows;
 
 namespace GhostDrivers
 {
+    enum UpdateState { None, Ready, Downloading, Done, Failed }
+
     class MainModel : Observable
     {
         public List<DeviceItem> AllDevices = new List<DeviceItem>();
@@ -21,6 +23,11 @@ namespace GhostDrivers
         bool backup;
         bool scanOnStart;
         bool inStartMenu;
+        bool checkUpdates = true;
+        UpdateState update;
+        string updateDetail;
+        string updateError;
+        int updatePercent;
         int oldMonths = 12;
 
         public MainModel()
@@ -271,6 +278,65 @@ namespace GhostDrivers
         }
 
         public string InStartMenuText { get { return Loc.T(inStartMenu ? "On" : "Off"); } }
+
+        public bool CheckUpdates
+        {
+            get { return checkUpdates; }
+            set { Set(ref checkUpdates, value, "CheckUpdates", "CheckUpdatesText"); }
+        }
+
+        public string CheckUpdatesText { get { return Loc.T(checkUpdates ? "On" : "Off"); } }
+
+        // ── 업데이트 버튼 ────────────────────────────────
+
+        public UpdateState Update
+        {
+            get { return update; }
+            set { Set(ref update, value, "Update", "UpdateText", "UpdateNote"); }
+        }
+
+        // 새 버전 번호
+        public string UpdateDetail
+        {
+            get { return updateDetail; }
+            set { Set(ref updateDetail, value, "UpdateDetail", "UpdateNote"); }
+        }
+
+        public int UpdatePercent
+        {
+            get { return updatePercent; }
+            set { Set(ref updatePercent, value, "UpdatePercent", "UpdateNote"); }
+        }
+
+        // 실패한 까닭 (마우스를 올리면 보임)
+        public string UpdateError
+        {
+            get { return updateError; }
+            set { Set(ref updateError, value, "UpdateError"); }
+        }
+
+        public string UpdateText
+        {
+            get
+            {
+                switch (update)
+                {
+                    case UpdateState.Downloading: return Loc.T("Downloading");
+                    case UpdateState.Done: return Loc.T("Updated");
+                    case UpdateState.Failed: return Loc.T("TryAgain");
+                    default: return Loc.T("Update");
+                }
+            }
+        }
+
+        public string UpdateNote
+        {
+            get
+            {
+                if (update == UpdateState.Downloading) return updatePercent + "%";
+                return update == UpdateState.Failed ? "" : updateDetail;
+            }
+        }
 
         // '오래된 것 선택'의 기준 (개월)
         public int OldMonths

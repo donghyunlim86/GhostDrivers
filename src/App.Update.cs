@@ -1,0 +1,72 @@
+﻿// 업데이트 버튼: 새 버전이 있으면 왼쪽 메뉴의 설정 위에 나타남. 누르면 받아서 바꾸고 앱을 다시 켬.
+using System;
+using System.Diagnostics;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+
+namespace GhostDrivers
+{
+    static partial class App
+    {
+        const string UpdatedFlag = "--updated";   // 업데이트 뒤 다시 켜질 때 붙는 표시
+        static Version newVersion;
+
+        // 테스트에서 바꿔 끼움
+        internal static Action restart = () =>
+        {
+            Process.Start(Updater.AppPath, UpdatedFlag);
+            window.Close();
+        };
+
+        static void WireUpdate(bool justUpdated)
+        {
+            Find<Button>("UpdateButton").Click += async (s, e) =>
+            {
+                if (model.Update == UpdateState.Done) model.Update = UpdateState.None;
+                else await RunUpdate();
+            };
+            if (justUpdated)
+            {
+                model.UpdateDetail = typeof(App).Assembly.GetName().Version.ToString(3);
+                model.Update = UpdateState.Done;
+            }
+            window.ContentRendered += async (s, e) =>
+            {
+                await Task.Run(() => Updater.CleanUp());
+                await CheckUpdate();
+            };
+        }
+
+        static async Task CheckUpdate()
+        {
+            if (!model.CheckUpdates || model.Update == UpdateState.Downloading) return;
+            Version found = await Task.Run(() => Updater.Find());
+            if (found == null || !model.CheckUpdates || model.Update == UpdateState.Downloading) return;
+            newVersion = found;
+            model.UpdateDetail = found.ToString();
+            model.Update = UpdateState.Ready;
+        }
+
+        static async Task RunUpdate()
+        {
+            if (newVersion == null || model.Update == UpdateState.Downloading) return;
+            model.UpdateError = null;
+            model.UpdatePercent = 0;
+            model.Update = UpdateState.Downloading;
+            try
+            {
+                IProgress<int> progress = new Progress<int>(percent => model.UpdatePercent = percent);
+                byte[] program = await Task.Run(() => Updater.Download(newVersion, progress.Report));
+                while (model.IsBusy) await Task.Delay(500);   // 검사나 제거 중이면 끝날 때까지 기다림
+                Updater.Install(program, newVersion);
+                try { restart(); }
+                catch { Updater.Undo(); throw; }
+            }
+            catch (Exception ex)
+            {
+                model.UpdateError = ex.Message;
+                model.Update = UpdateState.Failed;
+            }
+        }
+    }
+}

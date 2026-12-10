@@ -65,6 +65,46 @@ static class Test {
   static List<string> OldIndex(){ var r=new List<string>(); var pend=new Stack<string>(); var roots=(IEnumerable<string>)typeof(AppLinker).GetMethod("ProgramRoots",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null);
     foreach(var x in roots) pend.Push(x);
     while(pend.Count>0){ var f=pend.Pop(); try{ r.AddRange(System.IO.Directory.GetFiles(f,"*.inf").Where(z=>z.EndsWith(".inf",StringComparison.OrdinalIgnoreCase))); foreach(var c in System.IO.Directory.GetDirectories(f)) if((System.IO.File.GetAttributes(c)&System.IO.FileAttributes.ReparsePoint)==0) pend.Push(c);}catch{} } return r; }
+  // 가짜 깃허브를 이 PC 에 열어 놓고 업데이트를 끝까지 해 봄
+  static byte[] Build(string version){ string p=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"fake.dll"); var o=new System.CodeDom.Compiler.CompilerParameters{OutputAssembly=p};
+    new Microsoft.CSharp.CSharpCodeProvider().CompileAssemblyFromSource(o,"[assembly: System.Reflection.AssemblyVersion(\""+version+"\")]"); return System.IO.File.ReadAllBytes(p); }
+  static async Task UpdateTest(Window w,MainModel m){
+    var rsa=new System.Security.Cryptography.RSACryptoServiceProvider(2048); rsa.PersistKeyInCsp=false;
+    string realSite=Updater.Site, realKey=Updater.PublicKey, realPath=Updater.AppPath; var realRestart=App.restart;
+    string exe=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"installed.exe"); int restarts=0; string tag="v9.9.9"; byte[] program=Build("9.9.9.0"), sig=null; bool online=true;
+    Action reset=()=>{ System.IO.File.Delete(exe+".old"); System.IO.File.WriteAllText(exe,"old"); sig=rsa.SignData(program,"SHA256"); m.Update=UpdateState.None; };
+    Func<bool> untouched=()=>System.IO.File.ReadAllText(exe)=="old"&&!System.IO.File.Exists(exe+".new")&&!System.IO.File.Exists(exe+".old");
+    int port; var probe=new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback,0); probe.Start(); port=((System.Net.IPEndPoint)probe.LocalEndpoint).Port; probe.Stop();
+    var web=new System.Net.HttpListener(); web.Prefixes.Add("http://localhost:"+port+"/"); web.Start();
+    var serve=Task.Run(()=>{ try{ while(true){ var c=web.GetContext(); string u=c.Request.Url.AbsolutePath; byte[] body=null;
+      if(!online) c.Response.StatusCode=404; else if(u.EndsWith("/latest")){ c.Response.StatusCode=302; c.Response.RedirectLocation="http://localhost:"+port+"/releases/tag/"+tag; }
+      else if(u.EndsWith("/v9.9.9/GhostDrivers.exe.sig")) body=sig; else if(u.EndsWith("/v9.9.9/GhostDrivers.exe")) body=program; else c.Response.StatusCode=404;
+      if(body!=null){ c.Response.ContentLength64=body.Length; c.Response.OutputStream.Write(body,0,body.Length); } c.Response.Close(); } }catch{} });
+    Func<Task> check=()=>(Task)typeof(App).GetMethod("CheckUpdate",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null);
+    Func<Task> press=async ()=>{ Click(w,"UpdateButton"); await Until(()=>m.Update==UpdateState.Failed||restarts>0,20000); };
+    var button=(Button)w.FindName("UpdateButton");
+    try{
+      Updater.Site="http://localhost:"+port; Updater.AppPath=exe; App.restart=()=>{ restarts++; m.Update=UpdateState.None; };
+      reset(); Updater.PublicKey=""; await check(); Check("no key: no update check",m.Update==UpdateState.None&&!button.IsVisible);
+      Updater.PublicKey=rsa.ToXmlString(false);
+      tag="v1.0.0"; await check(); Check("older release ignored",m.Update==UpdateState.None);
+      tag="v"+Report.Build(m).Split('\n')[0].Trim().Split(' ')[2]; await check(); Check("same release ignored: "+tag,m.Update==UpdateState.None);
+      tag="v9.9.9-beta"; await check(); Check("odd tag ignored",m.Update==UpdateState.None);
+      online=false; await check(); Check("offline is quiet",m.Update==UpdateState.None); online=true; tag="v9.9.9";
+      m.CheckUpdates=false; await check(); Check("switched off: no button, saved",m.Update==UpdateState.None&&System.IO.File.ReadAllText(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"GhostDrivers.ini")).Contains("CheckUpdates=false"));
+      m.CheckUpdates=true; await Until(()=>m.Update==UpdateState.Ready,10000); await Task.Delay(50); Check("switched on: button with the version",m.Update==UpdateState.Ready&&button.IsVisible&&m.UpdateNote=="9.9.9");
+      sig[5]^=1; await press(); Check("wrong signature refused",m.Update==UpdateState.Failed&&untouched()&&m.UpdateError==Loc.T("UpdateForged"));
+      reset(); await check(); program[program.Length-1]^=1; await press(); Check("changed program refused",m.Update==UpdateState.Failed&&untouched());
+      var other=new System.Security.Cryptography.RSACryptoServiceProvider(2048); other.PersistKeyInCsp=false; reset(); await check(); sig=other.SignData(program,"SHA256"); await press(); Check("someone else's signature refused",m.Update==UpdateState.Failed&&untouched());
+      program=Build("9.9.8.0"); reset(); await check(); await press(); Check("properly signed older version refused",m.Update==UpdateState.Failed&&untouched());
+      program=Build("9.9.9.0"); reset(); await check(); online=false; await press(); Check("download fails: old version stays",m.Update==UpdateState.Failed&&untouched()&&m.UpdateError!=null); online=true;
+      App.restart=()=>{ throw new Exception("no"); }; await press(); Check("cannot start: old version comes back",m.Update==UpdateState.Failed&&untouched());
+      App.restart=()=>{ restarts++; }; m.IsBusy=true; Click(w,"UpdateButton"); await Task.Delay(2000); Check("waits while removing",restarts==0&&untouched()&&m.Update==UpdateState.Downloading); m.IsBusy=false;
+      await Until(()=>restarts>0,10000); Check("updated",restarts==1&&System.IO.File.ReadAllBytes(exe).SequenceEqual(program)&&System.IO.File.ReadAllText(exe+".old")=="old"&&!System.IO.File.Exists(exe+".new"));
+      Updater.CleanUp(); Check("old version cleaned up",!System.IO.File.Exists(exe+".old"));
+      m.UpdateDetail="9.9.9"; m.Update=UpdateState.Done; await Task.Delay(50); Check("updated badge shows",button.IsVisible&&m.UpdateText==Loc.T("Updated")); Click(w,"UpdateButton"); await Task.Delay(50); Check("and goes away",!button.IsVisible);
+    } finally { web.Close(); App.restart=realRestart; Updater.Site=realSite; Updater.PublicKey=realKey; Updater.AppPath=realPath; m.Update=UpdateState.None; System.IO.File.Delete(exe); }
+  }
   static void Click(Window w,string n){ ((Button)w.FindName(n)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); }
   static async Task Until(Func<bool> f,int ms){ var sw=System.Diagnostics.Stopwatch.StartNew(); while(!f()&&sw.ElapsedMilliseconds<ms) await Task.Delay(30); }
   static async Task Drive(){
@@ -98,6 +138,7 @@ static class Test {
     Click(w,"CoffeeLater"); await Task.Delay(100); Check("later brings Home back",!see("CoffeeButton")&&see("RescanButton")&&ghost.Mood==GhostMood.Driving);
     m.HomeMood=GhostMood.Thankful; await Task.Delay(100); Check("thanks",!see("CoffeeButton")&&see("CoffeeLater")&&m.HomeTitle==Loc.T("ThanksTitle"));
     Click(w,"HomeDrivers"); Check("leaving Home ends it",m.HomeMood==GhostMood.Driving); beg(); Check("begs only once",see("DriversPage")&&m.HomeMood==GhostMood.Driving);
+    await UpdateTest(w,m);
     var sw=System.Diagnostics.Stopwatch.StartNew(); Click(w,"DrvRescan"); Check("tab rescan busy, list still usable",m.IsRefreshing && m.IsIdle && !((Button)w.FindName("DrvRescan")).IsEnabled);
     await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     quick scan "+sw.ElapsedMilliseconds+" ms");
     sw.Restart(); Click(w,"AppRescan"); await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     apps scan "+sw.ElapsedMilliseconds+" ms");

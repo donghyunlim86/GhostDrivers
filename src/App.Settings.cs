@@ -99,6 +99,7 @@ namespace GhostDrivers
                     case "ScanOnStart": SaveConfigValue("ScanOnStart", Flag(model.ScanOnStart)); break;
                     case "OldMonths": SaveConfigValue("OldMonths", model.OldMonths.ToString()); break;
                     case "InStartMenu": ChangeStartMenu(); break;
+                    case "CheckUpdates": ChangeCheckUpdates(); break;
                 }
             };
         }
@@ -117,6 +118,13 @@ namespace GhostDrivers
                 Tell(ex.Message);
             }
             model.InStartMenu = StartMenu.IsAdded;
+        }
+
+        static async void ChangeCheckUpdates()
+        {
+            SaveConfigValue("CheckUpdates", Flag(model.CheckUpdates));
+            if (model.CheckUpdates) await CheckUpdate();
+            else if (model.Update == UpdateState.Ready) model.Update = UpdateState.None;
         }
 
         static string Flag(bool value)
@@ -206,6 +214,7 @@ namespace GhostDrivers
                         if (value == "light" || value == "dark") Fluent.Choice = value;
                         break;
                     case "scanonstart": model.ScanOnStart = flag; break;
+                    case "checkupdates": model.CheckUpdates = flag; break;
                     case "oldmonths":
                         int months;
                         if (int.TryParse(value, out months) && OldChoices.Contains(months)) model.OldMonths = months;

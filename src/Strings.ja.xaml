@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">ご恩は忘れません</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">おかげで次のツールも作れます</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">閉じる</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">更新</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">ダウンロード中</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">更新済み</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">再試行</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">更新プログラムの確認</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">ダウンロードしたファイルが本物ではないため、インストールしませんでした</sys:String>
 </ResourceDictionary>

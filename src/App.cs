@@ -10,7 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 
-[assembly: AssemblyVersion("1.1.0")]
+[assembly: AssemblyVersion("1.2.0")]
 [assembly: AssemblyTitle("Ghost Drivers")]
 
 namespace GhostDrivers
@@ -54,7 +54,8 @@ namespace GhostDrivers
             Loc.Use(language ?? Loc.FromWindows(), null);
 
             // 명령이 있으면 창 없이 실행
-            if (args.Length > 0 && args[0] != "--preview")
+            bool justUpdated = args.Length == 1 && args[0] == UpdatedFlag;
+            if (args.Length > 0 && args[0] != "--preview" && !justUpdated)
             {
                 CommandLine command = CommandLine.Parse(args);
                 if (command.Help) MessageBox.Show(CommandLine.Usage, "Ghost Drivers");
@@ -90,6 +91,7 @@ namespace GhostDrivers
 #endif
             model.InStartMenu = StartMenu.IsAdded;
             SaveSettingsOnChange();
+            WireUpdate(justUpdated);
             if (model.ScanOnStart) window.ContentRendered += async (s, e) => await Rescan();
             return app.Run(window);
         }

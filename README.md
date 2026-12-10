@@ -28,7 +28,8 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 - Shows when each device was **last connected**, and how much **disk space** each driver package takes
 - Can **back up drivers** before deleting them, and restore them later
 - Devices and their drivers go together: delete a driver package and the ghost devices that use it go with it. A driver still used by a connected device is never touched
-- Creates a **system restore point** before removing (can be turned off in Settings)
+- Can create a **system restore point** before removing (off by default, turn it on in Settings)
+- **Updates itself** when you press Update. It only installs versions signed by the author. The check on GitHub when the app starts can be turned off in Settings
 - Writes a removal log to the `log` folder next to the app
 - `GhostDrivers.ini` lets you keep device types or names out of **Select all** (e.g. Bluetooth)
 - Windows 11 Fluent design, light and dark mode
@@ -40,7 +41,7 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
 3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 
-> Removing devices can't be undone. Keeping the restore point option on is recommended.
+> Removing devices can't be undone. Turning on **Create a restore point first** in Settings is recommended.
 > When you reconnect hardware, Windows Update usually reinstalls its driver.
 
 ### Command line
@@ -68,6 +69,7 @@ build.cmd
 | `assets/` | App icon sources (glass / flat / 16px pixel art) |
 | `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
 | `tools/check-strings.ps1` | Checks every language for missing text |
+| `tools/make-key.ps1`, `tools/sign.ps1` | Make the update key, sign a release |
 
 After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 

@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">Дай вам бог здоровья!</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">Благодаря вам появится новая программа</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Закрыть</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">Обновить</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">Загрузка</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">Обновлено</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">Повторить</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">Проверять наличие обновлений</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">Загруженный файл не подлинный и не был установлен</sys:String>
 </ResourceDictionary>

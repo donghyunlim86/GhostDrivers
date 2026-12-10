@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">복 받으실 겁니다</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">덕분에 다음 툴도 만듭니다</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">닫기</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">업데이트</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">받는 중</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">업데이트됨</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">다시 시도</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">새 버전 확인</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">받은 파일이 진짜가 아니어서 설치하지 않았습니다</sys:String>
 </ResourceDictionary>

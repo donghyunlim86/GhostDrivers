@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">好人一生平安</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">多亏了您，下一个工具有着落了</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">关闭</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">更新</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">正在下载</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">已更新</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">重试</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">检查更新</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">下载的文件不是官方版本，因此未安装</sys:String>
 </ResourceDictionary>

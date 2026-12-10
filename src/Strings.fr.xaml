@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">Vous êtes un ange</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">Grâce à vous, le prochain outil verra le jour</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Fermer</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">Mettre à jour</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">Téléchargement</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">Mis à jour</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">Réessayer</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">Rechercher des mises à jour</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">Le fichier téléchargé n’est pas authentique et n’a pas été installé</sys:String>
 </ResourceDictionary>

@@ -501,6 +501,57 @@
       </Setter>
     </Style>
 
+    <!-- ── 업데이트 버튼 (탐색 항목과 같은 크기, 상태마다 색이 다름) ──────────── -->
+    <Style x:Key="UpdateItem" TargetType="Button">
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Margin" Value="8,3"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ToolTip" Value="{Binding UpdateError}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid Background="Transparent">
+              <Border x:Name="Bg" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource AccentFillColorDefaultBrush}" Opacity="0.1"/>
+              <Border x:Name="Hover" CornerRadius="{DynamicResource ControlCornerRadius}"/>
+              <ProgressBar x:Name="Bar" Value="{Binding UpdatePercent, Mode=OneWay}" VerticalAlignment="Bottom" Margin="4,0" Visibility="Collapsed">
+                <ProgressBar.Template>
+                  <ControlTemplate TargetType="ProgressBar">
+                    <Grid><Border x:Name="PART_Track"/><Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="1.5" Background="{DynamicResource AccentFillColorDefaultBrush}"/></Grid>
+                  </ControlTemplate>
+                </ProgressBar.Template>
+              </ProgressBar>
+              <DockPanel Margin="16,0,12,0" VerticalAlignment="Center">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding UpdateNote}" FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <TextBlock x:Name="Glyph" Text="&#xE896;" Style="{StaticResource Icon}"/>
+                <TextBlock Text="{Binding UpdateText}" Margin="16,0,0,1" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/></Trigger>
+              <DataTrigger Binding="{Binding Update}" Value="None"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+              <DataTrigger Binding="{Binding Update}" Value="Downloading">
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding Update}" Value="Done">
+                <Setter TargetName="Glyph" Property="Text" Value="&#xE73E;"/>
+                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}"/>
+                <Setter TargetName="Bg" Property="Opacity" Value="1"/>
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding Update}" Value="Failed">
+                <Setter TargetName="Glyph" Property="Text" Value="&#xE72C;"/>
+                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
+                <Setter TargetName="Bg" Property="Opacity" Value="1"/>
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- ── ToggleSwitch (40×20 트랙, 12px 손잡이 / 마우스 올리면 14px) ──────────── -->
     <Style x:Key="ToggleSwitch" TargetType="CheckBox">
       <Setter Property="Focusable" Value="False"/>
@@ -847,6 +898,7 @@
         <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource NavItem}">
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavSettings}" Margin="16,0,0,1"/></StackPanel>
         </RadioButton>
+        <Button x:Name="UpdateButton" DockPanel.Dock="Bottom" Style="{StaticResource UpdateItem}"/>
         <StackPanel DockPanel.Dock="Top">
           <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" IsChecked="True">
             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE80F;" Style="{StaticResource Icon}"/><TextBlock Text="{DynamicResource NavHome}" Margin="16,0,0,1"/></StackPanel>
@@ -1345,12 +1397,15 @@
               <TextBlock Text="{DynamicResource SectionAbout}" Style="{StaticResource BodyStrongText}" Margin="1,24,0,8"/>
               <Border Style="{StaticResource Card}" Padding="16,0" MinHeight="68">
                 <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <Image x:Name="AboutIcon" Width="32" Height="32" Margin="0,0,16,0"/>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,12">
                     <TextBlock Text="Ghost Drivers"/>
                     <TextBlock Text="{Binding AppVersion}" Style="{StaticResource CaptionText}"/>
                   </StackPanel>
+                  <TextBlock Grid.Column="2" Text="{DynamicResource CheckUpdates}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <CheckBox Grid.Column="3" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CheckUpdates, Mode=TwoWay}"
+                            Content="{Binding CheckUpdatesText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 </Grid>
               </Border>
               <!-- 커피 한 잔: 유령이 카드 아래에서 올라옴 -->

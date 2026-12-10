@@ -260,4 +260,12 @@
   <sys:String x:Key="ThanksTitle" xml:space="preserve">¡Dios se lo pague!</sys:String>
   <sys:String x:Key="ThanksNote" xml:space="preserve">Gracias a usted habrá otra herramienta</sys:String>
   <sys:String x:Key="Close" xml:space="preserve">Cerrar</sys:String>
+
+  <!-- Update -->
+  <sys:String x:Key="Update" xml:space="preserve">Actualizar</sys:String>
+  <sys:String x:Key="Downloading" xml:space="preserve">Descargando</sys:String>
+  <sys:String x:Key="Updated" xml:space="preserve">Actualizado</sys:String>
+  <sys:String x:Key="TryAgain" xml:space="preserve">Reintentar</sys:String>
+  <sys:String x:Key="CheckUpdates" xml:space="preserve">Buscar actualizaciones</sys:String>
+  <sys:String x:Key="UpdateForged" xml:space="preserve">El archivo descargado no es auténtico y no se ha instalado</sys:String>
 </ResourceDictionary>

@@ -114,6 +114,13 @@ namespace GhostDrivers
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;
                 ((ScrollViewer)window.FindName("SettingsPage")).ScrollToEnd();
             }
+            if (mode.StartsWith("update-"))
+            {
+                ((RadioButton)window.FindName("NavHome")).IsChecked = true;
+                model.UpdateDetail = "1.3.0";
+                model.UpdatePercent = 62;
+                model.Update = (UpdateState)Enum.Parse(typeof(UpdateState), mode.Substring(7), true);
+            }
             if (mode == "excludes")
             {
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;

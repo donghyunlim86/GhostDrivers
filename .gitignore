@@ -10,3 +10,8 @@
 /GhostDrivers_report*.txt
 /out/
 /screens/
+# The key that signs updates must never be published
+*.pfx
+*.old
+*.new
+*.sig
