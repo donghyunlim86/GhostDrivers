@@ -9,7 +9,7 @@ namespace GhostDrivers
 {
     partial class GhostIcon
     {
-        const string CupShape = "M109,146 L163,146 L156,203 Q155,210 148,210 L124,210 Q117,210 116,203 Z";
+        const string CupShape = "M109,146 L163,146 L156,202 C155.5,206.5 147,209.5 136,209.5 C125,209.5 116.5,206.5 116,202 Z";
         static readonly Point CupCenter = new Point(136, 178);
 
         readonly TranslateTransform cupMove = new TranslateTransform();

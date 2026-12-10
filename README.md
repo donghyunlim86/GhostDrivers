@@ -1,24 +1,24 @@
-<p align="center"><img src="docs/readme-hero.png" width="800" alt="Ghost Drivers"></p>
-
-<p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a></p>
+<p align="center"><img src="docs/banner.png" width="800" alt="Three little ghosts: one drives, one begs for coffee, one is happy with its coffee"></p>
 
 # Ghost Drivers
 
-**Pull over, ghost drivers.**
-A Windows tool that rounds up **ghost devices, leftover apps and unused driver packages**, and removes them from one window.
+A small, free Windows app that finds the devices you unplugged long ago, and the drivers and apps they left behind, and helps you clear them out.
 
-## Why this exists
+<p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a></p>
 
-I'm an industrial designer, not a developer. By day I shape things you can hold in your hand.
-By night I build PCs. I swap graphics cards, try three mice in a week, and reinstall chipset drivers because a forum post said it would shave 2 ms off DPC latency.
+<p align="center"><img src="docs/home.png" width="800" alt="The Home screen of Ghost Drivers"></p>
 
-Every part I ever plugged in left something behind. Open Device Manager, choose **View › Show hidden devices**, and it turns into a graveyard: old GPUs, a dozen USB headsets, a Bluetooth dongle from 2019. Windows remembers every one of them and keeps their drivers around, just in case.
+## Hi there
 
-Right-clicking them away one by one got old, so I sat down with an AI and built the tool I wanted. Ghost Drivers finds the ghosts, shows you what each one left behind, and clears them out. Nothing is removed until you say so.
+I'm not a developer. I'm an industrial designer who just loves building PCs.
 
-So this one's a gift for everyone who can't stand the sight of those greyed-out hidden devices.
+I swap parts all the time, and Windows remembers every single one. Device Manager fills up with greyed-out devices I don't even own anymore. Removing them one by one took forever, so I made this little app for myself, with a lot of help from AI.
 
-## Features
+I enjoyed making it so much that I kept going, and here we are. If it's useful to you too, that makes me really happy.
+
+I'm still learning, so there are surely things I got wrong. If you find one, please tell me in [Issues](../../issues). I'd be grateful.
+
+## What it does
 
 - **Devices**: lists devices that aren't connected anymore, grouped by type
 - **Apps**: cleans up apps whose uninstall failed or left traces behind
@@ -41,6 +41,8 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
 3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 
+> The app isn't code-signed yet, so Windows may warn you about an unknown publisher. The source is all here if you'd like to check it or build it yourself.
+>
 > Removing devices can't be undone. Turning on **Create a restore point first** in Settings is recommended.
 > When you reconnect hardware, Windows Update usually reinstalls its driver.
 
@@ -73,15 +75,15 @@ build.cmd
 
 After editing the icon, run `tools\build-icon.ps1` and then `build.cmd`.
 
-## Support
+## Coffee
 
-Ghost Drivers is free. If it saved you an evening of right-clicking, a coffee keeps the next update coming.
+Ghost Drivers is free. If it helped you and you feel like buying me a coffee, the ghost and I will be very thankful.
 
-<a href="https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+<a href="https://ko-fi.com/donghyunlim86/?hidefeed=true&widget=true&embed=true"><img src="docs/coffee.png" width="800" alt="Spare a coffee? Support me on Ko-fi"></a>
 
 ## Credits
 
-The ghost device detection approach is based on Trentent Tye's post [remove ghost devices natively with powershell](https://trentent.github.io/2017/06/28/remove-ghost-devices-natively-with-powershell).
+I couldn't have done this without people who share what they know. Finding the ghost devices is based on Trentent Tye's post [remove ghost devices natively with powershell](https://trentent.github.io/2017/06/28/remove-ghost-devices-natively-with-powershell).
 
 ## Changelog
 
