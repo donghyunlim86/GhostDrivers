@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">ライト</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">ダーク</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">起動時にスキャンする</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">スタート メニューに追加する</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">古いデバイスの基準</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">[デバイス] タブの選択ボタンで使います</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} か月</sys:String>

@@ -156,7 +156,7 @@ namespace GhostDrivers
         // 64비트·32비트 보기에 같은 항목이 겹쳐 보이는 경우
         static bool IsAlreadyListed(List<InstalledApp> list, RegistryHive hive, string sub, string name)
         {
-            return list.Any(a => a.Hive == hive && a.KeyPath.EndsWith("\\" + sub) && a.Name == name);
+            return list.Any(a => a.Name == name && a.Hive == hive && a.KeyPath.EndsWith("\\" + sub, StringComparison.Ordinal));
         }
 
         static InstalledApp ReadApp(RegistryKey key, string sub, string name, RegistryHive hive, RegistryView view)
@@ -255,15 +255,18 @@ namespace GhostDrivers
             catch { }
         }
 
+        static HashSet<string> programRoots;
+
         static IEnumerable<string> ProgramRoots()
         {
+            if (programRoots != null) return programRoots;
             HashSet<string> roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string variable in new[] { "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" })
             {
                 string path = Environment.GetEnvironmentVariable(variable);
                 if (!string.IsNullOrEmpty(path) && Directory.Exists(path)) roots.Add(path.TrimEnd('\\'));
             }
-            return roots;
+            return programRoots = roots;
         }
 
         // 앱 폴더로 인정하는 위치: Program Files / ProgramData 아래 2단계 이상 (예: C:\Program Files\회사\제품)

@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">Light</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">Dark</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">Scan when the app starts</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">Add to Start menu</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">What counts as old</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">Used by the select button on the Devices tab</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} month|{0} months</sys:String>

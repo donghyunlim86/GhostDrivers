@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">Hell</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">Dunkel</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">Beim Start der App scannen</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">Zum Startmenü hinzufügen</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">Ab wann ein Gerät als alt gilt</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">Für die Auswahlschaltfläche auf der Seite „Geräte“</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} Monat|{0} Monate</sys:String>

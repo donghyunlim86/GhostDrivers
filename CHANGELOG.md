@@ -15,6 +15,8 @@
 - More settings: **App theme** (automatic, light or dark), **Scan when the app starts**, what counts as an old device, which devices **Select all** skips, and a button that opens the app's folder. Language and theme can go back to automatic, which follows Windows
 - Fixed the switches in Settings going back to their defaults when the app restarts
 - The ghost on Home is drawn as vectors, and its eyes and steering wheel follow your mouse. It floats gently, and gets busy while scanning
+- Settings: **Add to Start menu**
+- Faster: the app opens sooner, and long lists open and resize smoothly however many ghosts there are
 - Removal logs are now kept in the `log` folder next to the app
 - **Save report** on Home saves what was found as a text file, without your PC name or device IDs
 - Command line: `/report` and `/remove` (see the README)

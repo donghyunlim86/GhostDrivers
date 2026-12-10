@@ -19,6 +19,9 @@ static class Test {
     m.AllDevices.First(d=>d.InstanceId=="a2").SetStatus("Failed","why"); m.Groups.First(g=>g.ClassName=="USB").IsExpanded=false;
     var same=m.AllDevices[0]; m.Reload(R("b1","a2","a1"),e,e,true); Check("unchanged result leaves rows alone",ReferenceEquals(same,m.AllDevices[0]));
     m.Reload(R("a1","a2","b1","b2"),e,e,true);
+    Func<string> rows=()=>string.Join(" ",m.DeviceRows.Select(x=>x is GroupItem?"["+((GroupItem)x).ClassName+"]":((DeviceItem)x).InstanceId+(((DeviceItem)x).IsFirst?"^":"")+(((DeviceItem)x).IsLast?"_":"")));
+    var usb=m.Groups.First(g=>g.ClassName=="USB"); string shut=rows(); usb.IsExpanded=true; string open=rows(); m.ApplyFilter("b2"); string one=rows(); m.ApplyFilter(""); string back=rows(); usb.IsExpanded=false;
+    Check("device rows follow collapse and search: "+open+" | "+one,shut.Contains("[USB]")&&!shut.Contains("b1")&&open.Contains("[USB] b1^ b2_")&&open.Contains("[Net] a1^ a2_")&&one=="[USB] b2^_"&&back==open&&rows()==shut);
     Check("new ghost appears, unchecked",m.DeviceCount==4 && !m.AllDevices.First(d=>d.InstanceId=="b2").IsChecked);
     Check("check kept",m.AllDevices.First(d=>d.InstanceId=="a1").IsChecked && m.SelectedDeviceCount==1 && m.Drivers[0].IsChecked);
     Check("failure reason kept",m.AllDevices.First(d=>d.InstanceId=="a2").StatusText=="why");
@@ -84,6 +87,8 @@ static class Test {
     Pick("LanguageBox",""); Check("language back to automatic",Loc.Language==Loc.FromWindows()&&System.Text.RegularExpressions.Regex.IsMatch(I(),"(?m)^Language=\\r?$")&&Shown("LanguageBox")==Loc.T("Automatic"));
     bool sys=Fluent.IsDark; Pick("ThemeBox","dark"); bool d1=Fluent.IsDark; Pick("ThemeBox","light"); bool d2=Fluent.IsDark; Pick("ThemeBox",""); Check("theme fixed and released",d1&&!d2&&Fluent.IsDark==sys&&System.Text.RegularExpressions.Regex.IsMatch(I(),"(?m)^Theme=\\r?$"));
     m.RestorePoint=true; m.Backup=true; m.ScanOnStart=true; Pick("OldBox","6"); Check("switches saved",I().Contains("RestorePoint=true")&&I().Contains("Backup=true")&&I().Contains("ScanOnStart=true")&&I().Contains("OldMonths=6")&&m.SelectOldText.Contains("6"));
+    StartMenu.Folder=AppDomain.CurrentDomain.BaseDirectory; string lnk=System.IO.Path.Combine(StartMenu.Folder,"Ghost Drivers.lnk"); System.IO.File.Delete(lnk);
+    m.InStartMenu=true; bool made=System.IO.File.Exists(lnk)&&StartMenu.IsAdded&&m.InStartMenu; m.InStartMenu=false; Check("start menu shortcut added and removed",made&&!System.IO.File.Exists(lnk)&&!StartMenu.IsAdded);
     m.RestorePoint=false; m.Backup=false; m.ScanOnStart=false; Pick("OldBox","12");
     Click(w,"ExcludeButton"); foreach(CheckBox x in ((Panel)w.FindName("ExcludeList")).Children) x.IsChecked=(string)x.Tag=="Net"; ((TextBox)w.FindName("ExcludeNames")).Text="Citrix,  VMware"; Click(w,"ExcludeSave");
     Check("exclusions saved",I().Contains("ExcludeClass=Net")&&I().Contains("ExcludeName=Citrix,VMware")&&((TextBlock)w.FindName("ExcludedText")).Text.Contains("VMware")&&!((FrameworkElement)w.FindName("ExcludeOverlay")).IsVisible);

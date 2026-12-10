@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">淺色</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">深色</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">啟動時立即掃描</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">新增至 [開始] 功能表</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">舊裝置的標準</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">用於「裝置」索引標籤的選取按鈕</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} 個月</sys:String>

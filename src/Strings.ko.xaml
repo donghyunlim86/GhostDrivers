@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">라이트</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">다크</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">시작할 때 바로 검사</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">시작 메뉴에 추가</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">오래된 장치 기준</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">장치 탭의 오래된 것 선택에 쓰입니다</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0}개월</sys:String>

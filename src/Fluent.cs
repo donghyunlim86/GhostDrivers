@@ -46,7 +46,7 @@ namespace GhostDrivers
 
             w.SourceInitialized += (s, e) =>
             {
-                ApplyTheme();
+                ApplyBackground();
                 IntPtr hwnd = new WindowInteropHelper(w).Handle;
                 HideSystemCaptionButtons(hwnd);
 
@@ -82,8 +82,13 @@ namespace GhostDrivers
         public static void ApplyTheme()
         {
             IsDark = Choice == "" ? ReadAppsUseDark() : Choice == "dark";
-            ResourceDictionary theme = LoadTheme(IsDark);
+            LoadTheme(IsDark);
+            ApplyBackground();
+        }
 
+        // 창 배경. 창이 만들어진 뒤에야 Mica 를 켤 수 있음.
+        static void ApplyBackground()
+        {
             IntPtr hwnd = new WindowInteropHelper(window).Handle;
             MicaEnabled = false;
             if (hwnd != IntPtr.Zero)
@@ -107,7 +112,7 @@ namespace GhostDrivers
             // Mica 가 없으면(Windows 10 등) 단색 배경
             window.Background = MicaEnabled
                 ? Brushes.Transparent
-                : (Brush)theme["SolidBackgroundFillColorBaseBrush"];
+                : (Brush)currentTheme["SolidBackgroundFillColorBaseBrush"];
         }
 
         // 미리보기/테스트용: Windows 설정과 상관없이 테마를 강제로 지정 (Mica 없이 단색 배경)

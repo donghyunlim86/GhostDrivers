@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">Светлая</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">Тёмная</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">Проверять при запуске</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">Добавить в меню "Пуск"</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">Какие устройства считать старыми</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">Для кнопки выбора на вкладке «Устройства»</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} месяц|{0} месяца|{0} месяцев</sys:String>

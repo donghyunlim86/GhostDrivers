@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">Claro</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">Oscuro</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">Analizar al iniciar</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">Agregar al menú Inicio</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">Antigüedad de los dispositivos</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">La usa el botón de selección de la pestaña Dispositivos</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} mes|{0} meses</sys:String>

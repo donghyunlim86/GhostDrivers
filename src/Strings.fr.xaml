@@ -240,6 +240,7 @@
   <sys:String x:Key="ThemeLight" xml:space="preserve">Clair</sys:String>
   <sys:String x:Key="ThemeDark" xml:space="preserve">Sombre</sys:String>
   <sys:String x:Key="ScanOnStart" xml:space="preserve">Analyser au démarrage</sys:String>
+  <sys:String x:Key="InStartMenu" xml:space="preserve">Ajouter au menu Démarrer</sys:String>
   <sys:String x:Key="OldLimit" xml:space="preserve">Ancienneté des périphériques</sys:String>
   <sys:String x:Key="OldLimitDesc" xml:space="preserve">Utilisée par le bouton de sélection de l’onglet Périphériques</sys:String>
   <sys:String x:Key="PeriodMonths" xml:space="preserve">{0} mois</sys:String>
