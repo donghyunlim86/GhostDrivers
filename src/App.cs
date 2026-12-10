@@ -82,7 +82,9 @@ namespace GhostDrivers
             Loc.Use(Loc.Language, window);
             Fluent.Attach(window);
             AppIcon.Attach(window, "TitleIcon", "AboutIcon");
-            Find<Border>("StartIcon").Child = new GhostIcon();
+            GhostIcon ghost = new GhostIcon();
+            ghost.SetBinding(GhostIcon.ScanningProperty, "IsScanning");
+            Find<Border>("StartIcon").Child = ghost;
             Wire();
 
 #if PREVIEW

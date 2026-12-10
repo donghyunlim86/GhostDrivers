@@ -55,6 +55,16 @@ namespace GhostDrivers
 #endif
         }
 
+        // 검사 중: 마우스 대신 눈알을 굴리며 운전대를 좌우로 꺾음
+        public static readonly DependencyProperty ScanningProperty =
+            DependencyProperty.Register("Scanning", typeof(bool), typeof(GhostIcon));
+
+        public bool Scanning
+        {
+            get { return (bool)GetValue(ScanningProperty); }
+            set { SetValue(ScanningProperty, value); }
+        }
+
         void Watch()
         {
             // Windows 의 애니메이션 효과를 껐거나 그래픽 가속이 없으면 가만히 있음
@@ -102,6 +112,7 @@ namespace GhostDrivers
 
         bool NeedsMove()
         {
+            if (Scanning) return true;
             Vector left, right;
             double angle;
             FindTarget(out left, out right, out angle);
@@ -138,13 +149,25 @@ namespace GhostDrivers
 
             Vector left, right;
             double angle;
+            if (Scanning)
+            {
+                double eyes = now.TotalSeconds * 2 * Math.PI / 0.93, hands = now.TotalSeconds * 2 * Math.PI / 1.4;
+                left = right = new Vector(Math.Cos(eyes) * GazeX, Math.Sin(eyes) * GazeY);
+                angle = Math.Sin(hands) * 42 + Math.Sin(hands * 3 + 0.6) * 7;
+                Follow(left, right, angle, 1 - Math.Pow(0.65, frames), 1 - Math.Pow(0.65, frames));
+                return;
+            }
             FindTarget(out left, out right, out angle);
             if (!Far(left, right, angle))
             {
                 StopMoving();
                 return;
             }
-            double look = 1 - Math.Pow(0.82, frames), steer = 1 - Math.Pow(0.88, frames);   // 주사율과 상관없이 같은 빠르기
+            Follow(left, right, angle, 1 - Math.Pow(0.82, frames), 1 - Math.Pow(0.88, frames));   // 주사율과 상관없이 같은 빠르기
+        }
+
+        void Follow(Vector left, Vector right, double angle, double look, double steer)
+        {
             Pose(gaze[0] + (left - gaze[0]) * look, gaze[1] + (right - gaze[1]) * look, turn + (angle - turn) * steer);
         }
 
