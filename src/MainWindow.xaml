@@ -504,6 +504,7 @@
     <!-- ── ToggleSwitch (40×20 트랙, 12px 손잡이 / 마우스 올리면 14px) ──────────── -->
     <Style x:Key="ToggleSwitch" TargetType="CheckBox">
       <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
