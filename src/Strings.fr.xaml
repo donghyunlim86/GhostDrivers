@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Permet d’annuler les modifications avec la Restauration du système</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Ajoute environ une minute avant le début de la suppression.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Conserver un journal des suppressions</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Enregistré dans le même dossier que l’application</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Enregistré dans le dossier log, dans le dossier de l’application</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Nom du fichier&#160;: GhostDrivers_date_heure.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">À propos</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Jusqu’à {0} à libérer</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Enregistrer le rapport</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Sauvegarder d’abord les pilotes</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Dans le dossier DriverBackup du dossier de l’application, à côté des journaux</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Enregistré dans le dossier DriverBackup, dans le dossier de l’application</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Restaurer</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Aucun pilote sauvegardé pour le moment.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} pilote restauré|{0} pilotes restaurés</sys:String>

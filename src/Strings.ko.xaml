@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">시스템 복원으로 되돌릴 수 있습니다</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">제거를 시작할 때 1분 정도 더 걸립니다.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">제거 내역 로그 남기기</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">앱이 있는 폴더에 저장됩니다</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">앱이 있는 폴더의 log 폴더에 저장됩니다</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">파일 이름: GhostDrivers_날짜_시간.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">정보</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">버전 {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">정리하면 {0} 확보</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">보고서 저장</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">제거 전에 드라이버 백업</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">로그와 같이, 앱이 있는 폴더의 DriverBackup 폴더에 저장됩니다</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">앱이 있는 폴더의 DriverBackup 폴더에 저장됩니다</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">복원</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">아직 백업한 드라이버가 없습니다.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">드라이버 {0}개 복원</sys:String>

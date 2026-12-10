@@ -29,7 +29,7 @@ So this one's a gift for everyone who can't stand the sight of those greyed-out 
 - Can **back up drivers** before deleting them, and restore them later
 - Devices and their drivers go together: delete a driver package and the ghost devices that use it go with it. A driver still used by a connected device is never touched
 - Creates a **system restore point** before removing (can be turned off in Settings)
-- Writes a removal log to `GhostDrivers_date_time.log`
+- Writes a removal log to the `log` folder next to the app
 - `GhostDrivers.ini` lets you keep device types or names out of **Select all** (e.g. Bluetooth)
 - Windows 11 Fluent design, light and dark mode
 - 10 languages: English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The first run follows your Windows display language

@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Lets you undo changes with System Restore</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Adds about a minute before removal starts.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Keep a removal log</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Saved in the same folder as the app</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Saved in the log folder, in the app's folder</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">File name: GhostDrivers_date_time.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">About</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Up to {0} can be freed</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Save report</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Back up drivers first</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Saved in the DriverBackup folder in the app’s folder, next to the logs</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Saved in the DriverBackup folder, in the app's folder</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Restore</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">There are no driver backups yet.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} driver restored|{0} drivers restored</sys:String>

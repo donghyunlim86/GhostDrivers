@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">可以通过系统还原撤消更改</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">开始移除前大约需要多等一分钟。</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">保留移除日志</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">保存在应用所在的文件夹中</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">保存在应用所在文件夹中的 log 文件夹</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">文件名：GhostDrivers_日期_时间.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">关于</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">版本 {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">最多可释放 {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">保存报告</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">先备份驱动程序</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">与日志一样，保存在应用所在文件夹中的 DriverBackup 文件夹</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">保存在应用所在文件夹中的 DriverBackup 文件夹</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">还原</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">还没有驱动程序备份。</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">已还原 {0} 个驱动程序</sys:String>

@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Te permite deshacer los cambios con Restaurar sistema</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Añade alrededor de un minuto antes de que empiece la eliminación.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Guardar un registro de eliminación</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Se guarda en la misma carpeta que la aplicación</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Se guarda en la carpeta log, dentro de la carpeta de la aplicación</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Nombre de archivo: GhostDrivers_fecha_hora.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">Acerca de</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Versión {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Puedes liberar hasta {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Guardar informe</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Hacer antes una copia de seguridad de los controladores</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">En la carpeta DriverBackup, dentro de la carpeta de la aplicación, junto a los registros</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Se guarda en la carpeta DriverBackup, dentro de la carpeta de la aplicación</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Restaurar</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Aún no hay copias de seguridad de controladores.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} controlador restaurado|{0} controladores restaurados</sys:String>

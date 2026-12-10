@@ -20,6 +20,6 @@ Write-Host "== Command line"
 $app = Start-Process "$folder\GhostDrivers.exe" "/remove", "all", "/backup", "/report", "`"$folder\report.txt`"" -Wait -PassThru
 Write-Host "exit code $($app.ExitCode)"
 Get-Content "$folder\report.txt" -Encoding utf8 | Select-Object -First 60
-Get-ChildItem "$folder\*.log" | ForEach-Object { Write-Host "-- $($_.Name)"; Get-Content $_ -Encoding utf8 }
+Get-ChildItem "$folder\log\*.log" | ForEach-Object { Write-Host "-- $($_.Name)"; Get-Content $_ -Encoding utf8 }
 if ($app.ExitCode -ne 0) { $result++ }
 exit $result

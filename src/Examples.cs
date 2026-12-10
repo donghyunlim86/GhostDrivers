@@ -29,6 +29,8 @@ namespace GhostDrivers
         // 장치 관리자 클래스 GUID
         const string DisplayClass = "{4d36e968-e325-11ce-bfc1-08002be10318}";
         const string NetClass = "{4d36e972-e325-11ce-bfc1-08002be10318}";
+        const string CdClass = "{4d36e965-e325-11ce-bfc1-08002be10318}";
+        const string PortsClass = "{4d36e978-e325-11ce-bfc1-08002be10318}";
         const string ComputerClass = "{4d36e966-e325-11ce-bfc1-08002be10318}";
 
         public static FrameworkElement Devices()
@@ -55,6 +57,20 @@ namespace GhostDrivers
             tree.Children.Add(TreeRow(2, null, ClassIcon(NetClass), "Intel(R) Wi-Fi 6 AX200 160MHz", true, false));
             tree.Children.Add(TreeRow(2, null, ClassIcon(NetClass), "Intel(R) Wi-Fi 6 AX200 160MHz #2", false, false));
             tree.Children.Add(TreeRow(1, false, ClassIcon(DisplayClass), Loc.T("Class.Display"), false, false));
+            return Window(DeviceManagerTitle(), tree);
+        }
+
+        // 남은 필터 때문에 경고가 뜬 DVD 드라이브, 앞 번호가 예약돼 있어 COM8 이 된 USB 장치
+        public static FrameworkElement Traces()
+        {
+            StackPanel tree = new StackPanel();
+            tree.Children.Add(TreeRow(0, true, ClassIcon(ComputerClass), "DESKTOP-PC", false, false));
+            tree.Children.Add(TreeRow(1, true, ClassIcon(CdClass), Loc.T("Class.CDROM"), false, false));
+            tree.Children.Add(TreeRow(2, null, ClassIcon(CdClass), "HL-DT-ST DVDRAM GH24NSD1", false, true, true));
+            tree.Children.Add(TreeRow(1, true, ClassIcon(PortsClass), Loc.T("Class.Ports"), false, false));
+            tree.Children.Add(TreeRow(2, null, ClassIcon(PortsClass), "USB Serial Port (COM8)", false, true));
+            tree.Children.Add(TreeRow(1, false, ClassIcon(DisplayClass), Loc.T("Class.Display"), false, false));
+            tree.Children.Add(TreeRow(1, false, ClassIcon(NetClass), Loc.T("Class.Net"), false, false));
             return Window(DeviceManagerTitle(), tree);
         }
 
@@ -329,7 +345,7 @@ namespace GhostDrivers
         }
 
         // 장치 관리자 트리 한 줄. expanded: true 펼침, false 접힘, null 끝 항목
-        static FrameworkElement TreeRow(int level, bool? expanded, ImageSource icon, string text, bool ghost, bool selected)
+        static FrameworkElement TreeRow(int level, bool? expanded, ImageSource icon, string text, bool ghost, bool selected, bool warning = false)
         {
             StackPanel row = new StackPanel();
             row.Orientation = Orientation.Horizontal;
@@ -348,7 +364,21 @@ namespace GhostDrivers
             image.Height = 16;
             image.VerticalAlignment = VerticalAlignment.Center;
             if (ghost) image.Opacity = 0.45;   // 숨겨진 장치는 아이콘만 흐리게 (장치 관리자와 같음)
-            row.Children.Add(image);
+            Grid icons = new Grid();
+            icons.Children.Add(image);
+            if (warning)
+            {
+                // 문제 있는 장치의 노란 경고 표시
+                Image mark = new Image();
+                mark.Source = StockIcon(SIID_WARNING, true);
+                mark.Width = 11;
+                mark.Height = 11;
+                mark.HorizontalAlignment = HorizontalAlignment.Right;
+                mark.VerticalAlignment = VerticalAlignment.Bottom;
+                mark.Margin = new Thickness(0, 0, -3, 0);
+                icons.Children.Add(mark);
+            }
+            row.Children.Add(icons);
 
             Border label = new Border();
             label.Margin = new Thickness(4, 0, 0, 0);
@@ -447,6 +477,7 @@ namespace GhostDrivers
 
         const uint SIID_APPLICATION = 2;
         const uint SIID_FOLDER = 3;
+        const uint SIID_WARNING = 78;
 
         static ImageSource ClassIcon(string classGuid)
         {

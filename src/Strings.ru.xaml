@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Изменения можно будет отменить с помощью восстановления системы</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Добавляет около минуты перед началом удаления.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Вести журнал удаления</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Сохраняется в папке с приложением</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Сохраняется в папке log рядом с приложением</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Имя файла: GhostDrivers_дата_время.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">О программе</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Версия {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Можно освободить до {0}</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Сохранить отчёт</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Сначала создавать резервную копию драйверов</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">В папке DriverBackup рядом с приложением и журналами</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Сохраняется в папке DriverBackup рядом с приложением</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Восстановить</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Резервных копий драйверов пока нет.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">Восстановлено драйверов: {0}</sys:String>

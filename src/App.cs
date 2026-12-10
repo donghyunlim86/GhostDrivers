@@ -375,7 +375,7 @@ namespace GhostDrivers
         }
 
         // 각 탭 오른쪽 위의 Windows 화면 예시 (언어가 바뀌면 다시 그림)
-        static readonly string[] ExampleSlots = { "DevicesExample", "AppsExample", "DriversExample", "RenumberExample" };
+        static readonly string[] ExampleSlots = { "DevicesExample", "AppsExample", "DriversExample", "RenumberExample", "TracesExample" };
 
         static void FillExamples()
         {
@@ -383,6 +383,7 @@ namespace GhostDrivers
             Find<ContentControl>("AppsExample").Content = Examples.Apps();
             Find<ContentControl>("DriversExample").Content = Examples.Drivers();
             Find<ContentControl>("RenumberExample").Content = Examples.Renumber();
+            Find<ContentControl>("TracesExample").Content = Examples.Traces();
             FitExamples();
         }
 
@@ -1059,7 +1060,9 @@ namespace GhostDrivers
             try
             {
                 string fileName = "GhostDrivers_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".log";
-                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+                string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log");
+                Directory.CreateDirectory(folder);
+                string path = Path.Combine(folder, fileName);
                 StreamWriter writer = new StreamWriter(path, false, new UTF8Encoding(true));
                 string startedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 writer.WriteLine("# Ghost Drivers " + startedAt + " on " + Environment.MachineName);

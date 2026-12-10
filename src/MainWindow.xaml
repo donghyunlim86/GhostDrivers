@@ -1164,10 +1164,14 @@
           <!-- ── 흔적 페이지 (모두 선택 없음: 하나씩 직접 고름) ──────────── -->
           <Grid x:Name="TracesPage" Margin="40,32,40,0" Visibility="Collapsed">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-            <StackPanel>
-              <TextBlock Text="{DynamicResource NavTraces}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
-              <TextBlock Text="{DynamicResource TracesInfo}" Style="{StaticResource PageDescription}"/>
-            </StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{DynamicResource NavTraces}" Style="{StaticResource TitleText}" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource TracesInfo}" Style="{StaticResource PageDescription}"/>
+              </StackPanel>
+              <ContentControl x:Name="TracesExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
+            </Grid>
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,8">
               <TextBlock Text="{Binding TraceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
               <Button x:Name="TraceRescan" Style="{StaticResource RescanTabButton}"/>

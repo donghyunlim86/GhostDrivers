@@ -41,7 +41,7 @@
   <sys:String x:Key="RestorePointDesc" xml:space="preserve">Änderungen lassen sich mit der Systemwiederherstellung rückgängig machen</sys:String>
   <sys:String x:Key="RestorePointTip" xml:space="preserve">Verzögert den Start des Entfernens um etwa eine Minute.</sys:String>
   <sys:String x:Key="WriteLog" xml:space="preserve">Protokoll der Entfernung speichern</sys:String>
-  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Wird im selben Ordner wie die App gespeichert</sys:String>
+  <sys:String x:Key="WriteLogDesc" xml:space="preserve">Wird im Ordner der App gespeichert, im Unterordner log</sys:String>
   <sys:String x:Key="WriteLogTip" xml:space="preserve">Dateiname: GhostDrivers_Datum_Uhrzeit.log</sys:String>
   <sys:String x:Key="SectionAbout" xml:space="preserve">Info</sys:String>
   <sys:String x:Key="Version" xml:space="preserve">Version {0}</sys:String>
@@ -203,7 +203,7 @@
   <sys:String x:Key="HomeFree" xml:space="preserve">Bis zu {0} können freigegeben werden</sys:String>
   <sys:String x:Key="SaveReport" xml:space="preserve">Bericht speichern</sys:String>
   <sys:String x:Key="Backup" xml:space="preserve">Treiber zuerst sichern</sys:String>
-  <sys:String x:Key="BackupDesc" xml:space="preserve">Wie die Protokolle im Ordner der App gespeichert, im Unterordner DriverBackup</sys:String>
+  <sys:String x:Key="BackupDesc" xml:space="preserve">Wird im Ordner der App gespeichert, im Unterordner DriverBackup</sys:String>
   <sys:String x:Key="Restore" xml:space="preserve">Wiederherstellen</sys:String>
   <sys:String x:Key="BackupNone" xml:space="preserve">Es gibt noch keine Treibersicherungen.</sys:String>
   <sys:String x:Key="RestoreDone" xml:space="preserve">{0} Treiber wiederhergestellt</sys:String>
