@@ -31,7 +31,7 @@ namespace GhostDrivers
 
         static Window window;
         static MainModel model = new MainModel();
-        static List<string> excludeClass = new List<string>();
+        static List<string> excludeClass = new List<string> { "Bluetooth" };   // 꺼져 있는 블루투스 기기를 지우면 페어링이 풀려서
         static List<string> excludeName = new List<string>();
         static string currentPage;
         static string language;   // ini 에 없으면 Windows 표시 언어

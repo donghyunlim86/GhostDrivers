@@ -203,8 +203,8 @@ namespace GhostDrivers
                                          .ToList();
                 switch (key)
                 {
-                    case "excludeclass": excludeClass.AddRange(list); break;
-                    case "excludename": excludeName.AddRange(list); break;
+                    case "excludeclass": excludeClass.Clear(); excludeClass.AddRange(list); break;
+                    case "excludename": excludeName.Clear(); excludeName.AddRange(list); break;
                     case "restorepoint": model.RestorePoint = flag; break;
                     case "log": model.WriteLog = flag; break;
                     case "backup": model.Backup = flag; break;

@@ -10,7 +10,7 @@ A small, free Windows app that finds the devices you unplugged long ago, and the
 
 ## Hi there
 
-I'm not a developer. I'm an industrial designer who just loves building PCs.
+I'm not a developer. I'm a Korean industrial designer who just loves building PCs.
 
 I swap parts all the time, and Windows remembers every single one. Device Manager fills up with greyed-out devices I don't even own anymore. Removing them one by one took forever, so I made this little app for myself, with a lot of help from AI.
 
@@ -31,13 +31,13 @@ I'm still learning, so there are surely things I got wrong. If you find one, ple
 - Can create a **system restore point** before removing (off by default, turn it on in Settings)
 - **Updates itself** when you press Update. It only installs versions signed by the author. The check on GitHub when the app starts can be turned off in Settings
 - Writes a removal log to the `log` folder next to the app
-- `GhostDrivers.ini` lets you keep device types or names out of **Select all** (e.g. Bluetooth)
+- Keeps Bluetooth devices out of **Select all**, so they stay paired. You can choose other device types or names in Settings
 - Windows 11 Fluent design, light and dark mode
 - 10 languages: English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The first run follows your Windows display language
 
 ## Usage
 
-1. Download `GhostDrivers.exe` and `GhostDrivers.ini` from the [latest release](../../releases/latest) and put them in the same folder.
+1. Download `GhostDrivers.exe` from the [latest release](../../releases/latest) and put it in a folder of its own.
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
 3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 
@@ -55,7 +55,7 @@ GhostDrivers.exe /report [file]
 GhostDrivers.exe /remove devices|drivers|all [/olderthan days] [/restorepoint] [/backup]
 ```
 
-`/report` saves what was found and removes nothing. `/remove` removes **without asking**, except what `GhostDrivers.ini` excludes. Use `start /wait` to wait for it and get the exit code: 0 done, 1 some items failed, 2 wrong command, 3 no restore point, 4 scan failed.
+`/report` saves what was found and removes nothing. `/remove` removes **without asking**, except what you keep out of **Select all** in Settings. Use `start /wait` to wait for it and get the exit code: 0 done, 1 some items failed, 2 wrong command, 3 no restore point, 4 scan failed.
 
 ## Build
 

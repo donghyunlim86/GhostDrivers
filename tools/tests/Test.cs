@@ -130,8 +130,12 @@ static class Test {
     StartMenu.Folder=AppDomain.CurrentDomain.BaseDirectory; string lnk=System.IO.Path.Combine(StartMenu.Folder,"Ghost Drivers.lnk"); System.IO.File.Delete(lnk);
     m.InStartMenu=true; bool made=System.IO.File.Exists(lnk)&&StartMenu.IsAdded&&m.InStartMenu; m.InStartMenu=false; Check("start menu shortcut added and removed",made&&!System.IO.File.Exists(lnk)&&!StartMenu.IsAdded);
     m.RestorePoint=false; m.Backup=false; m.ScanOnStart=false; Pick("OldBox","12");
+    Check("Bluetooth kept out of Select all without a settings file",F<List<string>>("excludeClass").SequenceEqual(new[]{"Bluetooth"}));
     Click(w,"ExcludeButton"); foreach(CheckBox x in ((Panel)w.FindName("ExcludeList")).Children) x.IsChecked=(string)x.Tag=="Net"; ((TextBox)w.FindName("ExcludeNames")).Text="Citrix,  VMware"; Click(w,"ExcludeSave");
     Check("exclusions saved",I().Contains("ExcludeClass=Net")&&I().Contains("ExcludeName=Citrix,VMware")&&((TextBlock)w.FindName("ExcludedText")).Text.Contains("VMware")&&!((FrameworkElement)w.FindName("ExcludeOverlay")).IsVisible);
+    Action load=()=>typeof(App).GetMethod("LoadConfig",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null);
+    load(); Check("settings file replaces the default",F<List<string>>("excludeClass").SequenceEqual(new[]{"Net"})&&F<List<string>>("excludeName").Count==2);
+    System.IO.File.WriteAllText(ini,I().Replace("ExcludeClass=Net","ExcludeClass=")); load(); Check("an empty list stays empty",F<List<string>>("excludeClass").Count==0);
     Click(w,"HomeDrivers"); Check("card opens tab",((FrameworkElement)w.FindName("DriversPage")).IsVisible && !((FrameworkElement)w.FindName("HomePage")).IsVisible);
     Action beg=()=>typeof(App).GetMethod("BegForCoffee",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null); Func<string,bool> see=x=>((FrameworkElement)w.FindName(x)).IsVisible;
     beg(); await Task.Delay(100); Check("begs on Home after a cleanup",see("HomePage")&&see("CoffeeButton")&&see("CoffeeLater")&&!see("RescanButton")&&ghost.Mood==GhostMood.Begging&&ghost.Child!=null);

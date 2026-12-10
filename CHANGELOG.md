@@ -17,6 +17,7 @@
 - Fixed the switches in Settings going back to their defaults when the app restarts
 - The ghost on Home is drawn as vectors, and its eyes and steering wheel follow your mouse. It floats gently, and gets busy while scanning
 - Settings: **Add to Start menu**
+- Just one file now: `GhostDrivers.ini` is created when you change a setting. Bluetooth devices are kept out of **Select all** from the start
 - When a cleanup is finished, the ghost may hold out an empty cup. A coffee link is also at the bottom of Settings
 - Faster: the app opens sooner, and long lists open and resize smoothly however many ghosts there are
 - Removal logs are now kept in the `log` folder next to the app
