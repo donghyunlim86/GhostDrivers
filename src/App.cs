@@ -81,7 +81,8 @@ namespace GhostDrivers
             window.DataContext = model;
             Loc.Use(Loc.Language, window);
             Fluent.Attach(window);
-            AppIcon.Attach(window, "TitleIcon", "StartIcon", "AboutIcon");
+            AppIcon.Attach(window, "TitleIcon", "AboutIcon");
+            Find<Border>("StartIcon").Child = new GhostIcon();
             Wire();
 
 #if PREVIEW

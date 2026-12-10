@@ -1339,7 +1339,7 @@
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0">
-              <Image x:Name="StartIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
+              <Border x:Name="StartIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
               <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding IntroVisibility}"/>

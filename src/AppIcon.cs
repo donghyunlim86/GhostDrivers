@@ -14,7 +14,7 @@ namespace GhostDrivers
 {
     static class AppIcon
     {
-        // app.ico 안의 크기별 그림들 + 시작 화면용 큰 그림 (icon-512.png, .ico 에는 256px 까지만 들어감)
+        // app.ico 안의 크기별 그림들
         static BitmapFrame[] frames;
 
         // ── 창에 붙이기 ──────────────────────────────────
@@ -25,8 +25,6 @@ namespace GhostDrivers
             if (frames.Length == 0) return;
 
             window.Icon = Largest();
-            BitmapFrame big = LoadBig();
-            if (big != null) frames = frames.Concat(new[] { big }).ToArray();
 
             // 배율은 창이 화면에 뜬 뒤에야 알 수 있고, 다른 모니터로 옮기면 바뀜
             Action applyAll = () =>
@@ -68,19 +66,6 @@ namespace GhostDrivers
         }
 
         // ── app.ico 읽기 ─────────────────────────────────
-
-        static BitmapFrame LoadBig()
-        {
-            try
-            {
-                using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("icon-512.png"))
-                    return stream == null ? null : BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-            }
-            catch
-            {
-                return null;
-            }
-        }
 
         // exe 에 넣어 둔 app.ico 를 읽음. 없거나 깨져 있으면 빈 배열 (아이콘 없이 실행)
         static BitmapFrame[] LoadFrames()

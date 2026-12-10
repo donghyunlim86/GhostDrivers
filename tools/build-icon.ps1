@@ -120,6 +120,3 @@ if ($PngDir -ne "") {
 # 2) PNG 들을 그대로 .ico 하나로 묶기
 & powershell -NoProfile -ExecutionPolicy Bypass -File $makeIcon -PackDir $pngOut -Ico $Ico
 Remove-Item $pngOut -Recurse -Force
-
-# 3) 앱 시작 화면용 큰 그림 (화면 배율이 높아도 선명하게)
-& powershell -NoProfile -ExecutionPolicy Bypass -File $makeIcon -Svg (Join-Path $projectRoot "assets\icon-glass.svg") -Edge -Only 512 -PngDir (Split-Path $Ico -Parent)

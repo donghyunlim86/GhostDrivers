@@ -35,7 +35,6 @@ if "%OUT%"=="" set "OUT=%~dp0GhostDrivers.exe"
   /resource:"%~dp0src\Strings.pt-BR.xaml",Strings.pt-BR.xaml ^
   /resource:"%~dp0src\Strings.ru.xaml",Strings.ru.xaml ^
   /resource:"%~dp0src\app.ico",app.ico ^
-  /resource:"%~dp0src\icon-512.png",icon-512.png ^
   /out:"%OUT%" "%~dp0src\*.cs"
 if errorlevel 1 (
   echo.
