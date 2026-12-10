@@ -1,5 +1,6 @@
 ﻿// 커피를 구걸하는 유령: 운전대 대신 컵을 듦.
 using System;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -58,7 +59,7 @@ namespace GhostDrivers
             held.Children.Add(Bake(area, scale * Zoom, Shadow(cup, 2)));
             held.Children.Add(Fill(cup, Seen(Behind(Fill(ghost, red)), Frost())));
             held.Children.Add(Bake(area, scale * Zoom,
-                Lit(light, Rim(cup, 1.5, 0.8, 0.35)), Lit(light, Rim(cup, 1.6, 1.1, 0.95)), Coffee(), Bean()));
+                Lit(light, Rim(cup, 1.5, 0.8, 0.35)), Lit(light, Rim(cup, 1.6, 1.1, 0.95)), Coffee()));
 
             Path paleCup = Fill(cup, Brushes.White);
             paleCup.Opacity = 0.55;
@@ -70,29 +71,25 @@ namespace GhostDrivers
             }
         }
 
-        // 컵 속: 구걸할 땐 비어 있고, 고마울 땐 김이 나는 커피
+        // 비치는 컵 속: 구걸할 땐 바닥에 한 모금만, 고마울 땐 가득
         Canvas Coffee()
         {
             Canvas inside = new Canvas();
-            inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 145), 25, 7), new SolidColorBrush(Rgb(0xD96B1B36))));
-            if (Mood == GhostMood.Begging) return inside;
-            inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 144), 24, 6.2), new SolidColorBrush(Rgb(0xFF7A4A35))));
+            bool empty = Mood == GhostMood.Begging;
+            Point top = new Point(136, empty ? 196 : 149);   // 커피 높이
+            double wide = empty ? 18.4 : 24.4, high = empty ? 4.4 : 6.4;
+
+            inside.Children.Add(Fill(new EllipseGeometry(new Point(136, 145), 25, 7), Linear(0, 0, 0, 1, Stop(0xB3D4405C, 0), Stop(0x66FFFFFF, 1))));
+            Geometry coffee = Geometry.Parse(string.Format(CultureInfo.InvariantCulture,
+                "M{0},{1} L{2},{1} L153.6,201.5 C152.5,205 145,207 136,207 C127,207 119.5,205 118.4,201.5 Z", top.X - wide, top.Y, top.X + wide));
+            inside.Children.Add(Fill(coffee, new SolidColorBrush(Rgb(0xFF6A3D2B))));
+            inside.Children.Add(Fill(new EllipseGeometry(top, wide, high), new SolidColorBrush(Rgb(0xFF8E5A42))));
+            if (empty) return inside;
+
             Path steam = Line("M122,146 q-4.5,-4 0,-8 t0,-8 t0,-8 M136,147 q-4.5,-5.25 0,-10.5 t0,-10.5 t0,-10.5 M150,146 q-4.5,-4 0,-8 t0,-8 t0,-8", Colors.White, 3);
             steam.Stroke = Linear(0, 0, 0, 1, Stop(0x33FFFFFF, 0), Stop(0xE6FFFFFF, 0.6), Stop(0xE6FFFFFF, 1));   // 위로 갈수록 옅어짐
             inside.Children.Add(steam);
             return inside;
-        }
-
-        static Canvas Bean()
-        {
-            Canvas bean = new Canvas();
-            bean.Children.Add(Fill(new EllipseGeometry(new Point(), 8, 11), new SolidColorBrush(Rgb(0xFF7A4A35))));
-            bean.Children.Add(Line("M0,-10 Q-5,-3 0,0 Q5,3 0,10", Rgb(0xFFF6DCCB), 2));
-            TransformGroup place = new TransformGroup();
-            place.Children.Add(new RotateTransform(30));
-            place.Children.Add(new TranslateTransform(CupCenter.X, CupCenter.Y));
-            bean.RenderTransform = place;
-            return bean;
         }
 
         static Path Line(string shape, Color color, double width)
