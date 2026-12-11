@@ -52,6 +52,24 @@
   .card b { display: block; font-size: 17px; margin-bottom: 6px; }
   .card span { color: var(--muted); font-size: 15px; }
 
+  .tabs { display: grid; gap: 72px; }
+  .tab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+  .tab:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+  .tab:nth-child(even) img { order: 2; }
+  .tab img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(27,27,31,.10); }
+  .tab h3 { font-size: 24px; margin: 0 0 10px; }
+  .tab p { color: var(--muted); margin: 0 0 10px; }
+  .tab ul { color: var(--muted); margin: 0; padding-left: 20px; font-size: 15px; }
+  .story { max-width: 760px; margin: 0 auto; }
+  .story > p { color: var(--muted); font-size: 17px; }
+  .steps { list-style: none; padding: 0; margin: 36px 0 0; border-left: 2px solid var(--line); }
+  .steps li { position: relative; padding: 0 0 28px 28px; }
+  .steps li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
+  .steps b { display: block; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .then-now { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 32px 0 8px; color: var(--muted); font-size: 14px; text-align: center; }
+  .then-now img { width: 96px; height: 96px; display: block; margin: 0 auto 6px; }
+  .then-now .arrow { font-size: 28px; color: var(--pink); }
   .safe { background: var(--pink-soft); }
   .safe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 32px; max-width: 900px; margin: 0 auto; }
   .safe-item { display: flex; gap: 14px; align-items: flex-start; }
@@ -74,6 +92,8 @@
   footer a { margin-left: 20px; }
 
   @media (max-width: 760px) {
+    .tab, .tab:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+    .tab:nth-child(even) img { order: 0; }
     nav .links a:not(:last-child) { display: none; }
     .about { grid-template-columns: 1fr; }
     section { padding: 64px 0; }
@@ -87,7 +107,7 @@
     <nav>
       <a class="brand" href="#"><img src="ghost.svg" alt="">Ghost Drivers</a>
       <div class="links">
-        <a href="#finds">What it finds</a>
+        <a href="#tour">A look inside</a>
         <a href="#safe">Why it's safe</a>
         <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
       </div>
@@ -109,16 +129,26 @@
   </div>
 </header>
 
-<section id="finds">
+<section id="tour">
   <div class="wrap">
-    <h2>What it finds</h2>
-    <p class="sub">Things Device Manager hides, and Windows never cleans up on its own.</p>
-    <div class="finds">
-      <div class="card"><b>Devices</b><span>Greyed-out devices that aren't connected anymore, with when each was last seen.</span></div>
-      <div class="card"><b>Driver packages</b><span>Old oem*.inf drivers no device uses, and how much space each one takes.</span></div>
-      <div class="card"><b>Apps</b><span>Apps whose uninstall failed or left traces behind.</span></div>
-      <div class="card"><b>Numbered names</b><span>The "#2" on a device, or "Network 2", that Windows adds.</span></div>
-      <div class="card"><b>Traces</b><span>Leftover device filters and COM ports reserved for nothing.</span></div>
+    <h2>A look inside</h2>
+    <p class="sub">One scan, five tabs. Each tab cleans up one kind of leftover.</p>
+    <div class="tabs">
+      <div class="tab"><img src="screens/home.png" alt="Home after a scan, with a count for each tab">
+        <div><h3>Home</h3><p>Press Scan and see what's left behind, tab by tab, and how much space you can free. Click a count to jump to that tab.</p></div></div>
+      <div class="tab"><img src="screens/devices.png" alt="The Devices tab listing devices that are no longer connected">
+        <div><h3>Devices</h3><p>Devices that aren't connected anymore, grouped by type like Device Manager.</p>
+        <ul><li>Shows when each one was last connected</li><li><b>Select older than 1 year</b> picks the ones you've likely stopped using</li><li>Bluetooth stays out of Select all, so it stays paired</li></ul></div></div>
+      <div class="tab"><img src="screens/apps.png" alt="The Apps tab listing apps that left traces behind">
+        <div><h3>Apps</h3><p>Apps whose uninstall failed or left their entry behind in Installed apps.</p></div></div>
+      <div class="tab"><img src="screens/drivers.png" alt="The Driver packages tab with sizes">
+        <div><h3>Driver packages</h3><p>Third-party driver packages (oem*.inf) that no device uses, including old versions replaced by newer ones.</p>
+        <ul><li>Shows how much space each one takes</li><li>A driver used by a connected device is never touched</li><li>Can back them up first and restore them later</li></ul></div></div>
+      <div class="tab"><img src="screens/renumber.png" alt="The Numbered names tab">
+        <div><h3>Numbered names</h3><p>The "#2" Windows adds to a device when an old one was left behind, and "Ethernet 2" or "Network 2" in your network names. Pick one, and it gets its plain name back.</p></div></div>
+      <div class="tab"><img src="screens/traces.png" alt="The Traces tab">
+        <div><h3>Traces</h3><p>Leftover device filters whose driver is gone, which can stop a device from working (like code 39 on a DVD drive), and COM port numbers reserved for nothing.</p>
+        <ul><li>Filters are always backed up first</li><li>Windows' own filters are never touched</li></ul></div></div>
     </div>
   </div>
 </section>
@@ -138,14 +168,24 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap about">
-    <div class="ghost-tile"><img src="ghost.svg" alt="The Ghost Drivers ghost holding a steering wheel"></div>
-    <div>
-      <h2>Made by a PC builder, not a company</h2>
-      <p>I'm a Korean industrial designer who loves building PCs. I swap parts all the time, and Windows remembers every one of them. Removing them one by one took forever, so I made this little app for myself, with a lot of help from AI.</p>
-      <p>It's free, and it will stay free. If it helps you, a <a href="https://ko-fi.com/donghyunlim86">coffee</a> makes the ghost very happy.</p>
+<section id="story">
+  <div class="wrap story">
+    <h2>It started very small</h2>
+    <p class="sub">A plain little tool, made for one PC: mine.</p>
+    <div class="then-now">
+      <div><img src="v09-icon.png" alt="The first icon: a blue line drawing of a ghost and a steering wheel">RemoveGhosts</div>
+      <div class="arrow">→</div>
+      <div><img src="ghost.svg" alt="Today's icon: a red glass ghost holding a steering wheel">Ghost Drivers</div>
     </div>
+    <p>I swap PC parts all the time, and Device Manager kept filling up with devices I didn't own anymore. So I made a little tool for myself and called it RemoveGhosts. It had a line-drawn icon and a 166 KB exe, and it was only ever meant for my own PC.</p>
+    <p>Then I kept going.</p>
+    <ol class="steps">
+      <li><b>v0.9 · RemoveGhosts</b><span>The first build. Devices, apps and driver packages in one window.</span></li>
+      <li><b>v1.0 · Ghost Drivers</b><span>A real name, a ghost holding a steering wheel, a restore point and a removal log.</span></li>
+      <li><b>v1.1</b><span>Ten languages, a start screen, and devices and drivers removed together.</span></li>
+      <li><b>v1.2</b><span>Home, Numbered names and Traces tabs, driver backups, and updates signed by me.</span></li>
+    </ol>
+    <p>It's free, and it will stay free. If it helps you, a <a href="https://ko-fi.com/donghyunlim86">coffee</a> makes the ghost very happy.</p>
   </div>
 </section>
 
