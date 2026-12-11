@@ -10,7 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 
-[assembly: AssemblyVersion("1.2.0")]
+[assembly: AssemblyVersion("1.2.1")]
 [assembly: AssemblyTitle("Ghost Drivers")]
 
 namespace GhostDrivers

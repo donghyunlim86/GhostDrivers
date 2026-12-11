@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1
+
+- More room between the ghost, the title, the cards and the buttons on **Home**. In a short window, Home shrinks to fit
+- Settings now says that Ghost Drivers is free and comes with no warranty
+
 ## v1.2.0
 
 - **One-click update**: when there's a new version, an **Update** button appears above Settings. Press it, and the app downloads the new version, checks its signature and restarts. The check can be turned off in Settings
