@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">正在检查设备…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">正在检查驱动程序包…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">正在匹配应用…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">正在检查应用…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">正在检查编号…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">查鬼完毕</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">共找到 {0} 项。</sys:String>

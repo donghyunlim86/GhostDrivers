@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">Проверка устройств…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Проверка пакетов драйверов…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">Сопоставление приложений…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">Проверка приложений…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Проверка номеров в именах…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">Рейд завершён</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">Найден {0} элемент.|Найдено {0} элемента.|Найдено {0} элементов.</sys:String>

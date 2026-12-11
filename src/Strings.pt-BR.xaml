@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">Verificando dispositivos…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Verificando pacotes de driver…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">Identificando aplicativos…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">Verificando aplicativos…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Verificando nomes numerados…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">Blitz concluída</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">{0} item encontrado.|{0} itens encontrados.</sys:String>

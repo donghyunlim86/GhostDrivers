@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">Checking devices…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Checking driver packages…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">Matching apps…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">Checking apps…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Checking numbered names…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">Patrol complete</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">{0} item found.|{0} items found.</sys:String>

@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">デバイスを確認しています…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">ドライバー パッケージを確認しています…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">アプリを照合しています…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">アプリを確認しています…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">番号を確認しています…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">取り締まり完了</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">全部で {0} 個見つかりました。</sys:String>

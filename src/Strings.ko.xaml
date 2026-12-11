@@ -117,7 +117,7 @@
   <!-- 검사 진행 -->
   <sys:String x:Key="ScanningDevices" xml:space="preserve">장치 확인 중…</sys:String>
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">드라이버 패키지 확인 중…</sys:String>
-  <sys:String x:Key="ScanningApps" xml:space="preserve">앱 연결 중…</sys:String>
+  <sys:String x:Key="ScanningApps" xml:space="preserve">앱 확인 중…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">번호 확인 중…</sys:String>
   <sys:String x:Key="ScanDone" xml:space="preserve">단속 완료</sys:String>
   <sys:String x:Key="ScanTotal" xml:space="preserve">모두 {0}개를 찾았습니다.</sys:String>
