@@ -1,6 +1,6 @@
 ﻿// 시작 화면의 움직이는 유령 아이콘. 눈동자와 운전대가 마우스를 따라감.
 // 유리 효과(흐림·빛 번짐)는 비싸므로 부품마다 한 번만 그려 두고(Bake), 그 뒤로는 옮기고 돌리기만 함.
-// 그림은 assets\icon-glass.svg 와 같은 도형을 벡터로 그린 것 (좌표도 SVG 와 같음).
+// 그림은 assets\icon-ghost.svg 와 같은 도형을 벡터로 그린 것 (좌표도 SVG 와 같음).
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -19,7 +19,6 @@ namespace GhostDrivers
 
     partial class GhostIcon : Viewbox
     {
-        const string TileShape = "M167.949,0 C193.303,0 205.98,0 217.412,3.773 L219.626,4.315 C234.525,9.738 246.262,21.475 251.685,36.374 L252.227,38.588 C256,50.02 256,62.697 256,88.051 L256,167.949 C256,193.303 256,205.98 252.227,217.412 L251.685,219.626 C246.262,234.525 234.525,246.262 219.626,251.685 L217.412,252.227 C205.98,256 193.303,256 167.949,256 L88.051,256 C62.697,256 50.02,256 38.588,252.227 L36.374,251.685 C21.475,246.262 9.738,234.525 4.315,219.626 L3.773,217.412 C0,205.98 0,193.303 0,167.949 L0,88.051 C0,62.697 0,50.02 3.773,38.588 L4.315,36.374 C9.738,21.475 21.475,9.738 36.374,4.315 L38.588,3.773 C50.02,0 62.697,0 88.051,0 Z";
         const string GhostShape = "M200,197.5 L200,112 A64,64 0 0 0 72,112 L72,197.5 A20.5,20.5 0 0 0 107,212 A10.25,10.25 0 0 1 121.5,212 A20.5,20.5 0 0 0 150.5,212 A10.25,10.25 0 0 1 165,212 A20.5,20.5 0 0 0 200,197.5 Z";
 
         static readonly Point WheelCenter = new Point(112, 164);
@@ -82,8 +81,6 @@ namespace GhostDrivers
             set { SetValue(MoodProperty, value); }
         }
 
-        public bool HasTile = true;   // 뒤의 남색 타일을 그릴지
-
         void ChangeMood()
         {
             Pose(Rest, Rest, 0);
@@ -130,7 +127,7 @@ namespace GhostDrivers
         Vector GazeAt(Point mouse, Point eye)
         {
             double scale = ActualWidth / 256;
-            Vector away = mouse - new Point((128 + (eye.X - 132.5) * 1.18) * scale, (128 + (eye.Y - 132.5) * 1.18) * scale);
+            Vector away = mouse - new Point((128 + (eye.X - MiddleX) * Zoom) * scale, (128 + (eye.Y - 132.5) * Zoom) * scale);
             double distance = away.Length;
             if (distance < 0.5) return new Vector();
             double strength = Math.Min(1, distance / GazeDistance);
@@ -274,24 +271,17 @@ namespace GhostDrivers
 
         FrameworkElement Draw()
         {
-            Geometry tile = Geometry.Parse(TileShape), ghost = Geometry.Parse(GhostShape), wheel = Wheel();
+            Geometry ghost = Geometry.Parse(GhostShape), wheel = Wheel();
             Brush red = Linear(0.3, 0, 0.7, 1, Stop(0xFFFF6E72, 0), Stop(0xFFE83A55, 1));
 
             Canvas root = new Canvas();
             root.Width = root.Height = 256;
 
-            // ① 배경 타일
-            Rect tileLight = new Rect(0, 0, 256, 256);
-            if (HasTile) root.Children.Add(Bake(tileLight, scale,
-                Fill(tile, Linear(0.15, 0, 0.85, 1, Stop(0xFF4B5FCB, 0), Stop(0xFF2B2D7A, 0.45), Stop(0xFF171340, 1))),
-                Lit(tileLight, Rim(tile, 7, 6, 0.45)),
-                Lit(tileLight, Rim(tile, 1.6, 1.1, 0.95 * 0.7))));
-
             Canvas figure = new Canvas();
-            figure.RenderTransform = new MatrixTransform(Zoom, 0, 0, Zoom, 128 - 132.5 * Zoom, 128 - 132.5 * Zoom);
+            figure.RenderTransform = new MatrixTransform(Zoom, 0, 0, Zoom, 128 - MiddleX * Zoom, 128 - 132.5 * Zoom);
             root.Children.Add(figure);
 
-            // ② 유령
+            // ① 유령
             Canvas body = new Canvas();
             body.RenderTransform = bodyMove;
             figure.Children.Add(body);
@@ -327,7 +317,7 @@ namespace GhostDrivers
                 return root;
             }
 
-            // ③ 운전대 (서리 유리): 뒤의 유령이 뿌옇게 비침
+            // ② 운전대 (서리 유리): 뒤의 유령이 뿌옇게 비침
             Rect wheelArea = new Rect(62, 114, 100, 100);
             FrameworkElement wheelShadow = Bake(wheelArea, scale * Zoom, Shadow(wheel, 0));
             Spin(wheelShadow, wheelArea);
@@ -349,7 +339,7 @@ namespace GhostDrivers
             Spin(wheelRim, wheelArea);
             figure.Children.Add(Lit(new Rect(71, 123, 82, 82), wheelRim));
 
-            // ④ 손 (빨간 유리): 뒤의 유령과 운전대가 비침
+            // ③ 손 (빨간 유리): 뒤의 유령과 운전대가 비침
             Path paleWheel = Fill(wheel, Brushes.White);
             paleWheel.Opacity = 0.55;
             Brush handFill = Seen(
@@ -383,7 +373,9 @@ namespace GhostDrivers
             return Cover(Absolute(new Point(62, -40), new Point(198, 300), Stop(0xD1FF8E86, 0), Stop(0xE6E02A4A, 1)));
         }
 
-        const double Zoom = 1.18;
+        // 운전 중엔 칸에 꽉 차게, 커피 컵을 들 땐 조금 작게
+        double Zoom { get { return Mood == GhostMood.Driving ? 1.42 : 1.18; } }
+        double MiddleX { get { return Mood == GhostMood.Driving ? 130.5 : 132.5; } }
 
         // 운전대 중심으로 돌림
         void Spin(FrameworkElement part, Rect area)
@@ -505,7 +497,7 @@ namespace GhostDrivers
         {
             Canvas blurred = new Canvas();
             blurred.Effect = Blur(3.2);
-            blurred.Children.Add(Cover(new SolidColorBrush(Rgb(0xFF2A2C78))));
+            blurred.Children.Add(Cover(new SolidColorBrush(Rgb(0xFFE83A55))));
             foreach (UIElement part in parts) blurred.Children.Add(part);
             return blurred;
         }

@@ -68,7 +68,7 @@ build.cmd
 | Path | Contents |
 |---|---|
 | `src/` | C# source, window layout (`MainWindow.xaml`), themes, `Strings.<language>.xaml` text |
-| `assets/` | App icon sources (glass / flat / 16px pixel art) |
+| `assets/` | App icon sources (glass / flat / 16px pixel art; `icon-glass.svg` is the version with a background, for banners) |
 | `tools/build-icon.ps1` | Icon sources → `src/app.ico` |
 | `tools/check-strings.ps1` | Checks every language for missing text |
 | `tools/make-key.ps1`, `tools/sign.ps1` | Make the update key, sign a release |

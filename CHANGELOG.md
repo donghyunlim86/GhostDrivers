@@ -3,6 +3,7 @@
 ## v1.2.0
 
 - **One-click update**: when there's a new version, an **Update** button appears above Settings. Press it, and the app downloads the new version, checks its signature and restarts. The check can be turned off in Settings
+- New app icon: a bigger ghost with no background, easier to see at small sizes
 - New **Home** tab: scan everything, see the counts and jump to a tab
 - Each tab can be scanned on its own. The lists also update by themselves when you plug in or unplug a device, and after a removal. Your selection is kept
 - Each tab shows what it cleans up, as a small picture of the Windows screen it comes from: Device Manager, Installed apps or the driver store

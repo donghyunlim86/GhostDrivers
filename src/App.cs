@@ -79,7 +79,7 @@ namespace GhostDrivers
             GhostIcon ghost = new GhostIcon();
             ghost.SetBinding(GhostIcon.ScanningProperty, "IsScanning");
             Find<Border>("StartIcon").Child = ghost;
-            GhostIcon beggar = new GhostIcon { HasTile = false, Width = 142, Height = 142 };
+            GhostIcon beggar = new GhostIcon { Width = 142, Height = 142 };
             beggar.SetBinding(GhostIcon.MoodProperty, "AboutMood");
             Find<Canvas>("AboutGhost").Children.Add(beggar);
             Wire();

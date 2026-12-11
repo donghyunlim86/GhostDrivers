@@ -1,7 +1,7 @@
 @echo off
 rem Windows에 기본 포함된 .NET Framework C# 컴파일러로 GhostDrivers.exe 를 빌드합니다. (별도 설치 불필요)
 rem 소스: src\*.cs (동작)  +  src\MainWindow.xaml (화면 디자인, exe 안에 포함됨)
-rem 아이콘: src\app.ico (tools\build-icon.ps1 로 assets\icon-glass.svg · icon-flat.svg · icon-16.txt 에서 생성)
+rem 아이콘: src\app.ico (tools\build-icon.ps1 로 assets\icon-ghost.svg · icon-flat.svg · icon-16.txt 에서 생성)
 setlocal
 chcp 65001 >nul
 set "FW=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319"

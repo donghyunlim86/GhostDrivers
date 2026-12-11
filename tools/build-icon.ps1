@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 
 # ── 단계 설정: 어떤 크기에 어떤 그림을 쓸지 (여기만 고치면 됨) ───────────────────
 $tiers = @(
-  @{ Kind = "svg";   File = "assets\icon-glass.svg"; Edge = $true;  Sizes = 256, 64, 48 }
+  @{ Kind = "svg";   File = "assets\icon-ghost.svg"; Edge = $true;  Sizes = 256, 64, 48 }
   @{ Kind = "svg";   File = "assets\icon-flat.svg";  Edge = $false; Sizes = 40, 32, 24, 20 }
   @{ Kind = "pixel"; File = "assets\icon-16.txt";                    Sizes = 16 }
 )
