@@ -4,7 +4,7 @@
 
 A small, free Windows app that finds the devices you unplugged long ago, and the drivers and apps they left behind, and helps you clear them out.
 
-<p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a></p>
+<p align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-latest%20release-0067C0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the latest release"></a> <a href="https://donghyunlim86.github.io/GhostDrivers/"><img src="https://img.shields.io/badge/Website-ghost%20drivers-E83A55?style=for-the-badge" alt="Visit the website"></a></p>
 
 <p align="center"><img src="docs/home.png" width="800" alt="The Home screen of Ghost Drivers"></p>
 
