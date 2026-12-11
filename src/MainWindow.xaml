@@ -1543,9 +1543,11 @@
           <Grid x:Name="HomePage" Grid.RowSpan="2">
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0">
+            <!-- 창이 낮으면 통째로 줄임 (간격을 넓혀서 최소 크기 창에서 넘칠 수 있음) -->
+            <Viewbox StretchDirection="DownOnly" Margin="40,24">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
               <Border x:Name="StartIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
-              <TextBlock Text="{Binding HomeTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
+              <TextBlock Text="{Binding HomeTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,48,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding ScanVisibility}"/>
               <TextBlock Text="{Binding ScanError}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,8,0,0"
@@ -1565,7 +1567,7 @@
                 </Border>
               </StackPanel>
               <!-- 누르면 그 탭으로 -->
-              <Viewbox StretchDirection="DownOnly" Margin="0,16,0,0" Visibility="{Binding CardsVisibility}">
+              <Viewbox StretchDirection="DownOnly" Margin="0,32,0,0" Visibility="{Binding CardsVisibility}">
               <UniformGrid Rows="1" Width="645">
                 <Button x:Name="HomeDevices" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[0]}"/>
                 <Button x:Name="HomeApps" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[1]}"/>
@@ -1574,7 +1576,7 @@
                 <Button x:Name="HomeTraces" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[4]}"/>
               </UniformGrid>
               </Viewbox>
-              <Grid MinHeight="40" Margin="0,32,0,0">
+              <Grid MinHeight="40" Margin="0,48,0,0">
                 <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" HorizontalAlignment="Center" MinWidth="160" Padding="24,0" Visibility="{Binding ScanVisibility}">
                   <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="14"/>
@@ -1611,6 +1613,7 @@
               </Grid>
               <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding ScanVisibility}"/>
             </StackPanel>
+            </Viewbox>
           </Grid>
 
           <!-- ── 제거 결과 ──────────── -->
