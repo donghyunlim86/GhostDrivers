@@ -1518,6 +1518,7 @@
                   </Button>
                 </Grid>
               </Border>
+              <TextBlock Text="{DynamicResource Disclaimer}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="1,16,0,0"/>
             </StackPanel>
           </ScrollViewer>
 

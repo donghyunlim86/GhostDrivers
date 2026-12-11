@@ -92,3 +92,5 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 [MIT](LICENSE)
+
+Ghost Drivers is free and comes with no warranty. The developer isn't liable for any problems or damage caused by using it.

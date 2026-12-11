@@ -254,6 +254,7 @@
   <sys:String x:Key="Save" xml:space="preserve">Сохранить</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">Открыть папку</sys:String>
 
+  <sys:String x:Key="Disclaimer" xml:space="preserve">Ghost Drivers распространяется бесплатно и без гарантий. Разработчик не несёт ответственности за проблемы или ущерб, возникшие при использовании.</sys:String>
   <!-- Coffee -->
   <sys:String x:Key="CoffeeTitle" xml:space="preserve">Ваша поддержка помогает развивать приложение</sys:String>
   <sys:String x:Key="CoffeeNote" xml:space="preserve">Чашка кофе приближает следующее обновление</sys:String>

@@ -254,6 +254,7 @@
   <sys:String x:Key="Save" xml:space="preserve">儲存</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">開啟資料夾</sys:String>
 
+  <sys:String x:Key="Disclaimer" xml:space="preserve">Ghost Drivers 免費提供，不附帶任何保證。因使用本應用程式產生的問題或損失，開發者概不負責。</sys:String>
   <!-- Coffee -->
   <sys:String x:Key="CoffeeTitle" xml:space="preserve">您的支持讓這個應用程式持續更新</sys:String>
   <sys:String x:Key="CoffeeNote" xml:space="preserve">一杯咖啡，就能支持下一次更新</sys:String>

@@ -254,6 +254,7 @@
   <sys:String x:Key="Save" xml:space="preserve">Guardar</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">Abrir carpeta</sys:String>
 
+  <sys:String x:Key="Disclaimer" xml:space="preserve">Ghost Drivers es gratuito y se ofrece sin garantía. El desarrollador no se hace responsable de los problemas o daños derivados de su uso.</sys:String>
   <!-- Coffee -->
   <sys:String x:Key="CoffeeTitle" xml:space="preserve">Tu apoyo mantiene viva esta aplicación</sys:String>
   <sys:String x:Key="CoffeeNote" xml:space="preserve">Un café ayuda a crear la próxima actualización</sys:String>

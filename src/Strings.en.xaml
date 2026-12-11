@@ -254,6 +254,7 @@
   <sys:String x:Key="Save" xml:space="preserve">Save</sys:String>
   <sys:String x:Key="OpenFolder" xml:space="preserve">Open folder</sys:String>
 
+  <sys:String x:Key="Disclaimer" xml:space="preserve">Ghost Drivers is free and comes with no warranty. The developer isn’t liable for any problems or damage caused by using it.</sys:String>
   <!-- Coffee -->
   <sys:String x:Key="CoffeeTitle" xml:space="preserve">Your support keeps this app going</sys:String>
   <sys:String x:Key="CoffeeNote" xml:space="preserve">A cup of coffee helps me make the next update</sys:String>
