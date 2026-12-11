@@ -119,8 +119,9 @@
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Checking driver packages…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">Matching apps…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Checking numbered names…</sys:String>
-  <sys:String x:Key="ScanWaiting" xml:space="preserve">Waiting</sys:String>
-  <sys:String x:Key="ScanFound" xml:space="preserve">{0} found</sys:String>
+  <sys:String x:Key="ScanDone" xml:space="preserve">Patrol complete</sys:String>
+  <sys:String x:Key="ScanTotal" xml:space="preserve">{0} item found.|{0} items found.</sys:String>
+  <sys:String x:Key="ScanNone" xml:space="preserve">No ghosts in sight.</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} ghost device · removed with it|{0} ghost devices · removed with it</sys:String>

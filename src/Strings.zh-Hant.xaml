@@ -119,8 +119,9 @@
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">正在檢查驅動程式套件…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">正在比對應用程式…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">正在檢查編號…</sys:String>
-  <sys:String x:Key="ScanWaiting" xml:space="preserve">等待中</sys:String>
-  <sys:String x:Key="ScanFound" xml:space="preserve">找到 {0} 個</sys:String>
+  <sys:String x:Key="ScanDone" xml:space="preserve">查鬼完畢</sys:String>
+  <sys:String x:Key="ScanTotal" xml:space="preserve">共找到 {0} 項。</sys:String>
+  <sys:String x:Key="ScanNone" xml:space="preserve">沒有發現幽靈。</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} 個幽靈裝置 · 將一併移除</sys:String>

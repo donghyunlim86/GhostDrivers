@@ -119,8 +119,9 @@
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Проверка пакетов драйверов…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">Сопоставление приложений…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Проверка номеров в именах…</sys:String>
-  <sys:String x:Key="ScanWaiting" xml:space="preserve">Ожидание</sys:String>
-  <sys:String x:Key="ScanFound" xml:space="preserve">Найдено: {0}</sys:String>
+  <sys:String x:Key="ScanDone" xml:space="preserve">Рейд завершён</sys:String>
+  <sys:String x:Key="ScanTotal" xml:space="preserve">Найден {0} элемент.|Найдено {0} элемента.|Найдено {0} элементов.</sys:String>
+  <sys:String x:Key="ScanNone" xml:space="preserve">Фантомов не обнаружено.</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} фантомное устройство · будет удалено вместе с ним|{0} фантомных устройства · будут удалены вместе с ним|{0} фантомных устройств · будут удалены вместе с ним</sys:String>

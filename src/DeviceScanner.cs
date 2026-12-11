@@ -73,12 +73,12 @@ namespace GhostDrivers
         public List<string> GhostUsers = new List<string>();   // 이 드라이버를 쓰는 유령 장치 InstanceId
     }
 
-    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 드라이버 패키지, 2 앱, 3 장치 번호, 4 흔적)의 어디쯤인지
+    // 검사 진행 상황: 몇 번째 단계(0 장치, 1 앱, 2 드라이버 패키지, 3 장치 번호, 4 흔적)의 어디쯤인지
     class ScanProgress
     {
         public const int Devices = 0;
-        public const int Drivers = 1;
-        public const int Apps = 2;
+        public const int Apps = 1;
+        public const int Drivers = 2;
         public const int Renumber = 3;
         public const int Traces = 4;
         public const int StepCount = 5;

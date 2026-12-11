@@ -119,8 +119,9 @@
   <sys:String x:Key="ScanningDrivers" xml:space="preserve">Verificando pacotes de driver…</sys:String>
   <sys:String x:Key="ScanningApps" xml:space="preserve">Identificando aplicativos…</sys:String>
   <sys:String x:Key="ScanningRenumber" xml:space="preserve">Verificando nomes numerados…</sys:String>
-  <sys:String x:Key="ScanWaiting" xml:space="preserve">Aguardando</sys:String>
-  <sys:String x:Key="ScanFound" xml:space="preserve">Encontrados: {0}</sys:String>
+  <sys:String x:Key="ScanDone" xml:space="preserve">Blitz concluída</sys:String>
+  <sys:String x:Key="ScanTotal" xml:space="preserve">{0} item encontrado.|{0} itens encontrados.</sys:String>
+  <sys:String x:Key="ScanNone" xml:space="preserve">Nenhum fantasma à vista.</sys:String>
 
   <!-- 함께 지워지는 것 -->
   <sys:String x:Key="DriverLinkedDevices" xml:space="preserve">{0} dispositivo fantasma · removido junto|{0} dispositivos fantasma · removidos junto</sys:String>

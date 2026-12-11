@@ -145,7 +145,7 @@ namespace GhostDrivers
             foreach (string tab in new[] { "Devices", "Apps", "Drivers", "Renumber", "Traces" })
             {
                 RadioButton nav = Find<RadioButton>("Nav" + tab);
-                Find<Button>("Home" + tab).Click += (s, e) => nav.IsChecked = true;
+                Find<Button>("Home" + tab).Click += (s, e) => { if (model.IsIdle) nav.IsChecked = true; };
             }
             Find<Button>("RemoveButton").Click += (s, e) => AskConfirm();
             Find<Button>("ConfirmCancel").Click += (s, e) => HideConfirm();

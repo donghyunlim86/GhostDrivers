@@ -112,20 +112,19 @@ namespace GhostDrivers
 
         // ── 검사 진행 ────────────────────────────────────
 
-        static readonly string[] ScanTitleKeys = { "ScanningDevices", "ScanningDrivers", "ScanningApps", "ScanningRenumber", "ScanningTraces" };
+        static readonly string[] ScanTitleKeys = { "ScanningDevices", "ScanningApps", "ScanningDrivers", "ScanningRenumber", "ScanningTraces" };
 
         readonly ObservableCollection<ScanStepItem> scanSteps = new ObservableCollection<ScanStepItem>
         {
             new ScanStepItem("", "NavDevices"),
-            new ScanStepItem("", "NavDrivers"),
             new ScanStepItem("", "NavApps"),
+            new ScanStepItem("", "NavDrivers"),
             new ScanStepItem("#", "NavRenumber"),
             new ScanStepItem("Traces", "NavTraces"),
         };
         public ObservableCollection<ScanStepItem> ScanSteps { get { return scanSteps; } }
 
         ScanProgress scan = new ScanProgress();
-        public string ScanTitle { get { return Loc.T(ScanTitleKeys[scan.Step]); } }
         public string ScanCount { get { return scan.Total > 1 ? scan.Done + " / " + scan.Total : ""; } }
         public string ScanCurrent { get { return scan.Current ?? ""; } }
         public double ScanPercent { get { return scan.Percent ?? 100 * scan.Fraction; } }
@@ -154,7 +153,7 @@ namespace GhostDrivers
                     scanSteps[i].Found = progress.Found;
                 }
             }
-            Raise("ScanTitle", "ScanCount", "ScanCurrent", "ScanPercent");
+            Raise("HomeNote", "ScanCount", "ScanCurrent", "ScanPercent");
         }
 
         // 한 번이라도 검사했는지 (그 전엔 시작 화면을 보여 줌)
@@ -162,25 +161,35 @@ namespace GhostDrivers
         public bool HasScanned
         {
             get { return hasScanned; }
-            set { Set(ref hasScanned, value, "HasScanned", "IntroVisibility", "ScanVisibility", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
+            set { Set(ref hasScanned, value, "HasScanned", "ScanVisibility", "CardsVisibility", "HomeTitle", "HomeNote", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
         }
 
         bool isScanning;
         public bool IsScanning
         {
             get { return isScanning; }
-            set { Set(ref isScanning, value, "IsScanning", "ScanVisibility", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
+            set { Set(ref isScanning, value, "IsScanning", "ScanVisibility", "CardsVisibility", "HomeTitle", "HomeNote", "HomeVisibility", "CountsVisibility", "HomeFreeVisibility"); }
         }
 
         string scanError;
         public string ScanError
         {
             get { return scanError; }
-            set { Set(ref scanError, value, "ScanError", "CountsVisibility", "HomeFreeVisibility"); }
+            set { Set(ref scanError, value, "ScanError", "CardsVisibility", "HomeTitle", "CountsVisibility", "HomeFreeVisibility"); }
         }
 
         // 홈: 첫 검사 전엔 소개 + 검사 버튼, 검사 후엔 탭별 개수 + 다시 검사 버튼 (검사 중엔 진행 표시만)
-        public Visibility IntroVisibility { get { return hasScanned ? Visibility.Collapsed : Visibility.Visible; } }
+        public string HomeTitle { get { return Loc.T(CountsVisibility == Visibility.Visible ? "ScanDone" : "StartTitle"); } }
+        public string HomeNote
+        {
+            get
+            {
+                if (isScanning) return Loc.T(ScanTitleKeys[scan.Step]);
+                int total = DeviceCount + AppCount + DriverCount + RenumberCount + TraceCount;
+                return total == 0 ? Loc.T("ScanNone") : Loc.N("ScanTotal", total);
+            }
+        }
+        public Visibility CardsVisibility { get { return isScanning ? Visibility.Visible : CountsVisibility; } }
         public Visibility ScanVisibility { get { return !hasScanned && !isScanning ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility HomeVisibility { get { return hasScanned && !isScanning ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility CountsVisibility
@@ -606,9 +615,21 @@ namespace GhostDrivers
             Raise("DeviceCount", "DriverCount", "DriverEmptyText", "AppCount", "AppEmptyText",
                   "RenumberCount", "RenumberEmptyText", "DeviceNamesVisibility", "NetworksVisibility",
                   "TraceCount", "TraceEmptyText", "FiltersVisibility", "ComPortsVisibility",
-                  "HomeFreeText", "HomeFreeVisibility");
+                  "HomeFreeText", "HomeFreeVisibility", "HomeNote");
+            ShowCounts();
             foreach (AppItem app in Apps) app.RefreshAll();
             OnSelectionChanged();
+        }
+
+        // 홈의 상자에 지금 개수를 적음
+        void ShowCounts()
+        {
+            int[] counts = { DeviceCount, AppCount, DriverCount, RenumberCount, TraceCount };
+            for (int i = 0; i < counts.Length; i++)
+            {
+                scanSteps[i].Found = counts[i];
+                scanSteps[i].State = ScanStepItem.Done;
+            }
         }
 
         // ── 데이터 채우기 ────────────────────────────────
@@ -637,7 +658,8 @@ namespace GhostDrivers
             Raise("DeviceCount", "DriverCount", "DriverEmptyText", "AppCount", "AppEmptyText",
                   "RenumberCount", "RenumberEmptyText", "DeviceNamesVisibility", "NetworksVisibility",
                   "TraceCount", "TraceEmptyText", "FiltersVisibility", "ComPortsVisibility",
-                  "HomeFreeText", "HomeFreeVisibility");
+                  "HomeFreeText", "HomeFreeVisibility", "HomeNote");
+            ShowCounts();
             OnSelectionChanged();
         }
 

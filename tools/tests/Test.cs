@@ -118,10 +118,11 @@ static class Test {
     var sf=typeof(MainModel).GetField("scan",BindingFlags.NonPublic|BindingFlags.Instance); var tot=System.Diagnostics.Stopwatch.StartNew();
     var ms=new long[5]; var names=new HashSet<string>[]{new HashSet<string>(),new HashSet<string>(),new HashSet<string>(),new HashSet<string>(),new HashSet<string>()}; double prev=0; int ps=0; bool back=false, jump=false; string cnt="";
     Click(w,"ScanButton"); Check("scan starts",m.IsScanning); var ghost=(GhostIcon)((Border)w.FindName("StartIcon")).Child; Check("ghost gets busy",ghost.Scanning);
-    while(m.IsBusy&&tot.ElapsedMilliseconds<60000){ var p=(ScanProgress)sf.GetValue(m); long t0=tot.ElapsedMilliseconds; await Task.Delay(15); ms[p.Step]+=tot.ElapsedMilliseconds-t0; if(p.Current!=null) names[p.Step].Add(p.Current); if(p.Step==ps&&m.ScanPercent<prev-0.01&&((ScanProgress)sf.GetValue(m)).Step==ps) back=true; prev=((ScanProgress)sf.GetValue(m)).Step==p.Step?m.ScanPercent:0; ps=((ScanProgress)sf.GetValue(m)).Step; if(p.Step==1&&m.ScanCount!="")cnt=m.ScanCount; }
+    while(m.IsBusy&&tot.ElapsedMilliseconds<60000){ var p=(ScanProgress)sf.GetValue(m); long t0=tot.ElapsedMilliseconds; await Task.Delay(15); ms[p.Step]+=tot.ElapsedMilliseconds-t0; if(p.Current!=null) names[p.Step].Add(p.Current); if(p.Step==ps&&m.ScanPercent<prev-0.01&&((ScanProgress)sf.GetValue(m)).Step==ps) back=true; prev=((ScanProgress)sf.GetValue(m)).Step==p.Step?m.ScanPercent:0; ps=((ScanProgress)sf.GetValue(m)).Step; if(p.Step==ScanProgress.Drivers&&m.ScanCount!="")cnt=m.ScanCount; }
     Console.WriteLine("     total "+tot.ElapsedMilliseconds+" ms, steps "+string.Join("/",ms)+" ms, names shown "+string.Join("/",names.Select(x=>x.Count))+", drivers "+cnt);
     if(Environment.GetEnvironmentVariable("CI")==null) Check("steps even",ms.Max()-ms.Min()<500); Check("bar never goes back within a step",!back);
     Check("ghost calms down",!ghost.Scanning);
+    var cards=m.ScanSteps; Check("cards stay checked and match the counts",cards.All(x=>x.State==ScanStepItem.Done)&&cards.Select(x=>x.Found).SequenceEqual(new[]{m.DeviceCount,m.AppCount,m.DriverCount,m.RenumberCount,m.TraceCount})&&m.HomeTitle==Loc.T("ScanDone"));
     Check("scan ends on Home",m.HasScanned && ((FrameworkElement)w.FindName("HomePage")).IsVisible && m.ScanError==null);
     Console.WriteLine("     counts "+m.DeviceCount+" "+m.AppCount+" "+m.DriverCount+" "+m.RenumberCount);
     string ini=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"GhostDrivers.ini"); Func<string> I=()=>System.IO.File.ReadAllText(ini);

@@ -135,7 +135,7 @@
           <ControlTemplate TargetType="Button">
             <Border x:Name="Bd" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-              <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/></Trigger>
@@ -155,11 +155,66 @@
       </Setter>
     </Style>
 
+    <GeometryGroup x:Key="Footprints">
+      <EllipseGeometry Center="6,9.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="6,16.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="14,5.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
+      <EllipseGeometry Center="14,12.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
+    </GeometryGroup>
+
     <!-- 홈의 개수 카드 -->
     <Style x:Key="HomeCard" TargetType="Button" BasedOn="{StaticResource FluentButton}">
       <Setter Property="BorderBrush" Value="{DynamicResource CardElevationBorderBrush}"/>
       <Setter Property="Margin" Value="4,0"/>
       <Setter Property="Padding" Value="4,16"/>
+      <Setter Property="VerticalContentAlignment" Value="Top"/>
+      <Setter Property="IsHitTestVisible" Value="{Binding IsIdle}"/>
+      <Setter Property="Focusable" Value="{Binding IsIdle}"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <StackPanel x:Name="Step" HorizontalAlignment="Center" Opacity="0.45">
+              <Grid HorizontalAlignment="Center">
+                <TextBlock x:Name="StepIcon" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20"/>
+                <Border x:Name="StepNumber" Width="20" Height="20" BorderThickness="1.5" CornerRadius="4" Visibility="Collapsed"
+                        BorderBrush="{Binding Foreground, ElementName=StepIcon}">
+                  <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"
+                             Foreground="{Binding Foreground, ElementName=StepIcon}"/>
+                </Border>
+                <Viewbox x:Name="StepFeet" Width="20" Height="20" Visibility="Collapsed"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{Binding Foreground, ElementName=StepIcon}" StrokeThickness="1.5"/></Canvas></Viewbox>
+                <!-- 끝난 단계: 초록 동그라미 + 배경색 체크. 둘레의 배경색 틈이 뒤 아이콘과 떼어 놓음 -->
+                <Grid x:Name="StepCheck" Width="16" Height="16" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-7">
+                  <Ellipse Fill="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
+                  <Ellipse Fill="{DynamicResource ControlFillColorDefaultBrush}"/>
+                  <Ellipse Margin="2" Fill="{DynamicResource SystemFillColorSuccessBrush}"/>
+                  <Path Data="M5.3,8.2 L7.2,10.1 L10.8,6.2" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="1.4"
+                        StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                </Grid>
+              </Grid>
+              <TextBlock Text="{Binding Caption}" Style="{StaticResource SubtitleText}" Foreground="{Binding Foreground, ElementName=StepIcon}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+              <TextBlock Text="{Binding Name}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
+            </StackPanel>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding Glyph}" Value="#">
+                <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="StepNumber" Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding Glyph}" Value="Traces">
+                <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="StepFeet" Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="Active">
+                <Setter TargetName="Step" Property="Opacity" Value="1"/>
+                <Setter TargetName="StepIcon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding State}" Value="Done">
+                <Setter TargetName="Step" Property="Opacity" Value="1"/>
+                <Setter TargetName="StepCheck" Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
 
     <!-- 탭의 '다시 검사' 버튼: 검사 중엔 화살표가 돎 -->
@@ -675,12 +730,6 @@
     </Style>
 
     <!-- 발자국 아이콘 (흔적 탭, 20×20) -->
-    <GeometryGroup x:Key="Footprints">
-      <EllipseGeometry Center="6,9.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
-      <EllipseGeometry Center="6,16.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="-8" CenterX="6" CenterY="11"/></EllipseGeometry.Transform></EllipseGeometry>
-      <EllipseGeometry Center="14,5.5" RadiusX="2.6" RadiusY="3.8"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
-      <EllipseGeometry Center="14,12.4" RadiusX="1.8" RadiusY="1.5"><EllipseGeometry.Transform><RotateTransform Angle="8" CenterX="14" CenterY="7"/></EllipseGeometry.Transform></EllipseGeometry>
-    </GeometryGroup>
 
     <!-- 네트워크 이름 · 필터 · COM 포트 한 줄 -->
     <DataTemplate x:Key="NumberRow">
@@ -1459,9 +1508,9 @@
             <Border CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}"/>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0">
               <Border x:Name="StartIcon" Width="200" Height="200" HorizontalAlignment="Center"/>
-              <TextBlock Text="{DynamicResource StartTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
+              <TextBlock Text="{Binding HomeTitle}" Style="{StaticResource TitleText}" HorizontalAlignment="Center" Margin="0,24,0,8"/>
               <TextBlock Text="{DynamicResource StartDesc}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"
-                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding IntroVisibility}"/>
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" LineHeight="20" HorizontalAlignment="Center" Visibility="{Binding ScanVisibility}"/>
               <TextBlock Text="{Binding ScanError}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,8,0,0"
                          Foreground="{DynamicResource SystemFillColorCriticalBrush}" HorizontalAlignment="Center">
                 <TextBlock.Style>
@@ -1470,51 +1519,22 @@
                   </Style>
                 </TextBlock.Style>
               </TextBlock>
-              <Border Visibility="{Binding HomeFreeVisibility}" HorizontalAlignment="Center" CornerRadius="12" Padding="12,3,12,4" Margin="0,4,0,4"
-                      Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
-                <TextBlock Text="{Binding HomeFreeText}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-              </Border>
-              <!-- 검사 결과: 누르면 그 탭으로 -->
-              <Viewbox StretchDirection="DownOnly" Margin="0,16,0,0" Visibility="{Binding CountsVisibility}">
-              <UniformGrid Rows="1" Width="645" IsEnabled="{Binding IsIdle}">
-                <Button x:Name="HomeDevices" Style="{StaticResource HomeCard}">
-                  <StackPanel>
-                    <TextBlock Text="&#xE772;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding DeviceCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
-                    <TextBlock Text="{DynamicResource NavDevices}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
-                  </StackPanel>
-                </Button>
-                <Button x:Name="HomeApps" Style="{StaticResource HomeCard}">
-                  <StackPanel>
-                    <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding AppCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
-                    <TextBlock Text="{DynamicResource NavApps}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
-                  </StackPanel>
-                </Button>
-                <Button x:Name="HomeDrivers" Style="{StaticResource HomeCard}">
-                  <StackPanel>
-                    <TextBlock Text="&#xE74C;" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding DriverCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
-                    <TextBlock Text="{DynamicResource NavDrivers}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
-                  </StackPanel>
-                </Button>
-                <Button x:Name="HomeRenumber" Style="{StaticResource HomeCard}">
-                  <StackPanel>
-                    <Border Width="20" Height="20" BorderThickness="1.5" CornerRadius="4" HorizontalAlignment="Center"
-                            BorderBrush="{DynamicResource TextFillColorPrimaryBrush}">
-                      <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
-                    </Border>
-                    <TextBlock Text="{Binding RenumberCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
-                    <TextBlock Text="{DynamicResource NavRenumber}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
-                  </StackPanel>
-                </Button>
-                <Button x:Name="HomeTraces" Style="{StaticResource HomeCard}">
-                  <StackPanel>
-                    <Viewbox Width="22" Height="22" Margin="-1" HorizontalAlignment="Center"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{DynamicResource TextFillColorPrimaryBrush}" StrokeThickness="1.5"/></Canvas></Viewbox>
-                    <TextBlock Text="{Binding TraceCount}" Style="{StaticResource SubtitleText}" HorizontalAlignment="Center" Margin="0,8,0,2"/>
-                    <TextBlock Text="{DynamicResource NavTraces}" Style="{StaticResource CaptionText}" TextAlignment="Center" TextWrapping="Wrap"/>
-                  </StackPanel>
-                </Button>
+              <!-- 검사 중과 검사 후가 같은 자리를 씀: 한 줄 안내, 상자 다섯 개, 진행 막대 또는 버튼 -->
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Height="28" Visibility="{Binding CardsVisibility}">
+                <TextBlock Text="{Binding HomeNote}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                <Border Visibility="{Binding HomeFreeVisibility}" VerticalAlignment="Center" CornerRadius="12" Padding="12,3,12,4" Margin="12,0,0,0"
+                        Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
+                  <TextBlock Text="{Binding HomeFreeText}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                </Border>
+              </StackPanel>
+              <!-- 누르면 그 탭으로 -->
+              <Viewbox StretchDirection="DownOnly" Margin="0,16,0,0" Visibility="{Binding CardsVisibility}">
+              <UniformGrid Rows="1" Width="645">
+                <Button x:Name="HomeDevices" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[0]}"/>
+                <Button x:Name="HomeApps" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[1]}"/>
+                <Button x:Name="HomeDrivers" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[2]}"/>
+                <Button x:Name="HomeRenumber" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[3]}"/>
+                <Button x:Name="HomeTraces" Style="{StaticResource HomeCard}" Content="{Binding ScanSteps[4]}"/>
               </UniformGrid>
               </Viewbox>
               <Grid MinHeight="40" Margin="0,32,0,0">
@@ -1538,70 +1558,21 @@
                     </StackPanel>
                   </Button>
                 </StackPanel>
-                <!-- 검사 중: 진행 막대 + 지금 보는 것 + 단계 -->
-                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+                <!-- 검사 중: 진행 막대 + 지금 보는 것 -->
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Top">
                   <Viewbox.Visibility>
                     <Binding Path="IsScanning"><Binding.Converter><BooleanToVisibilityConverter/></Binding.Converter></Binding>
                   </Viewbox.Visibility>
-                <StackPanel Width="645" HorizontalAlignment="Center">
-                  <DockPanel Margin="58,0">
-                    <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"/>
-                    <TextBlock Text="{Binding ScanTitle}" Style="{StaticResource BodyStrongText}"/>
+                <StackPanel Width="637" HorizontalAlignment="Center">
+                  <ProgressBar Value="{Binding ScanPercent, Mode=OneWay}" Maximum="100" Margin="0,4,0,8"/>
+                  <DockPanel Height="16">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding ScanCount}" Style="{StaticResource CaptionText}" Margin="16,0,0,0"/>
+                    <TextBlock Text="{Binding ScanCurrent}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis"/>
                   </DockPanel>
-                  <ProgressBar Value="{Binding ScanPercent, Mode=OneWay}" Maximum="100" Margin="58,10,58,8"/>
-                  <TextBlock Text="{Binding ScanCurrent}" Style="{StaticResource CaptionText}" Margin="58,0" TextTrimming="CharacterEllipsis" Height="16"/>
-                  <ItemsControl ItemsSource="{Binding ScanSteps}" Margin="0,28,0,0" Focusable="False">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate>
-                        <StackPanel x:Name="Step" HorizontalAlignment="Center" Opacity="0.45">
-                          <Grid HorizontalAlignment="Center">
-                            <TextBlock x:Name="StepIcon" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20"/>
-                            <Border x:Name="StepNumber" Width="20" Height="20" BorderThickness="1.5" CornerRadius="4" Visibility="Collapsed"
-                                    BorderBrush="{Binding Foreground, ElementName=StepIcon}">
-                              <TextBlock Text="#" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"
-                                         Foreground="{Binding Foreground, ElementName=StepIcon}"/>
-                            </Border>
-                            <Viewbox x:Name="StepFeet" Width="20" Height="20" Visibility="Collapsed"><Canvas Width="20" Height="20"><Path Data="{StaticResource Footprints}" Stroke="{Binding Foreground, ElementName=StepIcon}" StrokeThickness="1.5"/></Canvas></Viewbox>
-                            <!-- 끝난 단계: 초록 동그라미 + 배경색 체크. 둘레의 배경색 틈이 뒤 아이콘과 떼어 놓음 -->
-                            <Grid x:Name="StepCheck" Width="16" Height="16" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-7">
-                              <Ellipse Fill="{DynamicResource SolidBackgroundFillColorBaseBrush}"/>
-                              <Ellipse Fill="{DynamicResource LayerFillColorDefaultBrush}"/>
-                              <Ellipse Margin="2" Fill="{DynamicResource SystemFillColorSuccessBrush}"/>
-                              <Path Data="M5.3,8.2 L7.2,10.1 L10.8,6.2" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="1.4"
-                                    StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-                            </Grid>
-                          </Grid>
-                          <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4,6,4,0"/>
-                          <TextBlock Text="{Binding Caption}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
-                        </StackPanel>
-                        <DataTemplate.Triggers>
-                          <DataTrigger Binding="{Binding Glyph}" Value="#">
-                            <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
-                            <Setter TargetName="StepNumber" Property="Visibility" Value="Visible"/>
-                          </DataTrigger>
-                          <DataTrigger Binding="{Binding Glyph}" Value="Traces">
-                            <Setter TargetName="StepIcon" Property="Visibility" Value="Collapsed"/>
-                            <Setter TargetName="StepFeet" Property="Visibility" Value="Visible"/>
-                          </DataTrigger>
-                          <DataTrigger Binding="{Binding State}" Value="Active">
-                            <Setter TargetName="Step" Property="Opacity" Value="1"/>
-                            <Setter TargetName="StepIcon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                          </DataTrigger>
-                          <DataTrigger Binding="{Binding State}" Value="Done">
-                            <Setter TargetName="Step" Property="Opacity" Value="1"/>
-                            <Setter TargetName="StepCheck" Property="Visibility" Value="Visible"/>
-                          </DataTrigger>
-                        </DataTemplate.Triggers>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
                 </StackPanel>
                 </Viewbox>
               </Grid>
-              <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding IntroVisibility}"/>
+              <TextBlock Text="{DynamicResource StartNote}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="{Binding ScanVisibility}"/>
             </StackPanel>
           </Grid>
 

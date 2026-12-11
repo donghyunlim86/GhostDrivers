@@ -680,7 +680,7 @@ namespace GhostDrivers
 
         public string Caption
         {
-            get { return state == Waiting ? Loc.T("ScanWaiting") : Loc.N("ScanFound", found); }
+            get { return state == Waiting ? "–" : found.ToString(); }
         }
     }
 }
