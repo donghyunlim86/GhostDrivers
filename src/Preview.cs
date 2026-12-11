@@ -114,6 +114,7 @@ namespace GhostDrivers
                 }
                 App.ShowResult(items, Loc.T("ResultTitle", Loc.N("DoneDevices", items.Count(i => !i.Failed)) + (mode == "result" ? "" : Loc.T("DoneFailed", 1))), null);
             }
+            if (mode == "rescanned") model.SetRescanNote(Loc.T("RescanSame"), "Done");
             if (mode == "about" || mode == "thanks")
             {
                 if (mode == "thanks") model.AboutMood = GhostMood.Thankful;

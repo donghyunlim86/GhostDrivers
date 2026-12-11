@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">最新の状態です</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">確認できませんでした</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">ダウンロードしたファイルが本物ではないため、インストールしませんでした</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">結果: {0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">失敗: {0} 個</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">完了: {0} 個</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">理由: {0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">アプリの設定で変更した内容はここに保存されます。</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">空欄の場合: {0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">確認中…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">スキャン完了 · 変更なし</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">スキャン完了 · {0} 個増えました</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">スキャン完了 · {0} 個減りました</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">スキャン完了 · 更新しました</sys:String>
 </ResourceDictionary>

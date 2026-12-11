@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">최신 버전입니다</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">확인하지 못했습니다</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">받은 파일이 진짜가 아니어서 설치하지 않았습니다</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">결과: {0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">실패 {0}개</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">완료 {0}개</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">이유: {0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">앱의 설정 화면에서 바꾸면 여기에 저장됩니다.</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">비워 두면: {0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">확인 중…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">검사 완료 · 달라진 것 없음</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">검사 완료 · {0}개 늘었음</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">검사 완료 · {0}개 줄었음</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">검사 완료 · 달라진 것 있음</sys:String>
 </ResourceDictionary>

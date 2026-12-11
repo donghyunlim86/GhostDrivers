@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">已是最新版本</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">无法检查更新</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">下载的文件不是官方版本，因此未安装</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">结果：{0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">失败：{0} 项</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">完成：{0} 项</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">原因：{0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">在应用的设置中所做的更改会保存在这里。</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">留空时：{0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">正在检查…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">扫描完成 · 没有变化</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">扫描完成 · 增加 {0} 项</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">扫描完成 · 减少 {0} 项</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">扫描完成 · 列表已更新</sys:String>
 </ResourceDictionary>

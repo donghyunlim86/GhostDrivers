@@ -15,7 +15,7 @@ if ($env:CI) {
     "ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "ProgramData" | ForEach-Object { Set-Item "Env:$_" $small }
 }
 
-$modes = "start", "scanning", "home", "devices", "apps", "drivers", "renumber", "traces", "settings", "about", "result", "result-failed", "thanks", "update-ready", "update-downloading", "update-done", "update-failed", "excludes", "confirm", "confirm-traces"
+$modes = "start", "scanning", "home", "devices", "rescanned", "apps", "drivers", "renumber", "traces", "settings", "about", "result", "result-failed", "thanks", "update-ready", "update-downloading", "update-done", "update-failed", "excludes", "confirm", "confirm-traces"
 $failed = 0
 function Capture([string]$language, [string]$mode, [string]$theme) {
     $png = "$Out\$language-$mode$(if ($theme) { "-$theme" }).png"

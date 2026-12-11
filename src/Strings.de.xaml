@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">Auf dem neuesten Stand</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Suche nach Updates fehlgeschlagen</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Der Download ist nicht echt und wurde nicht installiert</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">Ergebnis: {0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">Fehlgeschlagen: {0}</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">Erledigt: {0}</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">Grund: {0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">Änderungen in den Einstellungen der App werden hier gespeichert.</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">Wenn leer: {0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">Wird geprüft…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">Keine Änderungen</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">{0} neu gefunden</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">{0} nicht mehr da</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">Liste aktualisiert</sys:String>
 </ResourceDictionary>

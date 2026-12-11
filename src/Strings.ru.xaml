@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">Установлена последняя версия</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Не удалось проверить</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Загруженный файл не подлинный и не был установлен</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">Результат: {0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">Не удалось: {0}</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">Выполнено: {0}</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">Причина: {0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">Здесь сохраняются изменения, сделанные в параметрах приложения.</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">Если пусто: {0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">Проверка…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">Без изменений</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">Добавлено: {0}</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">Исчезло: {0}</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">Список обновлён</sys:String>
 </ResourceDictionary>

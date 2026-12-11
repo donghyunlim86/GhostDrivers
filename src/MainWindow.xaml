@@ -217,6 +217,42 @@
       </Setter>
     </Style>
 
+    <!-- 탭의 선택 개수. 다시 검사하면 잠깐 그 진행과 결과로 바뀜 -->
+    <Style x:Key="TabNote" TargetType="ContentControl">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ContentControl">
+            <StackPanel Orientation="Horizontal">
+              <Grid x:Name="Mark" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed">
+                <Ellipse x:Name="Circle" Fill="{DynamicResource SystemFillColorSuccessBrush}"/>
+                <Path x:Name="Sign" Data="M4.6,8.2 L7,10.6 L11.4,5.8" Stroke="{DynamicResource SolidBackgroundFillColorBaseBrush}" StrokeThickness="1.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+              </Grid>
+              <TextBlock x:Name="Text" Text="{TemplateBinding Content}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"
+                         TextTrimming="CharacterEllipsis" MaxWidth="360"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <DataTrigger Binding="{Binding HasRescanNote}" Value="True">
+                <Setter TargetName="Text" Property="Text" Value="{Binding RescanNote}"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding RescanMark}" Value="Done">
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding RescanMark}" Value="Failed">
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Circle" Property="Fill" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+                <Setter TargetName="Sign" Property="Data" Value="M8,4.4 V8.8 M8,11.4 V11.5"/>
+                <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- 탭의 '다시 검사' 버튼: 검사 중엔 화살표가 돎 -->
     <Style x:Key="RescanTabButton" TargetType="Button" BasedOn="{StaticResource FluentButton}">
       <Setter Property="IsEnabled" Value="{Binding CanRescan}"/>
@@ -1033,7 +1069,7 @@
                 </Button>
               </WrapPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <TextBlock Text="{Binding DeviceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <ContentControl Content="{Binding DeviceSelectionText}" Style="{StaticResource TabNote}"/>
                 <Button x:Name="DevRescan" Style="{StaticResource RescanTabButton}"/>
               </StackPanel>
             </Grid>
@@ -1063,7 +1099,7 @@
                 </Button>
               </StackPanel>
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <TextBlock Text="{Binding AppSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <ContentControl Content="{Binding AppSelectionText}" Style="{StaticResource TabNote}"/>
                 <Button x:Name="AppRescan" Style="{StaticResource RescanTabButton}"/>
               </StackPanel>
             </Grid>
@@ -1136,7 +1172,7 @@
                 </Button>
               </StackPanel>
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <TextBlock Text="{Binding DriverSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+                <ContentControl Content="{Binding DriverSelectionText}" Style="{StaticResource TabNote}"/>
                 <Button x:Name="DrvRescan" Style="{StaticResource RescanTabButton}"/>
               </StackPanel>
             </Grid>
@@ -1216,7 +1252,7 @@
               <ContentControl x:Name="RenumberExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,8">
-              <TextBlock Text="{Binding RenumberSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+              <ContentControl Content="{Binding RenumberSelectionText}" Style="{StaticResource TabNote}"/>
               <Button x:Name="NumRescan" Style="{StaticResource RescanTabButton}"/>
             </StackPanel>
 
@@ -1309,7 +1345,7 @@
               <ContentControl x:Name="TracesExample" Grid.Column="1" Focusable="False" Margin="24,0,0,0"/>
             </Grid>
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,8">
-              <TextBlock Text="{Binding TraceSelectionText}" Style="{StaticResource CaptionText}" FontSize="14" VerticalAlignment="Center"/>
+              <ContentControl Content="{Binding TraceSelectionText}" Style="{StaticResource TabNote}"/>
               <Button x:Name="TraceRescan" Style="{StaticResource RescanTabButton}"/>
             </StackPanel>
 

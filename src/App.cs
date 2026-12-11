@@ -90,6 +90,7 @@ namespace GhostDrivers
 #endif
             model.InStartMenu = StartMenu.IsAdded;
             SaveSettingsOnChange();
+            RefreshConfig();
             WireUpdate(justUpdated);
             if (model.ScanOnStart) window.ContentRendered += async (s, e) => await Rescan();
             return app.Run(window);

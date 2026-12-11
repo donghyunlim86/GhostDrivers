@@ -28,6 +28,7 @@ namespace GhostDrivers
                 string target = language ?? Loc.FromWindows();
                 if (target == Loc.Language) return;
                 Loc.Use(target, window);
+                RefreshConfig();
                 model.RefreshTexts();
                 ClearExamples();
                 FillSettings();
@@ -226,33 +227,84 @@ namespace GhostDrivers
             }
         }
 
-        // ini 의 한 값을 바꿔 저장 (없으면 끝에 추가). 주석과 다른 줄은 그대로 둠.
+        // ini 의 한 값을 바꿔 저장
         static void SaveConfigValue(string key, string value)
         {
-            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GhostDrivers.ini");
             try
             {
-                List<string> lines = File.Exists(path)
-                    ? File.ReadAllLines(path, Encoding.UTF8).ToList()
-                    : new List<string>();
-
-                int index = lines.FindIndex(line =>
-                {
-                    string trimmed = line.Trim();
-                    int equalsAt = trimmed.IndexOf('=');
-                    return equalsAt > 0
-                        && trimmed.Substring(0, equalsAt).Trim().Equals(key, StringComparison.OrdinalIgnoreCase);
-                });
-
-                if (index >= 0) lines[index] = key + "=" + value;
-                else lines.Add(key + "=" + value);
-
-                File.WriteAllLines(path, lines, new UTF8Encoding(true));
+                Dictionary<string, string> values = ReadConfig();
+                values[key] = value;
+                WriteConfig(values);
             }
             catch
             {
                 // 저장할 수 없는 폴더(예: 읽기 전용)여도 이번 실행 동안은 바뀐 상태로 둠
             }
+        }
+
+        // 설명을 지금 앱 언어로 다시 적음 (값은 그대로). 파일이 없으면 만들지 않음.
+        static void RefreshConfig()
+        {
+            try
+            {
+                if (File.Exists(ConfigPath)) WriteConfig(ReadConfig());
+            }
+            catch
+            {
+            }
+        }
+
+        static string ConfigPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GhostDrivers.ini"); } }
+
+        static Dictionary<string, string> ReadConfig()
+        {
+            Dictionary<string, string> values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (!File.Exists(ConfigPath)) return values;
+            foreach (string raw in File.ReadAllLines(ConfigPath, Encoding.UTF8))
+            {
+                string line = raw.Trim();
+                int equalsAt = line.IndexOf('=');
+                if (equalsAt > 0 && line[0] != '#' && line[0] != ';' && line[0] != '[')
+                    values[line.Substring(0, equalsAt).Trim()] = line.Substring(equalsAt + 1).Trim();
+            }
+            return values;
+        }
+
+        static void WriteConfig(Dictionary<string, string> values)
+        {
+            StringBuilder text = new StringBuilder();
+            text.AppendLine("# Ghost Drivers · " + Loc.T("NavSettings"));
+            text.AppendLine("# " + Loc.T("IniNote"));
+
+            string automatic = "\n" + Loc.T("IniEmpty", Loc.T("Automatic"));
+            List<string> written = new List<string>();
+            Action<string, string, string> add = (key, current, note) =>
+            {
+                string value;
+                if (!values.TryGetValue(key, out value)) value = current;
+                text.AppendLine();
+                foreach (string line in note.Split('\n')) text.AppendLine("# " + line);
+                text.AppendLine(key + "=" + value);
+                written.Add(key);
+            };
+            add("Language", language ?? "", Loc.T("Language") + ": " + string.Join(", ", Loc.Languages.Select(l => l[0])) + automatic);
+            add("Theme", Fluent.Choice ?? "", Loc.T("Theme") + ": light, dark" + automatic);
+            add("ScanOnStart", Flag(model.ScanOnStart), Loc.T("ScanOnStart") + ": true, false");
+            add("CheckUpdates", Flag(model.CheckUpdates), Loc.T("CheckUpdates") + " · " + Loc.T("CheckAuto") + ": true, false");
+            add("RestorePoint", Flag(model.RestorePoint), Loc.T("RestorePoint") + ": true, false");
+            add("Backup", Flag(model.Backup), Loc.T("Backup") + ": true, false");
+            add("Log", Flag(model.WriteLog), Loc.T("WriteLog") + ": true, false");
+            add("OldMonths", model.OldMonths.ToString(), Loc.T("OldLimit") + ": " + string.Join(", ", OldChoices.Select(m => m + " (" + MainModel.PeriodText(m) + ")")));
+            add("ExcludeClass", string.Join(",", excludeClass), Loc.T("Excluded") + ": Bluetooth, DiskDrive, USB…");
+            add("ExcludeName", string.Join(",", excludeName), Loc.T("ExcludedNames"));
+
+            string[] rest = values.Keys.Where(k => !written.Contains(k, StringComparer.OrdinalIgnoreCase)).ToArray();
+            if (rest.Length > 0) text.AppendLine();
+            foreach (string key in rest) text.AppendLine(key + "=" + values[key]);
+
+            string result = text.ToString();
+            if (!File.Exists(ConfigPath) || File.ReadAllText(ConfigPath, Encoding.UTF8) != result)
+                File.WriteAllText(ConfigPath, result, new UTF8Encoding(true));
         }
     }
 }

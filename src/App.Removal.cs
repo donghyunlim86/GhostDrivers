@@ -151,7 +151,7 @@ namespace GhostDrivers
             public int Renumbered, RenumberFailed;
             public int TracesCleaned, TracesFailed, FiltersRemoved;
             public string InfFolder;
-            public StreamWriter Log;
+            public RemovalLog Log;
         }
 
         static async Task RemoveSelected()
@@ -180,12 +180,16 @@ namespace GhostDrivers
                 await RenumberDevices(run, plan.Renumbers);
                 await CleanNumbers(run, plan);
 
+                if (run.Log != null)
+                {
+                    run.Log.Result = string.Join(" · ", SummaryParts(run, devices.Count, apps.Count));
+                    run.Log.Save();
+                }
                 model.StatusText = BuildSummary(run, devices.Count, apps.Count);
                 finished = true;
             }
             finally
             {
-                if (run.Log != null) run.Log.Dispose();
                 model.Progress = 0;
                 model.IsBusy = false;
                 model.DropRemoved();
@@ -222,13 +226,13 @@ namespace GhostDrivers
                 {
                     run.DevicesRemoved++;
                     device.SetStatus("Removed", Loc.T("StatusRemoved"));
-                    Log(run.Log, alreadyGone ? "ALREADY_GONE" : "REMOVED", device.Source.ClassName, device.Name, id, "");
+                    Log(run.Log, ClassCatalog.DisplayName(device.Source.ClassName), device.Name, id, null);
                 }
                 else
                 {
                     run.DevicesFailed++;
                     device.SetStatus("Failed", DeviceScanner.DescribeError(result));
-                    Log(run.Log, "FAILED", device.Source.ClassName, device.Name, id, ErrorCode(result));
+                    Log(run.Log, ClassCatalog.DisplayName(device.Source.ClassName), device.Name, id, Reason(result));
                 }
                 StepProgress(run);
             }
@@ -243,12 +247,12 @@ namespace GhostDrivers
                 model.StatusText = Loc.T("RemovingApp", app.Name);
                 string detail = null;
                 bool uninstalled = await Task.Run(() => AppLinker.Uninstall(app, out detail));
-                Log(run.Log, uninstalled ? "APP_UNINSTALLED" : "APP_UNINSTALL_FAILED", "", app.Name, app.KeyPath, detail ?? "");
 
                 if (uninstalled)
                 {
                     run.AppsRemoved++;
                     item.SetStatus("Removed", Loc.T("StatusRemoved"));
+                    Log(run.Log, Loc.T("NavApps"), app.Name, null, null);
                 }
                 else if (Confirm(ForceCleanQuestion(app, detail)))
                 {
@@ -258,6 +262,7 @@ namespace GhostDrivers
                 {
                     run.AppsFailed++;
                     item.SetStatus("Failed", Loc.T("StatusNotRemoved"));
+                    Log(run.Log, Loc.T("NavApps"), app.Name, null, detail ?? Loc.T("StatusNotRemoved"));
                 }
 
                 MarkDriversGoneWithApp(run, item);
@@ -275,8 +280,7 @@ namespace GhostDrivers
             InstalledApp app = item.App;
             model.StatusText = Loc.T("ForceCleaning", app.Name);
             List<string> cleaned = await Task.Run(() => AppLinker.ForceClean(app));
-            foreach (string entry in cleaned)
-                Log(run.Log, "APP_FORCE_CLEAN", "", app.Name, entry, "");
+            Log(run.Log, Loc.T("NavApps"), app.Name, string.Join("\n", new[] { Loc.T("StatusForceCleaned") }.Concat(cleaned)), null);
             run.AppsRemoved++;
             item.SetStatus("Removed", Loc.T("StatusForceCleaned"));
 
@@ -299,7 +303,7 @@ namespace GhostDrivers
                 if (!driver.CanEdit || InfExists(run, driver.InfName)) continue;
 
                 driver.SetStatus("Removed", Loc.T("StatusDeletedWithApp"));
-                Log(run.Log, "DRIVER_DELETED_WITH_APP", "", driver.Provider ?? "", driver.InfName, "");
+                LogDriver(run, driver, null);
                 if (run.Drivers.Remove(driver)) run.Total--;
                 run.DriversDeleted++;
             }
@@ -314,6 +318,7 @@ namespace GhostDrivers
                 {
                     run.DriversFailed++;
                     driver.SetStatus("Failed", Loc.T("StatusSkippedInUse"));
+                    LogDriver(run, driver, driver.StatusText);
                     StepProgress(run);
                     continue;
                 }
@@ -323,6 +328,7 @@ namespace GhostDrivers
                 {
                     run.DriversDeleted++;
                     driver.SetStatus("Removed", Loc.T("StatusAlreadyDeleted"));
+                    LogDriver(run, driver, null);
                     StepProgress(run);
                     continue;
                 }
@@ -336,7 +342,7 @@ namespace GhostDrivers
                         // 백업하지 못한 드라이버는 지우지 않음
                         run.DriversFailed++;
                         driver.SetStatus("Failed", Loc.T("StatusBackupFailed"));
-                        Log(run.Log, "BACKUP_FAILED", "", driver.Provider ?? "", inf, "");
+                        LogDriver(run, driver, driver.StatusText);
                         StepProgress(run);
                         continue;
                     }
@@ -348,17 +354,22 @@ namespace GhostDrivers
                 {
                     run.DriversDeleted++;
                     driver.SetStatus("Removed", Loc.T("StatusDeleted"));
-                    string infLabel = inf + (driver.OriginalInf != null ? " (" + driver.OriginalInf + ")" : "");
-                    Log(run.Log, "DRIVER_DELETED", "", driver.Provider ?? "", infLabel, "");
+                    LogDriver(run, driver, null);
                 }
                 else
                 {
                     run.DriversFailed++;
                     driver.SetStatus("Failed", DeviceScanner.DescribeError(result));
-                    Log(run.Log, "DRIVER_FAILED", "", driver.Provider ?? "", inf, ErrorCode(result));
+                    LogDriver(run, driver, Reason(result));
                 }
                 StepProgress(run);
             }
+        }
+
+        static void LogDriver(Removal run, DriverItem driver, string error)
+        {
+            string name = (driver.Provider + " " + (driver.OriginalInf ?? driver.InfName)).Trim();
+            Log(run.Log, Loc.T("NavDrivers"), name, driver.OriginalInf != null ? driver.InfName : null, error);
         }
 
         // 연결된 장치를 다시 설치해 이름 번호를 당김 (같은 이름의 유령 장치는 RemoveDevices 에서 먼저 지움)
@@ -376,27 +387,26 @@ namespace GhostDrivers
                 {
                     run.RenumberFailed++;
                     item.SetStatus("Failed", result == Renumber.ERROR_NOT_BACK ? Loc.T("ErrNotBack") : DeviceScanner.DescribeError(result));
-                    Log(run.Log, "RENUMBER_FAILED", device.ClassName, device.Name, id, ErrorCode(result));
+                    Log(run.Log, Loc.T("SectionDeviceNames"), device.Name, id, result == Renumber.ERROR_NOT_BACK ? item.StatusText : Reason(result));
                 }
                 else if (string.Equals(newName, device.Name, StringComparison.OrdinalIgnoreCase))
                 {
                     run.RenumberFailed++;
                     item.SetStatus("Failed", Loc.T("RenumberUnchanged"));
-                    Log(run.Log, "RENUMBER_UNCHANGED", device.ClassName, device.Name, id, "");
+                    Log(run.Log, Loc.T("SectionDeviceNames"), device.Name, id, item.StatusText);
                 }
                 else
                 {
                     run.Renumbered++;
                     item.SetStatus("Removed", newName);
-                    Log(run.Log, "RENUMBERED", device.ClassName, device.Name, id, newName);
+                    Log(run.Log, Loc.T("SectionDeviceNames"), device.Name + " → " + newName, id, null);
                 }
 
                 if (result == 0 && item.HasConnectionChange && item.RenameConnection)
                 {
                     string target = device.NewConnectionName;
                     string error = await Task.Run(() => Renumber.RenameConnection(id, target));
-                    Log(run.Log, error == null ? "CONNECTION_RENAMED" : "CONNECTION_RENAME_FAILED", device.ClassName,
-                        device.ConnectionName ?? "", id, error ?? target);
+                    Log(run.Log, Loc.T("SectionDeviceNames"), device.ConnectionName + " → " + target, id, error);
                 }
                 StepProgress(run);
             }
@@ -420,7 +430,8 @@ namespace GhostDrivers
                 else
                     foreach (NumberItem gone in model.Networks.Where(n => n.Network.Id == target))
                         gone.SetStatus("Removed", Loc.T("StatusRemoved"));
-                Log(run.Log, error == null ? "NETWORK_DELETED" : "NETWORK_DELETE_FAILED", "", "", id.ToString("B"), error ?? "");
+                NumberItem known = model.Networks.Concat(plan.Numbers).FirstOrDefault(n => n.Network != null && n.Network.Id == target);
+                Log(run.Log, Loc.T("SectionNetworks"), known == null ? id.ToString("B") : known.OldName, known == null ? null : id.ToString("B"), error);
             }
 
             foreach (NumberItem item in plan.Numbers)
@@ -432,13 +443,13 @@ namespace GhostDrivers
                     FilterEntry filter = item.Filter;
                     error = await Task.Run(() => Filters.Remove(filter));
                     if (error == null) run.FiltersRemoved++;
-                    Log(run.Log, error == null ? "FILTER_REMOVED" : "FILTER_REMOVE_FAILED", filter.ClassName ?? "", filter.Service, filter.ClassKey + " " + filter.ValueName, error ?? "");
+                    Log(run.Log, Loc.T("SectionFilters"), filter.Service, ClassCatalog.DisplayName(filter.ClassName) + " · " + filter.ValueName + "\n" + filter.ClassKey, error);
                 }
                 else if (network == null)
                 {
                     int[] ports = { item.Port };
                     error = await Task.Run(() => ComPorts.Release(ports));
-                    Log(run.Log, error == null ? "COM_RELEASED" : "COM_RELEASE_FAILED", "Ports", item.OldName, "", error ?? "");
+                    Log(run.Log, Loc.T("SectionComPorts"), item.OldName, null, error);
                 }
                 else if (network.NewName == null) errors.TryGetValue(network.Id, out error);
                 else
@@ -447,7 +458,7 @@ namespace GhostDrivers
                     Guid blocked = network.Blockers.FirstOrDefault(errors.ContainsKey);
                     if (!errors.TryGetValue(blocked, out error))
                         error = await Task.Run(() => Networks.Rename(network.Id, network.NewName));
-                    Log(run.Log, error == null ? "NETWORK_RENAMED" : "NETWORK_RENAME_FAILED", "", network.Name, network.Id.ToString("B"), error ?? network.NewName);
+                    Log(run.Log, Loc.T("SectionNetworks"), network.Name + " → " + network.NewName, network.Id.ToString("B"), error);
                 }
 
                 if (network == null)
@@ -469,8 +480,8 @@ namespace GhostDrivers
             if (run.FiltersRemoved > 0) parts.Add(Loc.T("FilterRestart"));
 
             string summary = Loc.T("Done", string.Join(" · ", parts));
-            if (run.Log != null)
-                summary += Loc.T("DoneLog", Path.GetFileName(((FileStream)run.Log.BaseStream).Name));
+            if (run.Log != null && run.Log.Saved)
+                summary += Loc.T("DoneLog", run.Log.FileName);
             return summary;
         }
 
@@ -504,11 +515,6 @@ namespace GhostDrivers
         static bool InfExists(Removal run, string infName)
         {
             return File.Exists(Path.Combine(run.InfFolder, infName));
-        }
-
-        internal static string ErrorCode(int result)
-        {
-            return "0x" + result.ToString("X");
         }
     }
 }

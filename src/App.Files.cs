@@ -11,33 +11,22 @@ namespace GhostDrivers
     {
         // ── 로그 파일 ────────────────────────────────────
 
-        internal static StreamWriter OpenLog()
+        internal static RemovalLog OpenLog()
         {
-            try
-            {
-                string fileName = "GhostDrivers_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".log";
-                string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log");
-                Directory.CreateDirectory(folder);
-                string path = Path.Combine(folder, fileName);
-                StreamWriter writer = new StreamWriter(path, false, new UTF8Encoding(true));
-                string startedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                writer.WriteLine("# Ghost Drivers " + startedAt + " on " + Environment.MachineName);
-                writer.WriteLine("# Result\tClass\tName\tInstanceId/Inf\tError");
-                return writer;
-            }
-            catch
-            {
-                // 로그를 못 남겨도 제거 작업은 계속
-                return null;
-            }
+            return new RemovalLog(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log"));
         }
 
-        // 탭으로 구분한 한 줄을 쓰고 바로 저장 (도중에 멈춰도 기록이 남도록)
-        internal static void Log(StreamWriter writer, params string[] columns)
+        // error: 실패한 까닭. 성공이면 null.
+        internal static void Log(RemovalLog log, string section, string name, string detail, string error)
         {
-            if (writer == null) return;
-            writer.WriteLine(string.Join("\t", columns));
-            writer.Flush();
+            if (log != null) log.Add(section, name, detail, error);
+        }
+
+        // 실패한 까닭 + Windows 오류 번호
+        internal static string Reason(int result)
+        {
+            string reason = DeviceScanner.DescribeError(result);
+            return result < 0 && result > -100 || reason.Contains(result.ToString("X")) ? reason : reason + " (0x" + result.ToString("X") + ")";
         }
 
         // ── 보고서 · 드라이버 복원 ───────────────────────

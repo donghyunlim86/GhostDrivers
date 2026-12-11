@@ -106,6 +106,31 @@ namespace GhostDrivers
             set { Set(ref isRefreshing, value, "IsRefreshing", "CanRescan"); }
         }
 
+        // 탭에서 다시 검사할 때 선택 개수 자리에 잠깐 보이는 문구와 표시("Done", "Failed")
+        public string RescanNote { get; private set; }
+        public string RescanMark { get; private set; }
+        public bool HasRescanNote { get { return RescanNote != null; } }
+
+        public void SetRescanNote(string note, string mark)
+        {
+            RescanNote = note;
+            RescanMark = mark;
+            Raise("RescanNote", "RescanMark", "HasRescanNote");
+        }
+
+        // 지금 탭에 있는 것들. 다시 검사한 뒤 무엇이 달라졌는지 견줘 봄.
+        public HashSet<string> TabKeys()
+        {
+            switch (activeTab)
+            {
+                case AppsTab: return Keys(Apps, AppKey);
+                case DriversTab: return Keys(Drivers, DriverKey);
+                case RenumberTab: return new HashSet<string>(Keys(Renumbers, RenumberKey).Concat(Keys(Networks, n => n.Key)));
+                case TracesTab: return Keys(TraceItems, n => n.Key);
+                default: return Keys(AllDevices, DeviceKey);
+            }
+        }
+
         public bool CanRescan { get { return !isBusy && !isRefreshing; } }
 
         public bool IsIdle { get { return !isBusy; } }
@@ -472,7 +497,11 @@ namespace GhostDrivers
         public string ActiveTab
         {
             get { return activeTab; }
-            set { Set(ref activeTab, value, "ActiveTab", "ActionText", "CanRemove"); }
+            set
+            {
+                if (value != activeTab) SetRescanNote(null, null);
+                Set(ref activeTab, value, "ActiveTab", "ActionText", "CanRemove");
+            }
         }
 
         public int PendingDeviceCount { get { return activeTab == DevicesTab ? SelectedDeviceCount : 0; } }

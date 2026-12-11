@@ -131,6 +131,11 @@ static class Test {
     Pick("LanguageBox","de"); Check("language fixed",Loc.Language=="de"&&I().Contains("Language=de")&&Shown("ThemeBox").StartsWith("Automatisch"));
     Pick("LanguageBox","fr"); Check("language changed again",Loc.Language=="fr"&&Shown("LanguageBox")=="Français");
     Pick("LanguageBox",""); Check("language back to automatic",Loc.Language==Loc.FromWindows()&&System.Text.RegularExpressions.Regex.IsMatch(I(),"(?m)^Language=\\r?$")&&Shown("LanguageBox")==Loc.T("Automatic"));
+    Check("settings file explains itself in the app language",I().Contains("# "+Loc.T("ScanOnStart")));
+    Pick("LanguageBox","ja"); Check("and follows a language change",I().Contains("# シ")||I().Contains("# "+Loc.T("ScanOnStart"))&&Loc.Language=="ja"); Pick("LanguageBox","");
+    System.IO.File.AppendAllText(ini,"Mine=1\r\n"); m.ScanOnStart=!m.ScanOnStart; m.ScanOnStart=!m.ScanOnStart; Check("unknown settings kept",I().Contains("Mine=1"));
+    var log=new RemovalLog(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"log")); Check("empty log makes no file",!log.Saved); log.Add("Mice","Good mouse","ID1",null); log.Add("Mice","Bad mouse","ID2",App.Reason(5)); log.Result="R"; log.Save();
+    var lt=log.Build(); Check("log: failures first, no PC name",log.Saved&&lt.IndexOf("Bad mouse")<lt.IndexOf("Good mouse")&&lt.Contains("(0x5)")&&lt.Contains("[Mice]")&&!lt.Contains(Environment.MachineName));
     bool sys=Fluent.IsDark; Pick("ThemeBox","dark"); bool d1=Fluent.IsDark; Pick("ThemeBox","light"); bool d2=Fluent.IsDark; Pick("ThemeBox",""); Check("theme fixed and released",d1&&!d2&&Fluent.IsDark==sys&&System.Text.RegularExpressions.Regex.IsMatch(I(),"(?m)^Theme=\\r?$"));
     m.RestorePoint=true; m.Backup=true; m.ScanOnStart=true; Pick("OldBox","6"); Check("switches saved",I().Contains("RestorePoint=true")&&I().Contains("Backup=true")&&I().Contains("ScanOnStart=true")&&I().Contains("OldMonths=6")&&m.SelectOldText.Contains("6"));
     StartMenu.Folder=AppDomain.CurrentDomain.BaseDirectory; string lnk=System.IO.Path.Combine(StartMenu.Folder,"Ghost Drivers.lnk"); System.IO.File.Delete(lnk);
@@ -152,8 +157,12 @@ static class Test {
     ((RadioButton)w.FindName("NavDrivers")).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); await Task.Delay(50); Check("pressing the same tab closes the result",!see("ResultPage"));
     result(false); ((RadioButton)w.FindName("NavHome")).IsChecked=true; await Task.Delay(50); Check("another page closes the result",!see("ResultPage")&&see("HomePage")&&ghost.Mood==GhostMood.Driving);
     await UpdateTest(w,m);
-    var sw=System.Diagnostics.Stopwatch.StartNew(); Click(w,"DrvRescan"); Check("tab rescan busy, list still usable",m.IsRefreshing && m.IsIdle && !((Button)w.FindName("DrvRescan")).IsEnabled);
+    var sw=System.Diagnostics.Stopwatch.StartNew(); Click(w,"DrvRescan"); Check("tab rescan busy, list still usable",m.RescanNote==Loc.T("RescanBusy") && m.IsRefreshing && m.IsIdle && !((Button)w.FindName("DrvRescan")).IsEnabled);
     await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     quick scan "+sw.ElapsedMilliseconds+" ms");
+    await Task.Delay(100); Check("tab rescan says it finished",sw.ElapsedMilliseconds>=1000&&m.RescanMark=="Done"&&m.RescanNote==Loc.T("RescanSame"));
+    await Task.Delay(4000); Check("and goes back",m.RescanNote==null&&m.RescanMark==null);
+    var rt=typeof(App).GetMethod("RescanText",BindingFlags.NonPublic|BindingFlags.Static); Func<string,string,string> rx=(x,y)=>(string)rt.Invoke(null,new object[]{new HashSet<string>(x.Split(' ')),new HashSet<string>(y.Split(' '))});
+    Check("rescan texts",rx("a b","a b c d")==Loc.N("RescanMore",2)&&rx("a b","a")==Loc.N("RescanFewer",1)&&rx("a b","a c")==Loc.T("RescanChanged"));
     sw.Restart(); Click(w,"AppRescan"); await Until(()=>!m.IsRefreshing,30000); Console.WriteLine("     apps scan "+sw.ElapsedMilliseconds+" ms");
     var lf=typeof(MainModel).GetField("loaded",BindingFlags.NonPublic|BindingFlags.Instance);
     lf.SetValue(m,"stale"); for(int i=0;i<5;i++) SendMessage(h,0x219,(IntPtr)7,IntPtr.Zero);

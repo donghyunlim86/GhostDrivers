@@ -273,4 +273,19 @@
   <sys:String x:Key="UpToDate" xml:space="preserve">Vous êtes à jour</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Impossible de vérifier</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Le fichier téléchargé n’est pas authentique et n’a pas été installé</sys:String>
+
+  <!-- Files -->
+  <sys:String x:Key="LogResult" xml:space="preserve">Résultat&#160;: {0}</sys:String>
+  <sys:String x:Key="LogFailed" xml:space="preserve">Échecs&#160;: {0}</sys:String>
+  <sys:String x:Key="LogDone" xml:space="preserve">Terminés&#160;: {0}</sys:String>
+  <sys:String x:Key="LogReason" xml:space="preserve">Raison&#160;: {0}</sys:String>
+  <sys:String x:Key="IniNote" xml:space="preserve">Les modifications faites dans les paramètres de l’application sont enregistrées ici.</sys:String>
+  <sys:String x:Key="IniEmpty" xml:space="preserve">Si vide&#160;: {0}</sys:String>
+
+  <!-- Scan again -->
+  <sys:String x:Key="RescanBusy" xml:space="preserve">Analyse…</sys:String>
+  <sys:String x:Key="RescanSame" xml:space="preserve">Inchangé</sys:String>
+  <sys:String x:Key="RescanMore" xml:space="preserve">{0} de plus</sys:String>
+  <sys:String x:Key="RescanFewer" xml:space="preserve">{0} de moins</sys:String>
+  <sys:String x:Key="RescanChanged" xml:space="preserve">Liste mise à jour</sys:String>
 </ResourceDictionary>

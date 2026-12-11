@@ -91,26 +91,24 @@ namespace GhostDrivers
                 if ((RestorePoint || model.RestorePoint) && DeviceScanner.CreateRestorePoint() != null) return 3;
 
                 bool failed = false;
-                using (StreamWriter log = model.WriteLog ? App.OpenLog() : null)
+                RemovalLog log = model.WriteLog ? App.OpenLog() : null;
+                foreach (DeviceItem device in ChooseDevices(model))
                 {
-                    foreach (DeviceItem device in ChooseDevices(model))
+                    int result = DeviceScanner.Remove(device.InstanceId);
+                    bool ok = result == 0 || result == DeviceScanner.ERROR_NOT_FOUND;
+                    failed |= !ok;
+                    App.Log(log, ClassCatalog.DisplayName(device.Source.ClassName), device.Name, device.InstanceId, ok ? null : App.Reason(result));
+                }
+                if (RemoveDrivers)
+                {
+                    // 남은 장치가 쓰지 않는 드라이버만 (방금 지운 장치까지 반영해 다시 검사)
+                    foreach (OemPackage package in DeviceScanner.Scan(null, false).Candidates.Where(p => p.GhostUsers.Count == 0))
                     {
-                        int result = DeviceScanner.Remove(device.InstanceId);
-                        bool ok = result == 0 || result == DeviceScanner.ERROR_NOT_FOUND;
-                        failed |= !ok;
-                        App.Log(log, ok ? "REMOVED" : "FAILED", device.Source.ClassName, device.Name, device.InstanceId, ok ? "" : App.ErrorCode(result));
-                    }
-                    if (RemoveDrivers)
-                    {
-                        // 남은 장치가 쓰지 않는 드라이버만 (방금 지운 장치까지 반영해 다시 검사)
-                        foreach (OemPackage package in DeviceScanner.Scan(null, false).Candidates.Where(p => p.GhostUsers.Count == 0))
-                        {
-                            bool saved = !(Backup || model.Backup) || DriverBackup.Save(package.InfName, package.OriginalInf, package.Version);
-                            int result = saved ? DeviceScanner.DeleteDriverPackage(package.InfName) : -1;
-                            failed |= result != 0;
-                            App.Log(log, result == 0 ? "DRIVER_DELETED" : saved ? "DRIVER_FAILED" : "BACKUP_FAILED", "", package.Provider ?? "",
-                                    package.InfName, result == 0 ? "" : App.ErrorCode(result));
-                        }
+                        bool saved = !(Backup || model.Backup) || DriverBackup.Save(package.InfName, package.OriginalInf, package.Version);
+                        int result = saved ? DeviceScanner.DeleteDriverPackage(package.InfName) : -1;
+                        failed |= result != 0;
+                        App.Log(log, Loc.T("NavDrivers"), (package.Provider + " " + (package.OriginalInf ?? package.InfName)).Trim(), package.InfName,
+                                result == 0 ? null : saved ? App.Reason(result) : Loc.T("StatusBackupFailed"));
                     }
                 }
                 return failed ? 1 : 0;

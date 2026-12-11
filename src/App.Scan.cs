@@ -1,6 +1,8 @@
 ﻿// 검사와 다시 검사. 장치를 꽂거나 빼면 뒤에서 조용히 다시 검사합니다.
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -78,20 +80,47 @@ namespace GhostDrivers
             if (!model.CanRescan) return;
             model.IsRefreshing = true;
             int started = changeCount;
+            string tab = model.ActiveTab;
+            model.SetRescanNote(Loc.T("RescanBusy"), null);
+            string note = null, mark = null;
             try
             {
+                // 금방 끝나도 검사한 줄 알 수 있게 잠깐은 보여 줌
+                Task moment = Task.Delay(1000);
                 ScanResult result = await Task.Run(() => DeviceScanner.Scan(null, searchFolders));
-                if (started == changeCount && CanApplyResult()) ApplyResult(result, false);
+                await moment;
+                if (started == changeCount && CanApplyResult())
+                {
+                    HashSet<string> before = model.TabKeys();
+                    ApplyResult(result, false);
+                    note = RescanText(before, model.TabKeys());
+                    mark = "Done";
+                }
                 else RefreshSoon();
             }
             catch (Exception ex)
             {
-                model.StatusText = Loc.T("ScanFailed", ex.Message);
+                note = Loc.T("ScanFailed", ex.Message);
+                mark = "Failed";
             }
             finally
             {
                 model.IsRefreshing = false;
             }
+            if (model.ActiveTab != tab) return;
+            model.SetRescanNote(note, mark);
+            if (note == null) return;
+            await Task.Delay(3500);
+            if (model.RescanNote == note && !model.IsRefreshing) model.SetRescanNote(null, null);
+        }
+
+        static string RescanText(HashSet<string> before, HashSet<string> after)
+        {
+            int added = after.Count(k => !before.Contains(k)), gone = before.Count(k => !after.Contains(k));
+            if (added == 0 && gone == 0) return Loc.T("RescanSame");
+            if (gone == 0) return Loc.N("RescanMore", added);
+            if (added == 0) return Loc.N("RescanFewer", gone);
+            return Loc.T("RescanChanged");
         }
 
         // 조용히 다시 검사 (장치를 꽂거나 뺐을 때, 제거를 마쳤을 때)

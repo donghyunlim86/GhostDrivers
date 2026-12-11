@@ -21,7 +21,7 @@
 - After a cleanup, a page lists what was removed and what wasn’t
 - A coffee link at the bottom of Settings
 - Faster: the app opens sooner, and long lists open and resize smoothly however many ghosts there are
-- Removal logs are now kept in the `log` folder next to the app
+- Removal logs are now kept in the `log` folder next to the app. Logs, reports and `GhostDrivers.ini` are easier to read, and follow the app’s language
 - **Save report** on Home saves what was found as a text file, without your PC name or device IDs
 - Command line: `/report` and `/remove` (see the README)
 - Each tab says what it's for under its title
