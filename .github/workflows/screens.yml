@@ -1,0 +1,28 @@
+name: Screens
+
+# Takes pictures of every screen with sample data (tools\capture.ps1) and commits them to this branch.
+on:
+  push:
+    branches: [claude/hopeful-mccarthy-44lssh]
+    paths: [".github/workflows/screens.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Capture
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\capture.ps1 screens
+      - name: Commit the pictures
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screens
+          git commit -m "Screens from tools/capture.ps1" && git push origin HEAD:${GITHUB_REF_NAME}
