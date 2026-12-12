@@ -4,7 +4,7 @@ name: Screens
 on:
   push:
     branches: [claude/hopeful-mccarthy-44lssh]
-    paths: [".github/workflows/screens.yml"]
+    paths: [".github/workflows/screens.yml", "src/**"]
 
 permissions:
   contents: write
