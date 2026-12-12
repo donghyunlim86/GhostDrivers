@@ -1,6 +1,6 @@
 name: Screens
 
-# Takes pictures of every screen with sample data (tools\capture.ps1) and commits them to this branch.
+# Runs the tests, then takes pictures of every screen with sample data (tools\capture.ps1) and commits them to this branch.
 on:
   push:
     branches: [claude/hopeful-mccarthy-44lssh]
@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: Test
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\test.ps1
       - name: Capture
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\capture.ps1 screens
