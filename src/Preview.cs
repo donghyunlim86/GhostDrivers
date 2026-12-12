@@ -19,12 +19,13 @@ namespace GhostDrivers
         public static int Run(Application app, Window window, MainModel model, string[] args,
                               List<string> excludeClass, List<string> excludeName)
         {
+            string mode = args.Length >= 3 ? args[2] : "devices";
             ScanResult result = DeviceScanner.Scan();
             if (result.Ghosts.Count == 0) AddSamples(result);
+            if (mode == "apps" && !result.Candidates.Any(c => c.App != null && !c.AppShared)) AddAppSamples(result);
             model.Load(result, excludeClass, excludeName);
             model.IsBusy = false;
 
-            string mode = args.Length >= 3 ? args[2] : "devices";
             // start: 검사 전 홈, scanning: 첫 검사 중, home: 검사 후 홈, rescanning: 다시 검사 중
             model.HasScanned = mode != "start" && mode != "scanning";
             model.IsBusy = model.IsScanning = mode == "scanning" || mode == "rescanning";
@@ -85,6 +86,21 @@ namespace GhostDrivers
             long[] sizes = { 1400L << 20, 12L << 20, 300L << 10 };
             for (int i = 0; i < infs.Length; i++)
                 result.Candidates.Add(new OemPackage { InfName = "oem" + (902 + i) + ".inf", OriginalInf = infs[i], Provider = "Vendor", ClassName = i == 0 ? "Display" : "Net", Version = "1.2.3", Size = sizes[i], IsOldVersion = i == 0 });
+        }
+
+        // 이 PC 에 드라이버를 남긴 앱이 없을 때 앱 탭 확인용 예시
+        static void AddAppSamples(ScanResult result)
+        {
+            string[][] apps = {
+                new[] { "Intel(R) Rapid Storage Technology", "Intel Corporation", "17.8.0.1065", "iastorac.inf", "SCSIAdapter" },
+                new[] { "Realtek Audio Driver", "Realtek Semiconductor Corp.", "6.0.9088.1", "hdxrt.inf", "MEDIA" },
+            };
+            for (int i = 0; i < apps.Length; i++)
+            {
+                InstalledApp app = new InstalledApp { Name = apps[i][0], Publisher = apps[i][1], Version = apps[i][2], KeyPath = "SAMPLE\\" + i };
+                result.Candidates.Add(new OemPackage { InfName = "oem" + (950 + i) + ".inf", OriginalInf = apps[i][3], Provider = apps[i][1],
+                                                       ClassName = apps[i][4], Version = apps[i][2], Size = (40L + i * 25) << 20, App = app });
+            }
         }
 
         static void SetUpMode(Window window, MainModel model, string mode)
@@ -167,10 +183,11 @@ namespace GhostDrivers
                     if (extra == audio && model.AllDevices.Count > 0) item.Ghosts.Add(model.AllDevices[0]);
                     model.Renumbers.Add(item);
                 }
+                string network = Loc.Language == "ko" ? "네트워크" : "Network";   // Windows 가 붙이는 이름
                 model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
-                    Name = "네트워크 2", NewName = "네트워크", IsConnected = true } });
+                    Name = network + " 2", NewName = network, IsConnected = true } });
                 model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
-                    Name = "네트워크 3", LastSeen = DateTime.Today.AddDays(-800) } });
+                    Name = network + " 3", LastSeen = DateTime.Today.AddDays(-800) } });
                 model.Networks[0].IsChecked = true;
                 model.RefreshTexts();   // 개수 다시 그리기
                 ((RadioButton)window.FindName("NavRenumber")).IsChecked = true;
