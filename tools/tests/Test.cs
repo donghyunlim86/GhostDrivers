@@ -43,6 +43,7 @@ static class Test {
     m.SelectOldDevices(); Check("older than a year: only the known old one",m.SelectedDeviceCount==1&&m.AllDevices.First(d=>d.InstanceId=="a1").IsChecked);
     m.Networks[0].IsChecked=true; m.Reload(r9,e,e,false); Check("network check kept",m.Networks[0].IsChecked&&m.SelectedRenumberCount==1);
     m.FilterItems[0].IsChecked=true; m.ActiveTab=MainModel.TracesTab; m.Reload(r9,e,e,false); Check("filter check kept; tab counts its own",m.SelectedTraceCount==1&&m.PendingTraceCount==1&&m.CanRemove&&m.SelectedRenumberCount==1);
+    Check("software devices aren't renumbered",!Renumber.ComesBackOnRescan(@"{5d624f94-8850-40c3-a3fa-a4fd2080baf3}\VWIFIMP_WFD\5&1")&&!Renumber.ComesBackOnRescan(@"ROOT\NET\0001")&&!Renumber.ComesBackOnRescan(@"SWD\MMDEVAPI\X")&&Renumber.ComesBackOnRescan(@"PCI\VEN_8086&DEV_2723\4&1")&&Renumber.ComesBackOnRescan(@"USB\VID_0BDA&PID_8153\1"));
     m.ActiveTab=MainModel.RenumberTab; Check("renumber tab ignores traces",m.PendingTraceCount==0&&m.PendingRenumberCount==1);
     m.SelectOldDevices(); m.SetAllDevices(true); m.SetAllDrivers(true); Check("select all leaves filters",m.SelectedTraceCount==1); m.SetAllDevices(false); m.SetAllDrivers(false);
     string win=Environment.GetFolderPath(Environment.SpecialFolder.Windows);

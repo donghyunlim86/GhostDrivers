@@ -4,6 +4,7 @@
 
 - More room between the ghost, the title, the cards and the buttons on **Home**. In a short window, Home shrinks to fit
 - Settings now says that Ghost Drivers is free and comes with no warranty
+- **Numbered names** no longer lists devices that software creates, such as Microsoft Wi-Fi Direct Virtual Adapter. They didn't come back after a hardware scan, so cleaning up their number failed
 
 ## v1.2.0
 
