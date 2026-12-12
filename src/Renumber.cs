@@ -54,6 +54,18 @@ namespace GhostDrivers
             return match.Success ? match.Groups[1].Value : name;
         }
 
+        // 하드웨어 다시 검색으로 되살아나는 장치인지. 소프트웨어가 만드는 장치(ROOT·SWD·SW, {GUID} 버스의
+        // Wi-Fi Direct 가상 어댑터 등)는 지우면 다시 검색해도 돌아오지 않으므로 번호 정리에서 뺌
+        public static bool ComesBackOnRescan(string instanceId)
+        {
+            if (string.IsNullOrEmpty(instanceId)) return false;
+            string enumerator = instanceId.Split('\\')[0];
+            return !(enumerator.StartsWith("{")
+                || enumerator.Equals("ROOT", StringComparison.OrdinalIgnoreCase)
+                || enumerator.Equals("SWD", StringComparison.OrdinalIgnoreCase)
+                || enumerator.Equals("SW", StringComparison.OrdinalIgnoreCase));
+        }
+
         public static bool IsBlocked(string className)
         {
             return BlockedClasses.Any(c => c.Equals(className, StringComparison.OrdinalIgnoreCase));
@@ -72,7 +84,7 @@ namespace GhostDrivers
             List<Named> present = ReadPresentNames(reporter);
             List<NumberedDevice> result = new List<NumberedDevice>();
 
-            foreach (Named device in present.Where(d => d.Number > 1))
+            foreach (Named device in present.Where(d => d.Number > 1 && ComesBackOnRescan(d.InstanceId)))
             {
                 // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
                 HashSet<int> taken = new HashSet<int>(present
