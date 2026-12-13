@@ -5,6 +5,7 @@
 - More room between the ghost, the title, the cards and the buttons on **Home**. In a short window, Home shrinks to fit
 - Settings now says that Ghost Drivers is free and comes with no warranty
 - **Numbered names**: devices that only come back after a restart, such as Microsoft Wi-Fi Direct Virtual Adapter, are cleaned up without the long wait, and the app asks you to restart. Devices that software creates and that may not come back at all (from the ROOT, SWD and SW enumerators, like VPN adapters) are no longer listed
+- **Numbered names** also finds devices whose name doesn't match their Windows description (for example after changing the display language), as long as another device with the same name exists, such as Bluetooth Device (Personal Area Network) #2
 
 ## v1.2.0
 
