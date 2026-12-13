@@ -100,7 +100,7 @@ namespace GhostDrivers
             int noNewer = plan.Drivers.Count(d => !d.IsOldVersion);
             string note = noNewer > 0 ? Loc.T("ConfirmNoNewer", noNewer) : null;
             if (tab == MainModel.RenumberTab && plan.Renumbers.Count > 0) note = Loc.T("RenumberWarn");
-            if (plan.Numbers.Any(n => n.Filter != null)) note = Loc.T("FilterRestart");
+            if (plan.Numbers.Any(n => n.Filter != null) || plan.Renumbers.Any(r => r.Source.NeedsRestart)) note = Loc.T("FilterRestart");
 
             Find<TextBlock>("ConfirmTitle").Text = Loc.T("ConfirmTitle", model.ActionText);
             Find<TextBlock>("ConfirmMessage").Text = message;
@@ -150,6 +150,8 @@ namespace GhostDrivers
             public int DriversDeleted, DriversFailed;
             public int Renumbered, RenumberFailed;
             public int TracesCleaned, TracesFailed, FiltersRemoved;
+            public bool RestartNeeded;      // 재부팅해야 끝나는 번호 정리가 있음
+            public bool NeedsRestart { get { return FiltersRemoved > 0 || RestartNeeded; } }
             public string InfFolder;
             public RemovalLog Log;
         }
@@ -197,7 +199,7 @@ namespace GhostDrivers
             }
             if (finished)
                 ShowResult(ResultItems(run, plan), Loc.T("ResultTitle", string.Join(" · ", SummaryParts(run, devices.Count, apps.Count))),
-                           run.FiltersRemoved > 0 ? Loc.T("FilterRestart") : null);
+                           run.NeedsRestart ? Loc.T("FilterRestart") : null);
         }
 
         // 복원 지점을 만들고, 실패하면 그래도 계속할지 묻는다. 그만두면 false.
@@ -381,6 +383,26 @@ namespace GhostDrivers
                 model.StatusText = Loc.T("RenumberingDevice", device.Name);
                 string newName = null;
                 string id = device.InstanceId;
+                if (device.NeedsRestart)
+                {
+                    // 지우기만 하고 기다리지 않음. 재부팅하면 Windows 가 낮은 번호로 다시 만듦
+                    int removed = await Task.Run(() => Renumber.RemoveForRestart(id));
+                    if (removed != 0)
+                    {
+                        run.RenumberFailed++;
+                        item.SetStatus("Failed", DeviceScanner.DescribeError(removed));
+                        Log(run.Log, Loc.T("SectionDeviceNames"), device.Name, id, Reason(removed));
+                    }
+                    else
+                    {
+                        run.Renumbered++;
+                        run.RestartNeeded = true;
+                        item.SetStatus("Removed", Loc.T("FilterRestart"));
+                        Log(run.Log, Loc.T("SectionDeviceNames"), device.Name + " → " + device.NewName, id, null);
+                    }
+                    StepProgress(run);
+                    continue;
+                }
                 int result = await Task.Run(() => Renumber.Reinstall(id, out newName));
 
                 if (result != 0)
@@ -477,7 +499,7 @@ namespace GhostDrivers
         static string BuildSummary(Removal run, int deviceCount, int appCount)
         {
             List<string> parts = SummaryParts(run, deviceCount, appCount);
-            if (run.FiltersRemoved > 0) parts.Add(Loc.T("FilterRestart"));
+            if (run.NeedsRestart) parts.Add(Loc.T("FilterRestart"));
 
             string summary = Loc.T("Done", string.Join(" · ", parts));
             if (run.Log != null && run.Log.Saved)
