@@ -25,6 +25,7 @@ namespace GhostDrivers
         public List<string> GhostIds = new List<string>();   // 같은 이름의 유령 장치
         public bool Blocked;             // Windows 실행에 꼭 필요한 장치: 다시 설치하지 않음
         public string ConnectionName;    // 네트워크 어댑터면 연결 이름, 예: 이더넷 2
+        public bool NeedsRestart;        // 다시 검색으로는 안 돌아오고 재부팅하면 돌아옴 (Wi-Fi Direct 가상 어댑터 등)
 
         public string NewName { get { return Renumber.NameWithNumber(BaseName, NewNumber); } }
         public string NewConnectionName { get { return Renumber.ConnectionBase(ConnectionName); } }
@@ -54,16 +55,26 @@ namespace GhostDrivers
             return match.Success ? match.Groups[1].Value : name;
         }
 
-        // 하드웨어 다시 검색으로 되살아나는 장치인지. 소프트웨어가 만드는 장치(ROOT·SWD·SW, {GUID} 버스의
-        // Wi-Fi Direct 가상 어댑터 등)는 지우면 다시 검색해도 돌아오지 않으므로 번호 정리에서 뺌
+        // 하드웨어 다시 검색으로 되살아나는 장치인지. 소프트웨어가 만드는 장치(ROOT·SWD·SW, {GUID} 버스)는 아님
         public static bool ComesBackOnRescan(string instanceId)
         {
-            if (string.IsNullOrEmpty(instanceId)) return false;
-            string enumerator = instanceId.Split('\\')[0];
-            return !(enumerator.StartsWith("{")
+            string enumerator = Enumerator(instanceId);
+            return enumerator.Length > 0 && !(enumerator.StartsWith("{")
                 || enumerator.Equals("ROOT", StringComparison.OrdinalIgnoreCase)
                 || enumerator.Equals("SWD", StringComparison.OrdinalIgnoreCase)
                 || enumerator.Equals("SW", StringComparison.OrdinalIgnoreCase));
+        }
+
+        // {GUID} 버스의 장치(Wi-Fi Direct 가상 어댑터 등)는 그 장치를 만드는 서비스가 재부팅 때 낮은 번호로 다시 만듦.
+        // ROOT·SWD·SW 장치는 재부팅해도 돌아온다는 보장이 없어서 번호 정리에서 뺌
+        public static bool ComesBackAfterRestart(string instanceId)
+        {
+            return Enumerator(instanceId).StartsWith("{");
+        }
+
+        static string Enumerator(string instanceId)
+        {
+            return string.IsNullOrEmpty(instanceId) ? "" : instanceId.Split('\\')[0];
         }
 
         public static bool IsBlocked(string className)
@@ -84,7 +95,7 @@ namespace GhostDrivers
             List<Named> present = ReadPresentNames(reporter);
             List<NumberedDevice> result = new List<NumberedDevice>();
 
-            foreach (Named device in present.Where(d => d.Number > 1 && ComesBackOnRescan(d.InstanceId)))
+            foreach (Named device in present.Where(d => d.Number > 1 && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
             {
                 // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
                 HashSet<int> taken = new HashSet<int>(present
@@ -102,6 +113,7 @@ namespace GhostDrivers
                 item.Number = device.Number;
                 item.NewNumber = newNumber;
                 item.Blocked = IsBlocked(device.ClassName);
+                item.NeedsRestart = !ComesBackOnRescan(device.InstanceId);
                 foreach (GhostDevice ghost in ghosts)
                 {
                     Match match = Suffix.Match(ghost.Name ?? "");
@@ -237,6 +249,12 @@ namespace GhostDrivers
                 Thread.Sleep(500);
             }
             return ERROR_NOT_BACK;
+        }
+
+        // 재부팅하면 돌아오는 장치: 지우기만 하고 기다리지 않음
+        public static int RemoveForRestart(string instanceId)
+        {
+            return RemovePresent(instanceId);
         }
 
         static int RemovePresent(string instanceId)
