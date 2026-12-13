@@ -1,0 +1,56 @@
+name: Release
+
+# Push a tag like v1.2.1: builds the app, signs it with the key from the repository secrets and publishes the release.
+# Secrets: SIGN_KEY_PFX (the .pfx file as base64) and SIGN_KEY_PASSWORD.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        shell: powershell
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $source = [IO.File]::ReadAllText("src\App.cs")
+          if (-not $source.Contains("AssemblyVersion(`"$version`")")) { throw "The tag doesn't match AssemblyVersion in src\App.cs" }
+
+      - name: Check translations
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-strings.ps1
+
+      - name: Build
+        shell: cmd
+        run: |
+          mkdir out
+          call build.cmd "%CD%\out\GhostDrivers.exe"
+
+      - name: Sign
+        shell: powershell
+        env:
+          SIGN_KEY_PFX: ${{ secrets.SIGN_KEY_PFX }}
+          GD_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
+        run: |
+          if (-not $env:SIGN_KEY_PFX -or -not $env:GD_KEY_PASSWORD) { throw "Add the SIGN_KEY_PFX and SIGN_KEY_PASSWORD secrets first." }
+          $key = Join-Path $env:RUNNER_TEMP "key.pfx"
+          [IO.File]::WriteAllBytes($key, [Convert]::FromBase64String($env:SIGN_KEY_PFX))
+          try { powershell -NoProfile -ExecutionPolicy Bypass -File tools\sign.ps1 out\GhostDrivers.exe $key; $code = $LASTEXITCODE }
+          finally { Remove-Item -LiteralPath $key -Force }
+          exit $code
+
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v head="## ${GITHUB_REF_NAME}" '{ sub(/\r$/, "") } $0 == head { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "No section for ${GITHUB_REF_NAME} in CHANGELOG.md"; exit 1; }
+          gh release create "${GITHUB_REF_NAME}" out/GhostDrivers.exe out/GhostDrivers.exe.sig --verify-tag --title "Ghost Drivers ${GITHUB_REF_NAME#v}" --notes-file notes.md
