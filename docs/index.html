@@ -27,10 +27,11 @@
   /* Pictures baked from assets/icon-ghost.svg; only CSS transforms move, so it stays smooth. */
   .hero-ghost { position: relative; width: 264px; height: 264px; max-width: 60vw; max-height: 60vw; margin: 0 auto 4px;
                 --a: 0deg; --px: 0px; --py: 0px; --fy: 0px; }
-  .hero-ghost img, .gd-body { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gd-body { position: absolute; inset: 0; }
+  .hero-ghost img { position: absolute; left: -9.375%; top: -9.375%; width: 118.75%; height: 118.75%; }  /* pictures have room for the shadow around the ghost */
   .gd-body { transform: translateY(var(--fy)); }
   .gd-pupils { transform: translate(var(--px), var(--py)); }
-  .gd-steer { transform-origin: 39.09% 68.29%; transform: rotate(var(--a)); }  /* wheel centre */
+  .gd-steer { transform-origin: 40.81% 65.4%; transform: rotate(var(--a)); }  /* wheel centre */
   .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
   .hero h1 em { font-style: normal; color: var(--pink); }
   .hero p.lead { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
@@ -125,7 +126,7 @@
     </a>
     <p class="meta">Free · Open source · One 870 KB file, no install</p>
 
-    <div class="shot"><img src="home.png" alt="The Home screen of Ghost Drivers after a scan: 6 devices, 3 driver packages, up to 1.4 GB can be freed"></div>
+    <div class="shot"><img src="screens/home.webp" alt="The Home screen of Ghost Drivers after a scan, with the count for each tab"></div>
   </div>
 </header>
 
