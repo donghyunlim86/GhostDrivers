@@ -1,10 +1,15 @@
 name: Release
 
-# Push a tag like v1.2.1: builds the app, signs it with the key from the repository secrets and publishes the release.
+# Push a tag like v1.2.1, or run it from the Actions tab with the version: builds the app, signs it with the key from the repository secrets and publishes the release.
 # Secrets: SIGN_KEY_PFX (the .pfx file as base64) and SIGN_KEY_PASSWORD.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag, like v1.2.1 (made on main)"
+        required: true
 
 permissions:
   contents: write
@@ -13,13 +18,16 @@ jobs:
   release:
     runs-on: windows-latest
     timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
 
       - name: Check the version
         shell: powershell
         run: |
-          $version = "${{ github.ref_name }}".TrimStart("v")
+          if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$') { throw "The version must look like v1.2.1" }
+          $version = $env:TAG.TrimStart("v")
           $source = [IO.File]::ReadAllText("src\App.cs")
           if (-not $source.Contains("AssemblyVersion(`"$version`")")) { throw "The tag doesn't match AssemblyVersion in src\App.cs" }
 
@@ -51,6 +59,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          awk -v head="## ${GITHUB_REF_NAME}" '{ sub(/\r$/, "") } $0 == head { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
-          grep -q . notes.md || { echo "No section for ${GITHUB_REF_NAME} in CHANGELOG.md"; exit 1; }
-          gh release create "${GITHUB_REF_NAME}" out/GhostDrivers.exe out/GhostDrivers.exe.sig --verify-tag --title "Ghost Drivers ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          awk -v head="## ${TAG}" '{ sub(/\r$/, "") } $0 == head { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "No section for ${TAG} in CHANGELOG.md"; exit 1; }
+          gh release create "${TAG}" out/GhostDrivers.exe out/GhostDrivers.exe.sig --target "${GITHUB_SHA}" --title "Ghost Drivers ${TAG#v}" --notes-file notes.md
