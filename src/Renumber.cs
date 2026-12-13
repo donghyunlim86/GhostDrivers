@@ -1,4 +1,4 @@
-// 장치 번호 정리: 예전 장치가 남아 있으면 Windows 는 같은 이름의 새 장치에 " #2" 같은 번호를 붙입니다.
+﻿장치 번호 정리: 예전 장치가 남아 있으면 Windows 는 같은 이름의 새 장치에 " #2" 같은 번호를 붙입니다.
 // 번호가 붙은 연결된 장치를 찾고, 고른 장치를 다시 설치해서 번호를 앞으로 당깁니다.
 //  1) 같은 이름의 유령 장치를 지움 (App.cs 가 장치 제거와 같은 방법으로)
 //  2) 연결된 장치를 장치 관리자의 '디바이스 제거'처럼 지우고 (드라이버는 남김)
@@ -88,6 +88,7 @@ namespace GhostDrivers
         {
             public string InstanceId, ClassName, Name, BaseName;
             public int Number;
+            public bool MatchesDescription;   // 번호 뺀 이름이 장치 설명과 같음 (Windows 가 붙인 번호가 확실함)
         }
 
         public static List<NumberedDevice> Find(List<GhostDevice> ghosts, ScanReporter reporter)
@@ -97,34 +98,49 @@ namespace GhostDrivers
 
             foreach (Named device in present.Where(d => d.Number > 1 && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
             {
-                // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
-                HashSet<int> taken = new HashSet<int>(present
-                    .Where(d => d != device && SameName(d.ClassName, d.BaseName, device))
-                    .Select(d => d.Number));
-                int newNumber = 1;
-                while (taken.Contains(newNumber)) newNumber++;
-                if (newNumber >= device.Number) continue;   // 당길 수 없음
-
-                NumberedDevice item = new NumberedDevice();
-                item.InstanceId = device.InstanceId;
-                item.ClassName = device.ClassName;
-                item.Name = device.Name;
-                item.BaseName = device.BaseName;
-                item.Number = device.Number;
-                item.NewNumber = newNumber;
-                item.Blocked = IsBlocked(device.ClassName);
-                item.NeedsRestart = !ComesBackOnRescan(device.InstanceId);
-                foreach (GhostDevice ghost in ghosts)
-                {
-                    Match match = Suffix.Match(ghost.Name ?? "");
-                    string ghostBase = match.Success ? match.Groups[1].Value : ghost.Name;
-                    if (SameName(ghost.ClassName, ghostBase, device)) item.GhostIds.Add(ghost.InstanceId);
-                }
-                if (device.ClassName.Equals("Net", StringComparison.OrdinalIgnoreCase))
-                    item.ConnectionName = ReadConnectionName(device.InstanceId);
-                result.Add(item);
+                // 장치 설명이 이름과 다르면(Windows 표시 언어를 바꾼 뒤 등) 같은 이름의 다른 장치가 있을 때만 Windows 가 붙인 번호로 봄
+                if (!device.MatchesDescription && !HasSameName(device, present, ghosts)) continue;
+                AddCandidate(device, present, ghosts, result);
             }
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
+        }
+
+        static bool HasSameName(Named device, List<Named> present, List<GhostDevice> ghosts)
+        {
+            return present.Any(d => d != device && SameName(d.ClassName, d.BaseName, device))
+                || ghosts.Any(g => SameName(g.ClassName, BaseOf(g.Name), device));
+        }
+
+        static string BaseOf(string name)
+        {
+            Match match = Suffix.Match(name ?? "");
+            return match.Success ? match.Groups[1].Value : name;
+        }
+
+        static void AddCandidate(Named device, List<Named> present, List<GhostDevice> ghosts, List<NumberedDevice> result)
+        {
+            // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
+            HashSet<int> taken = new HashSet<int>(present
+                .Where(d => d != device && SameName(d.ClassName, d.BaseName, device))
+                .Select(d => d.Number));
+            int newNumber = 1;
+            while (taken.Contains(newNumber)) newNumber++;
+            if (newNumber >= device.Number) return;   // 당길 수 없음
+
+            NumberedDevice item = new NumberedDevice();
+            item.InstanceId = device.InstanceId;
+            item.ClassName = device.ClassName;
+            item.Name = device.Name;
+            item.BaseName = device.BaseName;
+            item.Number = device.Number;
+            item.NewNumber = newNumber;
+            item.Blocked = IsBlocked(device.ClassName);
+            item.NeedsRestart = !ComesBackOnRescan(device.InstanceId);
+            foreach (GhostDevice ghost in ghosts)
+                if (SameName(ghost.ClassName, BaseOf(ghost.Name), device)) item.GhostIds.Add(ghost.InstanceId);
+            if (device.ClassName.Equals("Net", StringComparison.OrdinalIgnoreCase))
+                item.ConnectionName = ReadConnectionName(device.InstanceId);
+            result.Add(item);
         }
 
         static bool SameName(string className, string baseName, Named device)
@@ -159,10 +175,11 @@ namespace GhostDrivers
                     named.Number = 1;
                     reporter.Report(ScanProgress.Renumber, (int)index, total, 0, () => friendly);
                     Match match = Suffix.Match(friendly);
-                    if (match.Success && match.Groups[1].Value.Equals(description, StringComparison.OrdinalIgnoreCase))
+                    if (match.Success)
                     {
                         named.BaseName = match.Groups[1].Value;
                         named.Number = int.Parse(match.Groups[2].Value);
+                        named.MatchesDescription = named.BaseName.Equals(description, StringComparison.OrdinalIgnoreCase);
                     }
                     // 번호 후보가 아니면 InstanceId 는 필요 없음 (읽기 비용 절약)
                     named.InstanceId = named.Number > 1 ? DeviceScanner.GetInstanceId(deviceSet, ref device) : null;
