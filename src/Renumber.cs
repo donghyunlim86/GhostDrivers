@@ -96,35 +96,40 @@ namespace GhostDrivers
             List<NumberedDevice> result = new List<NumberedDevice>();
 
             foreach (Named device in present.Where(d => d.Number > 1 && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
-            {
-                // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
-                HashSet<int> taken = new HashSet<int>(present
-                    .Where(d => d != device && SameName(d.ClassName, d.BaseName, device))
-                    .Select(d => d.Number));
-                int newNumber = 1;
-                while (taken.Contains(newNumber)) newNumber++;
-                if (newNumber >= device.Number) continue;   // 당길 수 없음
-
-                NumberedDevice item = new NumberedDevice();
-                item.InstanceId = device.InstanceId;
-                item.ClassName = device.ClassName;
-                item.Name = device.Name;
-                item.BaseName = device.BaseName;
-                item.Number = device.Number;
-                item.NewNumber = newNumber;
-                item.Blocked = IsBlocked(device.ClassName);
-                item.NeedsRestart = !ComesBackOnRescan(device.InstanceId);
-                foreach (GhostDevice ghost in ghosts)
-                {
-                    Match match = Suffix.Match(ghost.Name ?? "");
-                    string ghostBase = match.Success ? match.Groups[1].Value : ghost.Name;
-                    if (SameName(ghost.ClassName, ghostBase, device)) item.GhostIds.Add(ghost.InstanceId);
-                }
-                if (device.ClassName.Equals("Net", StringComparison.OrdinalIgnoreCase))
-                    item.ConnectionName = ReadConnectionName(device.InstanceId);
-                result.Add(item);
-            }
+                AddCandidate(device, present, ghosts, result);
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
+        }
+
+        static string BaseOf(string name)
+        {
+            Match match = Suffix.Match(name ?? "");
+            return match.Success ? match.Groups[1].Value : name;
+        }
+
+        static void AddCandidate(Named device, List<Named> present, List<GhostDevice> ghosts, List<NumberedDevice> result)
+        {
+            // 같은 종류·같은 이름의 다른 연결된 장치가 쓰는 번호
+            HashSet<int> taken = new HashSet<int>(present
+                .Where(d => d != device && SameName(d.ClassName, d.BaseName, device))
+                .Select(d => d.Number));
+            int newNumber = 1;
+            while (taken.Contains(newNumber)) newNumber++;
+            if (newNumber >= device.Number) return;   // 당길 수 없음
+
+            NumberedDevice item = new NumberedDevice();
+            item.InstanceId = device.InstanceId;
+            item.ClassName = device.ClassName;
+            item.Name = device.Name;
+            item.BaseName = device.BaseName;
+            item.Number = device.Number;
+            item.NewNumber = newNumber;
+            item.Blocked = IsBlocked(device.ClassName);
+            item.NeedsRestart = !ComesBackOnRescan(device.InstanceId);
+            foreach (GhostDevice ghost in ghosts)
+                if (SameName(ghost.ClassName, BaseOf(ghost.Name), device)) item.GhostIds.Add(ghost.InstanceId);
+            if (device.ClassName.Equals("Net", StringComparison.OrdinalIgnoreCase))
+                item.ConnectionName = ReadConnectionName(device.InstanceId);
+            result.Add(item);
         }
 
         static bool SameName(string className, string baseName, Named device)
@@ -159,7 +164,9 @@ namespace GhostDrivers
                     named.Number = 1;
                     reporter.Report(ScanProgress.Renumber, (int)index, total, 0, () => friendly);
                     Match match = Suffix.Match(friendly);
-                    if (match.Success && match.Groups[1].Value.Equals(description, StringComparison.OrdinalIgnoreCase))
+                    // 장치 설명에 번호가 없으면 Windows 가 붙인 번호로 봄.
+                    // 설명이 이름과 달라도(표시 언어를 바꾼 뒤 등) 받아들임. 설명에도 같은 번호가 있으면 원래 이름이라 건드리지 않음.
+                    if (match.Success && !description.TrimEnd().EndsWith(" #" + match.Groups[2].Value, StringComparison.Ordinal))
                     {
                         named.BaseName = match.Groups[1].Value;
                         named.Number = int.Parse(match.Groups[2].Value);
