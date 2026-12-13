@@ -88,7 +88,6 @@ namespace GhostDrivers
         {
             public string InstanceId, ClassName, Name, BaseName;
             public int Number;
-            public bool MatchesDescription;   // 번호 뺀 이름이 장치 설명과 같음 (Windows 가 붙인 번호가 확실함)
         }
 
         public static List<NumberedDevice> Find(List<GhostDevice> ghosts, ScanReporter reporter)
@@ -97,18 +96,8 @@ namespace GhostDrivers
             List<NumberedDevice> result = new List<NumberedDevice>();
 
             foreach (Named device in present.Where(d => d.Number > 1 && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
-            {
-                // 장치 설명이 이름과 다르면(Windows 표시 언어를 바꾼 뒤 등) 같은 이름의 다른 장치가 있을 때만 Windows 가 붙인 번호로 봄
-                if (!device.MatchesDescription && !HasSameName(device, present, ghosts)) continue;
                 AddCandidate(device, present, ghosts, result);
-            }
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
-        }
-
-        static bool HasSameName(Named device, List<Named> present, List<GhostDevice> ghosts)
-        {
-            return present.Any(d => d != device && SameName(d.ClassName, d.BaseName, device))
-                || ghosts.Any(g => SameName(g.ClassName, BaseOf(g.Name), device));
         }
 
         static string BaseOf(string name)
@@ -175,11 +164,12 @@ namespace GhostDrivers
                     named.Number = 1;
                     reporter.Report(ScanProgress.Renumber, (int)index, total, 0, () => friendly);
                     Match match = Suffix.Match(friendly);
-                    if (match.Success)
+                    // 장치 설명에 번호가 없으면 Windows 가 붙인 번호로 봄.
+                    // 설명이 이름과 달라도(표시 언어를 바꾼 뒤 등) 받아들임. 설명에도 같은 번호가 있으면 원래 이름이라 건드리지 않음.
+                    if (match.Success && !description.TrimEnd().EndsWith(" #" + match.Groups[2].Value, StringComparison.Ordinal))
                     {
                         named.BaseName = match.Groups[1].Value;
                         named.Number = int.Parse(match.Groups[2].Value);
-                        named.MatchesDescription = named.BaseName.Equals(description, StringComparison.OrdinalIgnoreCase);
                     }
                     // 번호 후보가 아니면 InstanceId 는 필요 없음 (읽기 비용 절약)
                     named.InstanceId = named.Number > 1 ? DeviceScanner.GetInstanceId(deviceSet, ref device) : null;
