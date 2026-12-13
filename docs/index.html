@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ghost Drivers: clear out unplugged devices and leftover drivers</title>
 <meta name="description" content="A small, free Windows app that finds the devices you unplugged long ago, and the drivers and apps they left behind, and helps you clear them out.">
+<link rel="alternate" hreflang="en" href="https://donghyunlim86.github.io/GhostDrivers/">
+<link rel="alternate" hreflang="de" href="https://donghyunlim86.github.io/GhostDrivers/de/">
+<link rel="alternate" hreflang="es" href="https://donghyunlim86.github.io/GhostDrivers/es/">
+<link rel="alternate" hreflang="fr" href="https://donghyunlim86.github.io/GhostDrivers/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://donghyunlim86.github.io/GhostDrivers/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://donghyunlim86.github.io/GhostDrivers/ru/">
+<link rel="alternate" hreflang="ja" href="https://donghyunlim86.github.io/GhostDrivers/ja/">
+<link rel="alternate" hreflang="ko" href="https://donghyunlim86.github.io/GhostDrivers/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://donghyunlim86.github.io/GhostDrivers/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://donghyunlim86.github.io/GhostDrivers/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://donghyunlim86.github.io/GhostDrivers/">
+<script>(function(){try{if(localStorage.getItem('gd-lang'))return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();var m={de:'de',es:'es',fr:'fr',pt:'pt-br',ru:'ru',ja:'ja',ko:'ko'};var d=/^zh-(tw|hk|mo|hant)/.test(l)?'zh-hant':/^zh/.test(l)?'zh-hans':m[l.split('-')[0]];if(d)location.replace(d+'/');}catch(e){}})();</script>
 <link rel="icon" href="ghost.svg">
 <style>
   :root {
@@ -22,6 +34,16 @@
   .brand img { width: 28px; height: 28px; }
   nav .links a { margin-left: 24px; text-decoration: none; color: var(--muted); font-size: 15px; }
   nav .links a:hover { color: var(--ink); }
+  .lang { position: relative; display: inline-block; margin-left: 24px; font-size: 15px; color: var(--muted); }
+  .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { color: var(--ink); }
+  .lang summary svg { width: 16px; height: 16px; }
+  .lang .menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 10; min-width: 170px; padding: 6px; text-align: left;
+                background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(27,27,31,.12); }
+  nav .links .lang .menu a { display: block; margin: 0; padding: 7px 12px; border-radius: 8px; color: var(--ink); }
+  nav .links .lang .menu a:hover { background: var(--bg2); }
+  nav .links .lang .menu a[aria-current] { color: var(--pink); font-weight: 600; }
 
   .hero { text-align: center; padding: 56px 0 0; background: linear-gradient(var(--bg) 0%, var(--bg2) 100%); }
   /* Pictures baked from assets/icon-ghost.svg; only CSS transforms move, so it stays smooth. */
@@ -34,6 +56,10 @@
   .gd-steer { transform-origin: 40.81% 65.4%; transform: rotate(var(--a)); }  /* wheel centre */
   .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
   .hero h1 em { font-style: normal; color: var(--pink); }
+  .hero h1 { text-wrap: balance; }
+  html[lang="de"] .hero h1, html[lang="es"] .hero h1, html[lang="fr"] .hero h1, html[lang="pt-BR"] .hero h1, html[lang="ru"] .hero h1 { font-size: clamp(30px, 4.6vw, 50px); }
+  html[lang="ko"] body { word-break: keep-all; }
+  html[lang="ja"] body, html[lang^="zh"] body { line-break: strict; }
   .hero p.lead { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--pink); color: #fff; text-decoration: none;
          font-weight: 600; font-size: 17px; padding: 14px 28px; border-radius: 999px; box-shadow: 0 6px 20px rgba(232,58,85,.28); }
@@ -95,7 +121,9 @@
   @media (max-width: 760px) {
     .tab, .tab:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
     .tab:nth-child(even) img { order: 0; }
-    nav .links a:not(:last-child) { display: none; }
+    .hero h1 br { display: none; }
+    .hero h1 em { display: block; }
+    nav .links > a:not(:last-of-type) { display: none; }
     .about { grid-template-columns: 1fr; }
     section { padding: 64px 0; }
   }
@@ -106,11 +134,12 @@
 <header class="hero">
   <div class="wrap">
     <nav>
-      <a class="brand" href="#"><img src="ghost.svg" alt="">Ghost Drivers</a>
+      <a class="brand" href="./"><img src="ghost.svg" alt="">Ghost Drivers</a>
       <div class="links">
         <a href="#tour">A look inside</a>
         <a href="#safe">Why it's safe</a>
         <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
+        <details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>English</summary><div class="menu"><a href="" hreflang="en" lang="en" aria-current="page">English</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="ru/" hreflang="ru" lang="ru">Русский</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
       </div>
     </nav>
 
@@ -118,7 +147,7 @@
       <div class="gd-body"><img src="ghost-body.webp" alt=""><img class="gd-pupils" src="ghost-pupils.webp" alt=""></div>
       <img class="gd-steer" src="ghost-wheel.webp" alt="">
     </div>
-    <h1>Your PC remembers every device<br>you've ever plugged in.<br><em>Even after you unplug it.</em></h1>
+    <h1>Your PC remembers every device <br>you've ever plugged in. <br><em>Even after you unplug it.</em></h1>
     <p class="lead">Ghost Drivers finds the devices, drivers and app traces they left behind, and clears them out in a few clicks.</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
@@ -205,6 +234,16 @@
 </footer>
 
 <script>
+  // Language menu: remember the choice, and close the menu when clicking elsewhere
+  (function () {
+    var menu = document.querySelector('.lang');
+    if (!menu) return;
+    menu.querySelectorAll('.menu a').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('gd-lang', a.hreflang); } catch (e) {} });
+    });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  })();
+
   // Like the app: the eyes follow the pointer, the wheel turns toward it, the body floats.
   // With no mouse (phones) the ghost drives on its own. Nothing moves if reduced motion is on.
   (function () {

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Drivers: limpe dispositivos desconectados e drivers que sobraram</title>
+<meta name="description" content="Um pequeno app gratuito para Windows que encontra os dispositivos que você desconectou há muito tempo, e os drivers e apps que eles deixaram, e ajuda a removê-los.">
+<link rel="alternate" hreflang="en" href="https://donghyunlim86.github.io/GhostDrivers/">
+<link rel="alternate" hreflang="de" href="https://donghyunlim86.github.io/GhostDrivers/de/">
+<link rel="alternate" hreflang="es" href="https://donghyunlim86.github.io/GhostDrivers/es/">
+<link rel="alternate" hreflang="fr" href="https://donghyunlim86.github.io/GhostDrivers/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://donghyunlim86.github.io/GhostDrivers/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://donghyunlim86.github.io/GhostDrivers/ru/">
+<link rel="alternate" hreflang="ja" href="https://donghyunlim86.github.io/GhostDrivers/ja/">
+<link rel="alternate" hreflang="ko" href="https://donghyunlim86.github.io/GhostDrivers/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://donghyunlim86.github.io/GhostDrivers/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://donghyunlim86.github.io/GhostDrivers/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://donghyunlim86.github.io/GhostDrivers/">
+<link rel="icon" href="../ghost.svg">
+<style>
+  :root {
+    --pink: #E83A55; --pink-soft: #FDECEF; --ink: #1B1B1F; --muted: #5F6068;
+    --line: #ECECEF; --bg: #FFFFFF; --bg2: #FAF7F8;
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 24px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav .links a:hover { color: var(--ink); }
+  .lang { position: relative; display: inline-block; margin-left: 24px; font-size: 15px; color: var(--muted); }
+  .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { color: var(--ink); }
+  .lang summary svg { width: 16px; height: 16px; }
+  .lang .menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 10; min-width: 170px; padding: 6px; text-align: left;
+                background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(27,27,31,.12); }
+  nav .links .lang .menu a { display: block; margin: 0; padding: 7px 12px; border-radius: 8px; color: var(--ink); }
+  nav .links .lang .menu a:hover { background: var(--bg2); }
+  nav .links .lang .menu a[aria-current] { color: var(--pink); font-weight: 600; }
+
+  .hero { text-align: center; padding: 56px 0 0; background: linear-gradient(var(--bg) 0%, var(--bg2) 100%); }
+  /* Pictures baked from assets/icon-ghost.svg; only CSS transforms move, so it stays smooth. */
+  .hero-ghost { position: relative; width: 264px; height: 264px; max-width: 60vw; max-height: 60vw; margin: 0 auto 4px;
+                --a: 0deg; --px: 0px; --py: 0px; --fy: 0px; }
+  .gd-body { position: absolute; inset: 0; }
+  .hero-ghost img { position: absolute; left: -9.375%; top: -9.375%; width: 118.75%; height: 118.75%; }  /* pictures have room for the shadow around the ghost */
+  .gd-body { transform: translateY(var(--fy)); }
+  .gd-pupils { transform: translate(var(--px), var(--py)); }
+  .gd-steer { transform-origin: 40.81% 65.4%; transform: rotate(var(--a)); }  /* wheel centre */
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .hero h1 em { font-style: normal; color: var(--pink); }
+  .hero h1 { text-wrap: balance; }
+  html[lang="de"] .hero h1, html[lang="es"] .hero h1, html[lang="fr"] .hero h1, html[lang="pt-BR"] .hero h1, html[lang="ru"] .hero h1 { font-size: clamp(30px, 4.6vw, 50px); }
+  html[lang="ko"] body { word-break: keep-all; }
+  html[lang="ja"] body, html[lang^="zh"] body { line-break: strict; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--pink); color: #fff; text-decoration: none;
+         font-weight: 600; font-size: 17px; padding: 14px 28px; border-radius: 999px; box-shadow: 0 6px 20px rgba(232,58,85,.28); }
+  .btn:hover { background: #D42F4A; }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .shot { margin: 48px auto 0; max-width: 960px; border-radius: 14px 14px 0 0; overflow: hidden;
+          box-shadow: 0 -2px 0 var(--line), 0 30px 80px rgba(27,27,31,.14); border: 1px solid var(--line); border-bottom: 0; }
+  .shot img { display: block; width: 100%; }
+
+  section { padding: 88px 0; }
+  h2 { font-size: 32px; letter-spacing: -0.01em; margin: 0 0 12px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 44px; max-width: 560px; }
+
+  .finds { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: #fff; }
+  .card b { display: block; font-size: 17px; margin-bottom: 6px; }
+  .card span { color: var(--muted); font-size: 15px; }
+
+  .tabs { display: grid; gap: 72px; }
+  .tab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+  .tab:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+  .tab:nth-child(even) img { order: 2; }
+  .tab img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(27,27,31,.10); }
+  .tab h3 { font-size: 24px; margin: 0 0 10px; }
+  .tab p { color: var(--muted); margin: 0 0 10px; }
+  .tab ul { color: var(--muted); margin: 0; padding-left: 20px; font-size: 15px; }
+  .story { max-width: 760px; margin: 0 auto; }
+  .story > p { color: var(--muted); font-size: 17px; }
+  .steps { list-style: none; padding: 0; margin: 36px 0 0; border-left: 2px solid var(--line); }
+  .steps li { position: relative; padding: 0 0 28px 28px; }
+  .steps li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
+  .steps b { display: block; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .then-now { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 32px 0 8px; color: var(--muted); font-size: 14px; text-align: center; }
+  .then-now img { width: 96px; height: 96px; display: block; margin: 0 auto 6px; }
+  .then-now .arrow { font-size: 28px; color: var(--pink); }
+  .safe { background: var(--pink-soft); }
+  .safe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 32px; max-width: 900px; margin: 0 auto; }
+  .safe-item { display: flex; gap: 14px; align-items: flex-start; }
+  .safe-item i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pink); color: #fff;
+                 display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .safe-item b { display: block; }
+  .safe-item span { color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .ghost-tile { background: var(--pink-soft); border-radius: 24px; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .ghost-tile img { width: 52%; filter: drop-shadow(0 18px 30px rgba(232,58,85,.25)); }
+  .about p { color: var(--muted); }
+  .about h2 { text-align: left; }
+
+  .end { text-align: center; background: var(--bg2); }
+  .end .small { font-size: 14px; color: var(--muted); max-width: 620px; margin: 28px auto 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { margin-left: 20px; }
+
+  @media (max-width: 760px) {
+    .tab, .tab:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+    .tab:nth-child(even) img { order: 0; }
+    .hero h1 br { display: none; }
+    .hero h1 em { display: block; }
+    nav .links > a:not(:last-of-type) { display: none; }
+    .about { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./"><img src="../ghost.svg" alt="">Ghost Drivers</a>
+      <div class="links">
+        <a href="#tour">Uma olhada por dentro</a>
+        <a href="#safe">Por que é seguro</a>
+        <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
+        <details class="lang"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Português</summary><div class="menu"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
+      </div>
+    </nav>
+
+    <div class="hero-ghost" aria-hidden="true">
+      <div class="gd-body"><img src="../ghost-body.webp" alt=""><img class="gd-pupils" src="../ghost-pupils.webp" alt=""></div>
+      <img class="gd-steer" src="../ghost-wheel.webp" alt="">
+    </div>
+    <h1>Seu PC lembra de cada dispositivo <br>que você já conectou. <br><em>Mesmo depois de desconectá-lo.</em></h1>
+    <p class="lead">O Ghost Drivers encontra os dispositivos, drivers e rastros de apps que eles deixaram, e remove tudo em poucos cliques.</p>
+    <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+      Baixar para Windows
+    </a>
+    <p class="meta">Gratuito · Código aberto · Um arquivo de 870 KB, sem instalação</p>
+
+    <div class="shot"><img src="../screens/home.webp" alt="A tela Início do Ghost Drivers após uma verificação, com a contagem de cada guia"></div>
+  </div>
+</header>
+
+<section id="tour">
+  <div class="wrap">
+    <h2>Uma olhada por dentro</h2>
+    <p class="sub">Uma verificação, cinco guias. Cada guia limpa um tipo de sobra.</p>
+    <div class="tabs">
+      <div class="tab"><img src="../screens/devices.webp" alt="A guia Dispositivos com dispositivos que não estão mais conectados">
+        <div><h3>Dispositivos</h3><p>Dispositivos que não estão mais conectados, agrupados por tipo como no Gerenciador de Dispositivos.</p>
+        <ul><li>Mostra quando cada um foi conectado pela última vez</li><li><b>Selecionar mais de 1 ano</b> escolhe os que você provavelmente parou de usar</li><li>O Bluetooth fica fora de Selecionar tudo, então continua emparelhado</li></ul></div></div>
+      <div class="tab"><img src="../screens/apps.webp" alt="A guia Aplicativos com apps que deixaram rastros">
+        <div><h3>Aplicativos</h3><p>Apps que instalaram drivers que você não usa mais. Apps cujos drivers ainda são usados por um dispositivo conectado não aparecem.</p></div></div>
+      <div class="tab"><img src="../screens/drivers.webp" alt="A guia Pacotes de driver com os tamanhos">
+        <div><h3>Pacotes de driver</h3><p>Pacotes de driver de terceiros (oem*.inf) que nenhum dispositivo usa, incluindo versões antigas substituídas por mais novas.</p>
+        <ul><li>Mostra quanto espaço cada um ocupa</li><li>Um driver usado por um dispositivo conectado nunca é tocado</li><li>Pode fazer backup antes e restaurar depois</li></ul></div></div>
+      <div class="tab"><img src="../screens/renumber.webp" alt="A guia Nomes numerados">
+        <div><h3>Nomes numerados</h3><p>O "#2" que o Windows adiciona a um dispositivo quando sobrou um antigo, e "Ethernet 2" ou "Rede 2" nos nomes das suas redes. Escolha um, e ele volta ao nome sem número.</p></div></div>
+      <div class="tab"><img src="../screens/traces.webp" alt="A guia Rastros">
+        <div><h3>Rastros</h3><p>Filtros de dispositivo que sobraram depois que o driver sumiu, que podem impedir um dispositivo de funcionar (como o código 39 em uma unidade de DVD), e números de porta COM reservados para nada.</p>
+        <ul><li>Os filtros sempre ganham backup antes</li><li>Os filtros do próprio Windows nunca são tocados</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="safe" class="safe">
+  <div class="wrap">
+    <h2>Por que é seguro</h2>
+    <p class="sub">Remove só o que você escolhe, e deixa um caminho de volta.</p>
+    <div class="safe-grid">
+      <div class="safe-item"><i>✓</i><div><b>Nada vem selecionado</b><span>A caixa de confirmação lista tudo o que sai junto com a sua escolha.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Drivers em uso nunca são tocados</b><span>Se um dispositivo conectado usa um driver, ele fica.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Backup dos drivers antes</b><span>Restaure depois se mudar de ideia.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Ponto de restauração, se quiser</b><span>Ative em Configurações e um é criado antes de cada remoção.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>O Bluetooth continua emparelhado</b><span>Ele fica fora de Selecionar tudo por padrão.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Código aberto, atualizações assinadas</b><span>Todo o código está no GitHub. O app só instala atualizações assinadas pelo autor.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <h2>Começou bem pequeno</h2>
+    <p class="sub">Uma ferramenta simples, feita para um PC: o meu.</p>
+    <div class="then-now">
+      <div><img src="../v09-icon.png" alt="O primeiro ícone: um fantasma e um volante desenhados em linhas azuis">RemoveGhosts</div>
+      <div class="arrow">→</div>
+      <div><img src="../ghost.svg" alt="O ícone de hoje: um fantasma de vidro vermelho segurando um volante">Ghost Drivers</div>
+    </div>
+    <p>Eu troco peças do PC o tempo todo, e o Gerenciador de Dispositivos vivia cheio de dispositivos que eu nem tinha mais. Então fiz uma pequena ferramenta para mim e a chamei de RemoveGhosts. Ela tinha um ícone desenhado em linhas e um exe de 166 KB, e era só para o meu PC.</p>
+    <p>Depois, continuei.</p>
+    <ol class="steps">
+      <li><b>v0.9 · RemoveGhosts</b><span>A primeira versão. Dispositivos, apps e pacotes de driver em uma janela.</span></li>
+      <li><b>v1.0 · Ghost Drivers</b><span>Um nome de verdade, um fantasma ao volante, ponto de restauração e um registro das remoções.</span></li>
+      <li><b>v1.1</b><span>Dez idiomas, uma tela inicial, e dispositivos e drivers removidos juntos.</span></li>
+      <li><b>v1.2</b><span>As guias Início, Nomes numerados e Rastros, backup de drivers e atualizações assinadas por mim.</span></li>
+    </ol>
+    <p>É gratuito e vai continuar gratuito. Se ajudar você, um <a href="https://ko-fi.com/donghyunlim86">café</a> deixa o fantasma muito feliz.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Dê um recomeço ao seu PC</h2>
+    <p class="sub">English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어, 简体中文, 繁體中文</p>
+    <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">Baixar para Windows</a>
+    <p class="small">O app ainda não tem assinatura de código, então o Windows pode avisar sobre um editor desconhecido. A remoção de dispositivos não pode ser desfeita; quando você reconecta o hardware, o Windows Update geralmente reinstala o driver.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>O Ghost Drivers é gratuito sob a licença MIT e não oferece garantia.</span>
+    <span><a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a><a href="https://github.com/donghyunlim86/GhostDrivers/issues">Relatar um problema</a><a href="https://github.com/donghyunlim86/GhostDrivers/blob/main/CHANGELOG.md">Novidades</a></span>
+  </div>
+</footer>
+
+<script>
+  // Language menu: remember the choice, and close the menu when clicking elsewhere
+  (function () {
+    var menu = document.querySelector('.lang');
+    if (!menu) return;
+    menu.querySelectorAll('.menu a').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('gd-lang', a.hreflang); } catch (e) {} });
+    });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  })();
+
+  // Like the app: the eyes follow the pointer, the wheel turns toward it, the body floats.
+  // With no mouse (phones) the ghost drives on its own. Nothing moves if reduced motion is on.
+  (function () {
+    var ghost = document.querySelector('.hero-ghost');
+    if (!ghost || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hover = matchMedia('(hover: hover)').matches;
+    var eyes = [[110, 96], [156, 96]], rest = [-3, 4];          // icon units; rest = where the pupils sit in the icon
+    var gaze = [rest.slice(), rest.slice()], turn = 0, mouse = null, last = 0;
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = [e.clientX, e.clientY]; });
+    document.addEventListener('mouseleave', function () { mouse = null; });
+    function toScreen(r, x, y) {                                  // icon units → page pixels
+      var k = r.width / 256;
+      return [r.left + (128 + (x - 130.5) * 1.51) * k, r.top + (128 + (y - 133) * 1.51) * k];
+    }
+    function frame(now) {
+      var t = now / 1000, f = last ? Math.min(6, (now - last) / 1000 * 60) : 1, r = ghost.getBoundingClientRect();
+      last = now;
+      var target = [rest, rest], angle = 0;
+      if (mouse && hover) {
+        target = eyes.map(function (eye) {
+          var c = toScreen(r, eye[0], eye[1]), dx = mouse[0] - c[0], dy = mouse[1] - c[1], d = Math.hypot(dx, dy);
+          if (d < 0.5) return [0, 0];
+          var s = Math.min(1, d / 60);
+          return [dx / d * 4.5 * s, dy / d * 7 * s];
+        });
+        var mid = toScreen(r, 112, 164);
+        angle = Math.max(-1, Math.min(1, (mouse[0] - mid[0]) / 260)) * 55;
+      } else if (!hover) {
+        angle = Math.sin(t * 2 * Math.PI / 4) * 30;                 // drives on its own, looking where it turns
+        target = [[angle / 30 * 4.5, 3], [angle / 30 * 4.5, 3]];
+      }
+      var look = 1 - Math.pow(0.82, f), steer = 1 - Math.pow(0.88, f);
+      for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) gaze[i][j] += (target[i][j] - gaze[i][j]) * look;
+      turn += (angle - turn) * steer;
+      var g = [(gaze[0][0] + gaze[1][0]) / 2, (gaze[0][1] + gaze[1][1]) / 2];
+      var u = r.width / 256 * 1.51;                                 // one icon unit in page pixels
+      ghost.style.setProperty('--a', turn.toFixed(2) + 'deg');
+      ghost.style.setProperty('--px', ((g[0] - rest[0]) * u).toFixed(2) + 'px');
+      ghost.style.setProperty('--py', ((g[1] - rest[1]) * u).toFixed(2) + 'px');
+      ghost.style.setProperty('--fy', (Math.sin(t * 2 * Math.PI / 2.8) * 2 * u).toFixed(2) + 'px');
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
