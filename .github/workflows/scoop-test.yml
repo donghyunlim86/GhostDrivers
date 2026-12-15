@@ -1,0 +1,23 @@
+name: Scoop test
+on:
+  push:
+    branches: [claude/hopeful-mccarthy-44lssh]
+    paths: [".github/workflows/scoop-test.yml"]
+jobs:
+  scoop:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - shell: powershell
+        run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          $env:Path = "$env:USERPROFILE\scoop\shims;$env:Path"
+          scoop bucket add ghostdrivers https://github.com/donghyunlim86/GhostDrivers
+          scoop install ghostdrivers
+          if ($LASTEXITCODE) { throw "install failed" }
+          scoop info ghostdrivers
+          Get-ChildItem "$env:USERPROFILE\scoop\apps\ghostdrivers\current" | Format-Table Name, Length
+          Get-ChildItem "$env:USERPROFILE\scoop\persist\ghostdrivers"
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scoop Apps\Ghost Drivers.lnk")) { throw "no shortcut" }
+          scoop uninstall ghostdrivers
+          echo SCOOP-OK
