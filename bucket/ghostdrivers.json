@@ -5,6 +5,7 @@
     "license": "MIT",
     "url": "https://github.com/donghyunlim86/GhostDrivers/releases/download/v1.2.2/GhostDrivers.exe",
     "hash": "01ed46d1f68f9bb4c6c0a5e37796ad33e4308fddb1d484995f6924a5e169e257",
+    "pre_install": "if (!(Test-Path \"$persist_dir\\GhostDrivers.ini\")) { New-Item \"$dir\\GhostDrivers.ini\" -ItemType File | Out-Null }",
     "bin": "GhostDrivers.exe",
     "shortcuts": [
         [
