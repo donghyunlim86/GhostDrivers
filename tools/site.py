@@ -7,9 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://donghyunlim86.github.io/GhostDrivers/"
 # file name in site/strings → (html lang, folder in docs/, pictures folder in docs/screens/ or "" for English ones)
 LANGUAGES = [
-    ("en", "en", "", ""), ("de", "de", "de", ""), ("es", "es", "es", ""), ("fr", "fr", "fr", ""),
-    ("pt-BR", "pt-BR", "pt-br", ""), ("ru", "ru", "ru", ""), ("ja", "ja", "ja", ""), ("ko", "ko", "ko", "ko"),
-    ("zh-Hans", "zh-Hans", "zh-hans", ""), ("zh-Hant", "zh-Hant", "zh-hant", ""),
+    ("en", "en", "", ""), ("de", "de", "de", "de"), ("es", "es", "es", "es"), ("fr", "fr", "fr", "fr"),
+    ("pt-BR", "pt-BR", "pt-br", "pt-br"), ("ru", "ru", "ru", "ru"), ("ja", "ja", "ja", "ja"), ("ko", "ko", "ko", "ko"),
+    ("zh-Hans", "zh-Hans", "zh-hans", "zh-hans"), ("zh-Hant", "zh-Hant", "zh-hant", "zh-hant"),
 ]
 GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/>'
          '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')

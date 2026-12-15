@@ -17,6 +17,7 @@ namespace GhostDrivers
     static class Examples
     {
         public const double MinWidth = 400;
+        const double MinScale = 0.75;       // 조금 모자라면 숨기지 않고 이만큼까지 줄여서 보여 줌 (제목이 긴 독일어 등)
         public const double MaxWidth = 600;
         const double MinTitleWidth = 240;   // 제목 아래 설명이 너무 좁게 꺾이지 않도록
         const double Height = 184;
@@ -224,7 +225,8 @@ namespace GhostDrivers
             return Window(null, page);
         }
 
-        // 모든 탭의 예시를 같은 폭으로: 가장 긴 제목 옆에 남는 공간에 맞춤 (MinWidth 보다 좁으면 모두 숨김).
+        // 모든 탭의 예시를 같은 폭으로: 가장 긴 제목 옆에 남는 공간에 맞춤.
+        // MinWidth 보다 좁으면 MinWidth 로 그린 뒤 줄이고, MinScale 보다 더 줄여야 하면 모두 숨김.
         // 제목 아래 설명은 개수에 따라 길이가 바뀌므로 계산에 넣지 않고, 길면 줄을 바꿈.
         public static void Fit(IList<ContentControl> slots)
         {
@@ -244,11 +246,15 @@ namespace GhostDrivers
             if (pageWidth <= 0) return;
 
             double width = Math.Floor(Math.Min(MaxWidth, pageWidth - titleWidth - gap));
+            double scale = width >= MinWidth ? 1 : width / MinWidth;
+            bool show = scale >= MinScale;
             foreach (ContentControl slot in slots)
             {
                 Border holder = slot.Content as Border;
-                slot.Visibility = width >= MinWidth ? Visibility.Visible : Visibility.Collapsed;
-                if (holder != null && width >= MinWidth) ((FrameworkElement)holder.Child).Width = width;
+                slot.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+                if (holder == null || !show) continue;
+                ((FrameworkElement)holder.Child).Width = Math.Max(width, MinWidth);
+                holder.LayoutTransform = scale < 1 ? (Transform)new ScaleTransform(scale, scale) : Transform.Identity;
             }
         }
 
