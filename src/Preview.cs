@@ -183,7 +183,12 @@ namespace GhostDrivers
                     if (extra == audio && model.AllDevices.Count > 0) item.Ghosts.Add(model.AllDevices[0]);
                     model.Renumbers.Add(item);
                 }
-                string network = Loc.Language == "ko" ? "네트워크" : "Network";   // Windows 가 붙이는 이름
+                // Windows 가 붙이는 이름 (언어마다 다름)
+                Dictionary<string, string> networks = new Dictionary<string, string> {
+                    { "ko", "네트워크" }, { "ja", "ネットワーク" }, { "zh-Hans", "网络" }, { "zh-Hant", "網路" }, { "de", "Netzwerk" },
+                    { "es", "Red" }, { "fr", "Réseau" }, { "pt-BR", "Rede" }, { "ru", "Сеть" } };
+                string network;
+                if (!networks.TryGetValue(Loc.Language, out network)) network = "Network";
                 model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {
                     Name = network + " 2", NewName = network, IsConnected = true } });
                 model.Networks.Add(new NumberItem { Owner = model, Network = new NetworkName {

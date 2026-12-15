@@ -1,4 +1,4 @@
-# Saves a picture of every screen, in Korean and English, light and dark.
+# Saves a picture of every screen, in Korean and English, light and dark, and of the main tabs in the other languages.
 # Usage: powershell -File tools\capture.ps1 <folder>
 param([string]$Out = "screens")
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -27,5 +27,10 @@ foreach ($language in "ko", "en") {
     "Language=$language" | Out-File "$folder\GhostDrivers.ini" -Encoding utf8
     foreach ($mode in $modes) { Capture $language $mode "" }
     foreach ($mode in "home", "devices", "settings", "about", "update-ready", "update-failed") { Capture $language $mode "dark" }
+}
+# The website shows these tabs in every other language of the app
+foreach ($language in "de", "es", "fr", "pt-BR", "ru", "ja", "zh-Hans", "zh-Hant") {
+    "Language=$language" | Out-File "$folder\GhostDrivers.ini" -Encoding utf8
+    foreach ($mode in "home", "devices", "apps", "drivers", "renumber", "traces") { Capture $language $mode "" }
 }
 exit $failed

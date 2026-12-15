@@ -8,7 +8,9 @@ $source = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "..\src\UpdateKey.cs")
 $public = [regex]::Match($source, 'PublicKey = "([^"]+)"').Groups[1].Value
 if (-not $public) { throw "Run tools\make-key.ps1 first." }
 
-$password = Read-Host "Key password" -AsSecureString
+# In GitHub Actions the password comes from the SIGN_KEY_PASSWORD secret; on a PC you type it
+if ($env:GD_KEY_PASSWORD) { $password = ConvertTo-SecureString $env:GD_KEY_PASSWORD -AsPlainText -Force }
+else { $password = Read-Host "Key password" -AsSecureString }
 $ephemeral = [Security.Cryptography.X509Certificates.X509KeyStorageFlags]::EphemeralKeySet   # keeps the key out of Windows
 $certificate = New-Object Security.Cryptography.X509Certificates.X509Certificate2 $keyPath, $password, $ephemeral
 $rsa = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($certificate)
