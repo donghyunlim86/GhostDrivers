@@ -119,7 +119,7 @@ namespace GhostDrivers
             {
                 Updater.AppPath = @"C:\Users\a\AppData\Local\Microsoft\WinGet\Packages\donghyunlim86.GhostDrivers\GhostDrivers.exe";
                 App.ShowUpdateManager();
-                mode = "settings";
+                mode = "about";
             }
             if (mode == "settings")
             {
