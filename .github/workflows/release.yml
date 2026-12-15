@@ -62,3 +62,14 @@ jobs:
           awk -v head="## ${TAG}" '{ sub(/\r$/, "") } $0 == head { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
           grep -q . notes.md || { echo "No section for ${TAG} in CHANGELOG.md"; exit 1; }
           gh release create "${TAG}" out/GhostDrivers.exe out/GhostDrivers.exe.sig --target "${GITHUB_SHA}" --title "Ghost Drivers ${TAG#v}" --notes-file notes.md
+
+      - name: Update the Scoop bucket
+        shell: bash
+        run: |
+          version="${TAG#v}"
+          hash=$(sha256sum out/GhostDrivers.exe | cut -d' ' -f1)
+          git fetch -q origin main && git checkout -q -B main origin/main
+          sed -i -E "s/(\"version\": \")[^\"]*/\\1${version}/; s#(download/v)[0-9.]+(/GhostDrivers.exe\",)#\\1${version}\\2#; s/(\"hash\": \")[^\"]*/\\1${hash}/" bucket/ghostdrivers.json
+          git diff --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "Scoop: ghostdrivers ${version}"
+          git push -q origin main

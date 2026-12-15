@@ -38,6 +38,7 @@ I'm still learning, so there are surely things I got wrong. If you find one, ple
 ## Usage
 
 1. Download `GhostDrivers.exe` from the [latest release](../../releases/latest) and put it in a folder of its own.
+   Or with [Scoop](https://scoop.sh): `scoop bucket add ghostdrivers https://github.com/donghyunlim86/GhostDrivers` and then `scoop install ghostdrivers`. Scoop keeps it up to date with `scoop update ghostdrivers`.
 2. Run it. It asks for administrator rights (needed to remove devices and drivers).
 3. Press **Scan**. Pick what to remove on each tab and press **Remove**. Nothing is selected at start, and the confirm dialog lists everything that goes with your selection.
 

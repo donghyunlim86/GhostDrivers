@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "docs/**", "site/**", "tools/site.py"]
+    paths-ignore: ["**.md", "docs/**", "site/**", "tools/site.py", "bucket/**"]
   workflow_dispatch:
 
 permissions:
