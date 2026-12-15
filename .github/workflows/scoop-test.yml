@@ -18,6 +18,9 @@ jobs:
           scoop info ghostdrivers
           Get-ChildItem "$env:USERPROFILE\scoop\apps\ghostdrivers\current" | Format-Table Name, Length
           Get-ChildItem "$env:USERPROFILE\scoop\persist\ghostdrivers"
+          if (-not (Test-Path "$env:USERPROFILE\scoop\persist\ghostdrivers\GhostDrivers.ini" -PathType Leaf)) { throw "ini is not a file" }
+          scoop uninstall ghostdrivers; scoop install ghostdrivers
+          if (-not (Test-Path "$env:USERPROFILE\scoop\apps\ghostdrivers\current\GhostDrivers.ini" -PathType Leaf)) { throw "ini is not a file after reinstall" }
           if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Scoop Apps\Ghost Drivers.lnk")) { throw "no shortcut" }
           scoop uninstall ghostdrivers
           echo SCOOP-OK
