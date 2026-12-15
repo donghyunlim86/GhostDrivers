@@ -115,6 +115,12 @@ namespace GhostDrivers
             }
             if (mode == "apps")
                 ((RadioButton)window.FindName("NavApps")).IsChecked = true;
+            if (mode == "settings-winget")
+            {
+                Updater.AppPath = @"C:\Users\a\AppData\Local\Microsoft\WinGet\Packages\donghyunlim86.GhostDrivers\GhostDrivers.exe";
+                App.ShowUpdateManager();
+                mode = "settings";
+            }
             if (mode == "settings")
             {
                 ((RadioButton)window.FindName("NavSettings")).IsChecked = true;

@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">自動檢查</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">已是最新版本</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">無法檢查更新</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">請透過 {0} 更新</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">下載的檔案不是官方版本，因此未安裝</sys:String>
 
   <!-- Files -->

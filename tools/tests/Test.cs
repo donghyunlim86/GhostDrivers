@@ -88,6 +88,12 @@ static class Test {
       Updater.Site="http://localhost:"+port; Updater.AppPath=exe; App.restart=()=>{ restarts++; m.Update=UpdateState.None; };
       reset(); Updater.PublicKey=""; await check(); Check("no key: no update check",m.Update==UpdateState.None&&!button.IsVisible);
       Updater.PublicKey=rsa.ToXmlString(false);
+      Action manager=()=>typeof(App).GetMethod("ShowUpdateManager",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null);
+      Updater.AppPath=@"C:\Users\a\AppData\Local\Microsoft\WinGet\Packages\donghyunlim86.GhostDrivers_Microsoft.Winget.Source_8wekyb3d8bbwe\GhostDrivers.exe"; tag="v9.9.9"; manager(); await check();
+      Check("winget install: no update check, no check button, says winget",Updater.Manager=="winget"&&m.Update==UpdateState.None&&((FrameworkElement)w.FindName("CheckUpdateButton")).Visibility==Visibility.Collapsed&&m.AppVersion.Contains("winget"));
+      Updater.AppPath=@"C:\Users\a\scoop\apps\ghostdrivers\current\GhostDrivers.exe"; string scoop=Updater.Manager; Updater.AppPath=@"D:\Tools\GhostDrivers.exe"; string plain=Updater.Manager;
+      Check("Scoop found, a plain folder is not a package",scoop=="Scoop"&&plain==null);
+      Updater.AppPath=exe; manager(); Check("plain install: check button back",((FrameworkElement)w.FindName("CheckUpdateButton")).Visibility==Visibility.Visible&&!m.AppVersion.Contains("winget"));
       tag="v1.0.0"; await check(); Check("older release ignored",m.Update==UpdateState.None);
       tag="v"+Report.Build(m).Split('\n')[0].Trim().Split(' ')[2]; await check(); Check("same release ignored: "+tag,m.Update==UpdateState.None);
       tag="v9.9.9-beta"; await check(); Check("odd tag ignored",m.Update==UpdateState.None);

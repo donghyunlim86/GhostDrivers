@@ -254,8 +254,17 @@ namespace GhostDrivers
             get
             {
                 string version = Loc.T("Version", typeof(MainModel).Assembly.GetName().Version.ToString(3));
+                if (updatesFrom != null) return version + " · " + Loc.T("UpdatesFrom", updatesFrom);
                 return checkNote == null ? version : version + " · " + Loc.T(checkNote);
             }
+        }
+
+        // winget·Scoop 으로 설치했으면 그 이름 (앱이 직접 업데이트하지 않음)
+        string updatesFrom;
+        public string UpdatesFrom
+        {
+            get { return updatesFrom; }
+            set { Set(ref updatesFrom, value, "UpdatesFrom", "AppVersion"); }
         }
 
         // '새 버전 확인'의 결과 문구 이름

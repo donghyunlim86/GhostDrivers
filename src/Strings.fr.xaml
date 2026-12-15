@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">Automatique</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">Vous êtes à jour</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Impossible de vérifier</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">Les mises à jour passent par {0}</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Le fichier téléchargé n’est pas authentique et n’a pas été installé</sys:String>
 
   <!-- Files -->

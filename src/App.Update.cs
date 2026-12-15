@@ -2,6 +2,7 @@
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace GhostDrivers
@@ -26,6 +27,7 @@ namespace GhostDrivers
                 else await RunUpdate();
             };
             Find<Button>("CheckUpdateButton").Click += async (s, e) => await CheckUpdateNow();
+            ShowUpdateManager();
             if (justUpdated)
             {
                 model.UpdateDetail = typeof(App).Assembly.GetName().Version.ToString(3);
@@ -38,9 +40,19 @@ namespace GhostDrivers
             };
         }
 
+        // winget·Scoop 으로 설치했으면 확인 버튼과 자동 확인을 숨기고, 버전 옆에 어디서 업데이트하는지 적음
+        internal static void ShowUpdateManager()
+        {
+            string manager = Updater.Manager;
+            Visibility shown = manager == null ? Visibility.Visible : Visibility.Collapsed;
+            foreach (string name in new[] { "CheckUpdateButton", "CheckAutoLabel", "CheckAutoSwitch" })
+                Find<FrameworkElement>(name).Visibility = shown;
+            model.UpdatesFrom = manager;
+        }
+
         static async Task CheckUpdate()
         {
-            if (!model.CheckUpdates || model.Update == UpdateState.Downloading) return;
+            if (!model.CheckUpdates || model.Update == UpdateState.Downloading || Updater.Manager != null) return;
             Version found = await Task.Run(() => Updater.Find());
             if (found == null || !model.CheckUpdates || model.Update == UpdateState.Downloading) return;
             ShowUpdate(found);
@@ -49,7 +61,7 @@ namespace GhostDrivers
         // 설정의 '새 버전 확인' 버튼: 결과를 버전 옆에 알려줌
         static async Task CheckUpdateNow()
         {
-            if (model.Update == UpdateState.Downloading) return;
+            if (model.Update == UpdateState.Downloading || Updater.Manager != null) return;
             Button button = Find<Button>("CheckUpdateButton");
             button.IsEnabled = false;
             model.CheckNote = null;

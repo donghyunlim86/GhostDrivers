@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">자동 확인</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">최신 버전입니다</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">확인하지 못했습니다</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">업데이트는 {0}으로 받아요</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">받은 파일이 진짜가 아니어서 설치하지 않았습니다</sys:String>
 
   <!-- Files -->

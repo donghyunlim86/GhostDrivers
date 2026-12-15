@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">Automático</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">Ya tienes la versión más reciente</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">No se pudo comprobar</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">Las actualizaciones llegan por {0}</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">El archivo descargado no es auténtico y no se ha instalado</sys:String>
 
   <!-- Files -->

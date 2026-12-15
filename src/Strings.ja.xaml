@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">自動確認</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">最新の状態です</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">確認できませんでした</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">更新は {0} で受け取ります</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">ダウンロードしたファイルが本物ではないため、インストールしませんでした</sys:String>
 
   <!-- Files -->

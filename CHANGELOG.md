@@ -1,5 +1,11 @@
 # Changelog
 
+## Next
+
+- The small Windows picture at the top of each tab now shrinks a little instead of disappearing when a long tab title leaves less room, as in German
+- **Numbered names** no longer lists devices that are turned off or have a problem in Device Manager. Reinstalling would turn a disabled device back on, and a device with a problem doesn't start again, so the cleanup waited and then failed
+- When Ghost Drivers was installed with winget or Scoop, it no longer checks for updates or replaces itself; the settings page says that updates come through winget or Scoop
+
 ## v1.2.1
 
 - More room between the ghost, the title, the cards and the buttons on **Home**. In a short window, Home shrinks to fit
