@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">Автоматически</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">Установлена последняя версия</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Не удалось проверить</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">Обновления приходят через {0}</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">Загруженный файл не подлинный и не был установлен</sys:String>
 
   <!-- Files -->

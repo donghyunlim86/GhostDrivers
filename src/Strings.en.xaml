@@ -273,6 +273,7 @@
   <sys:String x:Key="CheckAuto" xml:space="preserve">Automatic</sys:String>
   <sys:String x:Key="UpToDate" xml:space="preserve">You’re up to date</sys:String>
   <sys:String x:Key="CheckFailed" xml:space="preserve">Couldn’t check for updates</sys:String>
+  <sys:String x:Key="UpdatesFrom" xml:space="preserve">Updates come through {0}</sys:String>
   <sys:String x:Key="UpdateForged" xml:space="preserve">The download isn’t genuine, so it wasn’t installed</sys:String>
 
   <!-- Files -->

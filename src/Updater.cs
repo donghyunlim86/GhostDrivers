@@ -24,6 +24,19 @@ namespace GhostDrivers
         internal static string AppPath = Assembly.GetExecutingAssembly().Location;
 
         static string OldPath { get { return AppPath + ".old"; } }
+
+        // winget·Scoop 으로 설치했으면 그 이름. 앱이 exe 를 직접 바꾸면 패키지 관리자가 아는 버전과 어긋나므로 업데이트는 그쪽에 맡김
+        public static string Manager
+        {
+            get
+            {
+                string path = (AppPath ?? "").Replace('/', '\\');
+                if (path.IndexOf("\\WinGet\\Packages\\", StringComparison.OrdinalIgnoreCase) >= 0
+                    || path.IndexOf("\\WinGet\\Links\\", StringComparison.OrdinalIgnoreCase) >= 0) return "winget";
+                if (path.IndexOf("\\scoop\\apps\\", StringComparison.OrdinalIgnoreCase) >= 0) return "Scoop";
+                return null;
+            }
+        }
         static string NewPath { get { return AppPath + ".new"; } }
 
         static Version Current { get { return Short(Assembly.GetExecutingAssembly().GetName().Version); } }

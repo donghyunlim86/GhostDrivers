@@ -1496,8 +1496,8 @@
                     <TextBlock Text="{Binding AppVersion}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"/>
                   </StackPanel>
                   <Button x:Name="CheckUpdateButton" Grid.Column="2" Content="{DynamicResource CheckUpdates}" Style="{StaticResource FluentButton}" VerticalAlignment="Center" Margin="16,0,0,0"/>
-                  <TextBlock Grid.Column="3" Text="{DynamicResource CheckAuto}" VerticalAlignment="Center" Margin="24,0,0,0"/>
-                  <CheckBox Grid.Column="4" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CheckUpdates, Mode=TwoWay}"
+                  <TextBlock x:Name="CheckAutoLabel" Grid.Column="3" Text="{DynamicResource CheckAuto}" VerticalAlignment="Center" Margin="24,0,0,0"/>
+                  <CheckBox x:Name="CheckAutoSwitch" Grid.Column="4" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CheckUpdates, Mode=TwoWay}"
                             Content="{Binding CheckUpdatesText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
                 </Grid>
               </Border>
