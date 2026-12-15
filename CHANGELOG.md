@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- The small Windows picture at the top of each tab now shrinks a little instead of disappearing when a long tab title leaves less room, as in German
+
 ## v1.2.1
 
 - More room between the ghost, the title, the cards and the buttons on **Home**. In a short window, Home shrinks to fit
