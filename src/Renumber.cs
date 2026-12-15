@@ -88,6 +88,7 @@ namespace GhostDrivers
         {
             public string InstanceId, ClassName, Name, BaseName;
             public int Number;
+            public bool Started;   // 문제 없이 작동 중 (사용 안 함·오류 코드 장치는 다시 설치해도 시작되지 않음)
         }
 
         public static List<NumberedDevice> Find(List<GhostDevice> ghosts, ScanReporter reporter)
@@ -95,7 +96,7 @@ namespace GhostDrivers
             List<Named> present = ReadPresentNames(reporter);
             List<NumberedDevice> result = new List<NumberedDevice>();
 
-            foreach (Named device in present.Where(d => d.Number > 1 && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
+            foreach (Named device in present.Where(d => d.Number > 1 && d.Started && (ComesBackOnRescan(d.InstanceId) || ComesBackAfterRestart(d.InstanceId))))
                 AddCandidate(device, present, ghosts, result);
             return result.OrderBy(x => x.Blocked).ThenBy(x => x.Name).ToList();
         }
@@ -173,6 +174,10 @@ namespace GhostDrivers
                     }
                     // 번호 후보가 아니면 InstanceId 는 필요 없음 (읽기 비용 절약)
                     named.InstanceId = named.Number > 1 ? DeviceScanner.GetInstanceId(deviceSet, ref device) : null;
+                    // 사용 안 함으로 둔 장치는 다시 설치하면 켜져 버리고, 오류가 난 장치는 다시 시작되지 않아 30초를 기다리다 실패함
+                    uint status, problem;
+                    named.Started = named.Number > 1 && Native.CM_Get_DevNode_Status(out status, out problem, device.DevInst, 0) == 0
+                        && (status & Native.DN_STARTED) != 0 && problem == 0;
                     list.Add(named);
                 }
             }
