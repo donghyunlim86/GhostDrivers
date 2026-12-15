@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## v1.2.2
 
 - The small Windows picture at the top of each tab now shrinks a little instead of disappearing when a long tab title leaves less room, as in German
 - **Numbered names** no longer lists devices that are turned off or have a problem in Device Manager. Reinstalling would turn a disabled device back on, and a device with a problem doesn't start again, so the cleanup waited and then failed
