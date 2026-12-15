@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Drivers: entfernte Geräte und alte Treiber aufräumen</title>
-<meta name="description" content="Eine kleine, kostenlose Windows-App, die längst abgesteckte Geräte und die Treiber und Apps, die sie zurückgelassen haben, findet und beim Aufräumen hilft.">
+<title>Ghost Drivers: alte Geräte und Treiberreste loswerden, kostenlos</title>
+<meta name="description" content="Eine kleine, kostenlose Windows-App, die längst abgesteckte Geräte samt den Treibern und App-Resten findet, die sie hinterlassen haben, und alles aufräumt.">
 <link rel="alternate" hreflang="en" href="https://donghyunlim86.github.io/GhostDrivers/">
 <link rel="alternate" hreflang="de" href="https://donghyunlim86.github.io/GhostDrivers/de/">
 <link rel="alternate" hreflang="es" href="https://donghyunlim86.github.io/GhostDrivers/es/">
@@ -135,8 +135,8 @@
     <nav>
       <a class="brand" href="./"><img src="../ghost.svg" alt="">Ghost Drivers</a>
       <div class="links">
-        <a href="#tour">Ein Blick hinein</a>
-        <a href="#safe">Warum es sicher ist</a>
+        <a href="#tour">So sieht's aus</a>
+        <a href="#safe">Warum du ihr trauen kannst</a>
         <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
         <details class="lang"><summary aria-label="Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Deutsch</summary><div class="menu"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
       </div>
@@ -146,88 +146,88 @@
       <div class="gd-body"><img src="../ghost-body.webp" alt=""><img class="gd-pupils" src="../ghost-pupils.webp" alt=""></div>
       <img class="gd-steer" src="../ghost-wheel.webp" alt="">
     </div>
-    <h1>Dein PC merkt sich jedes Gerät, <br>das du je angeschlossen hast. <br><em>Auch nachdem du es absteckst.</em></h1>
-    <p class="lead">Ghost Drivers findet die Geräte, Treiber und App-Spuren, die sie hinterlassen haben, und räumt sie mit wenigen Klicks auf.</p>
+    <h1>Dein PC vergisst kein Gerät, <br>das je eingesteckt war. <br><em>Auch nicht nach dem Abstecken.</em></h1>
+    <p class="lead">Ghost Drivers spürt die Treiber und App-Reste auf, die abgesteckte Geräte zurücklassen, und räumt sie mit ein paar Klicks weg.</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
       Für Windows herunterladen
     </a>
-    <p class="meta">Kostenlos · Open Source · Eine 870-KB-Datei, keine Installation</p>
+    <p class="meta">Kostenlos · Open Source · Eine Datei, 870 KB, ohne Installation</p>
 
-    <div class="shot"><img src="../screens/home.webp" alt="Die Startseite von Ghost Drivers nach einem Scan, mit der Anzahl für jeden Tab"></div>
+    <div class="shot"><img src="../screens/de/home.webp" alt="Die Startseite von Ghost Drivers nach dem Scan, mit der Anzahl der Funde pro Tab"></div>
   </div>
 </header>
 
 <section id="tour">
   <div class="wrap">
-    <h2>Ein Blick hinein</h2>
-    <p class="sub">Ein Scan, fünf Tabs. Jeder Tab räumt eine Art von Überbleibsel auf.</p>
+    <h2>So sieht's aus</h2>
+    <p class="sub">Ein Scan, fünf Tabs. Jeder Tab kümmert sich um eine Sorte Überbleibsel.</p>
     <div class="tabs">
-      <div class="tab"><img src="../screens/devices.webp" alt="Der Tab Geräte mit Geräten, die nicht mehr angeschlossen sind">
-        <div><h3>Geräte</h3><p>Geräte, die nicht mehr angeschlossen sind, nach Typ gruppiert wie im Geräte-Manager.</p>
-        <ul><li>Zeigt, wann jedes zuletzt angeschlossen war</li><li><b>Älter als 1 Jahr auswählen</b> wählt die aus, die du wahrscheinlich nicht mehr benutzt</li><li>Bluetooth bleibt bei Alle auswählen außen vor und damit gekoppelt</li></ul></div></div>
-      <div class="tab"><img src="../screens/apps.webp" alt="Der Tab Apps mit Apps, die Spuren hinterlassen haben">
-        <div><h3>Apps</h3><p>Apps, die Treiber installiert haben, die du nicht mehr benutzt. Apps, deren Treiber ein angeschlossenes Gerät noch braucht, werden nicht aufgeführt.</p></div></div>
-      <div class="tab"><img src="../screens/drivers.webp" alt="Der Tab Treiberpakete mit Größen">
-        <div><h3>Treiberpakete</h3><p>Treiberpakete von Drittanbietern (oem*.inf), die kein Gerät benutzt, auch alte Versionen, die durch neuere ersetzt wurden.</p>
-        <ul><li>Zeigt, wie viel Platz jedes belegt</li><li>Ein Treiber, den ein angeschlossenes Gerät benutzt, wird nie angerührt</li><li>Kann sie zuerst sichern und später wiederherstellen</li></ul></div></div>
-      <div class="tab"><img src="../screens/renumber.webp" alt="Der Tab Nummerierte Namen">
-        <div><h3>Nummerierte Namen</h3><p>Das "#2", das Windows an ein Gerät hängt, wenn ein altes zurückgeblieben ist, und "Ethernet 2" oder "Netzwerk 2" in deinen Netzwerknamen. Wähle eins aus, und es bekommt seinen einfachen Namen zurück.</p></div></div>
-      <div class="tab"><img src="../screens/traces.webp" alt="Der Tab Spuren">
-        <div><h3>Spuren</h3><p>Übrig gebliebene Gerätefilter, deren Treiber weg ist und die ein Gerät lahmlegen können (wie Code 39 bei einem DVD-Laufwerk), und COM-Port-Nummern, die für nichts reserviert sind.</p>
-        <ul><li>Filter werden immer zuerst gesichert</li><li>Die eigenen Filter von Windows werden nie angerührt</li></ul></div></div>
+      <div class="tab"><img src="../screens/de/devices.webp" alt="Der Tab Geräte mit Geräten, die gerade nicht angeschlossen sind">
+        <div><h3>Geräte</h3><p>Geräte, die gerade nicht angeschlossen sind, nach Art sortiert wie im Geräte-Manager.</p>
+        <ul><li>Bei jedem Gerät steht, wann es zuletzt dran war</li><li><b>Älter als 1 Jahr auswählen</b> markiert nur die, die du vermutlich nicht mehr brauchst</li><li>Bluetooth ist bei Alle auswählen ausgenommen, die Kopplung bleibt also</li></ul></div></div>
+      <div class="tab"><img src="../screens/de/apps.webp" alt="Der Tab Apps mit Apps, die Reste hinterlassen haben">
+        <div><h3>Apps</h3><p>Apps, die Treiber mitgebracht haben, die du nicht mehr brauchst. Braucht ein angeschlossenes Gerät den Treiber noch, taucht die App hier gar nicht erst auf.</p></div></div>
+      <div class="tab"><img src="../screens/de/drivers.webp" alt="Der Tab Treiberpakete mit der Größe jedes Pakets">
+        <div><h3>Treiberpakete</h3><p>Treiberpakete von Drittanbietern (oem*.inf), die kein Gerät mehr nutzt. Auch alte Versionen, die von neueren verdrängt wurden, sammeln sich hier.</p>
+        <ul><li>Du siehst, wie viel Platz jedes Paket belegt</li><li>Treiber, die ein angeschlossenes Gerät nutzt, bleiben unangetastet</li><li>Vorher sichern und später bei Bedarf zurückholen</li></ul></div></div>
+      <div class="tab"><img src="../screens/de/renumber.webp" alt="Der Tab Nummerierte Namen">
+        <div><h3>Nummerierte Namen</h3><p>Hängt noch ein altes Gerät im System, gibt Windows dem neuen ein "#2" hinten dran. Bei Netzwerknamen wie "Ethernet 2" oder "Netzwerk 2" ist es dasselbe. Auswählen, aufräumen, und der Name ist wieder ohne Nummer.</p></div></div>
+      <div class="tab"><img src="../screens/de/traces.webp" alt="Der Tab Spuren">
+        <div><h3>Spuren</h3><p>Der Treiber ist weg, aber sein Gerätefilter hängt noch drin. Das kann ein Gerät lahmlegen (etwa Code 39 beim DVD-Laufwerk). Auch COM-Port-Nummern, die für niemanden mehr reserviert sind, räumst du hier auf.</p>
+        <ul><li>Filter werden vor dem Löschen immer gesichert</li><li>An die Filter von Windows selbst geht die App nie ran</li></ul></div></div>
     </div>
   </div>
 </section>
 
 <section id="safe" class="safe">
   <div class="wrap">
-    <h2>Warum es sicher ist</h2>
-    <p class="sub">Es entfernt nur, was du auswählst, und lässt einen Weg zurück.</p>
+    <h2>Warum du ihr trauen kannst</h2>
+    <p class="sub">Weg kommt nur, was du auswählst, und es gibt immer einen Weg zurück.</p>
     <div class="safe-grid">
-      <div class="safe-item"><i>✓</i><div><b>Am Anfang ist nichts ausgewählt</b><span>Der Bestätigungsdialog zeigt alles, was mit deiner Auswahl entfernt wird.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Benutzte Treiber werden nie angerührt</b><span>Benutzt ein angeschlossenes Gerät einen Treiber, bleibt er.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Treiber zuerst sichern</b><span>Stell sie später wieder her, wenn du es dir anders überlegst.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Wiederherstellungspunkt, wenn du willst</b><span>Schalte ihn in den Einstellungen ein, dann wird vor jedem Entfernen einer erstellt.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Bluetooth bleibt gekoppelt</b><span>Es ist standardmäßig bei Alle auswählen außen vor.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Open Source, signierte Updates</b><span>Der ganze Code liegt auf GitHub. Die App installiert nur Updates, die der Autor signiert hat.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Am Anfang ist nichts ausgewählt</b><span>Vor dem Löschen zeigt dir die App alles, was mit deiner Auswahl wegfällt.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Benutzte Treiber bleiben</b><span>Braucht ein angeschlossenes Gerät einen Treiber, wird er nicht angefasst.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Treiber erst sichern</b><span>Wenn du es dir anders überlegst, holst du sie einfach zurück.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Auf Wunsch ein Wiederherstellungspunkt</b><span>In den Einstellungen einschalten, dann wird vor jedem Löschen einer angelegt.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Bluetooth bleibt gekoppelt</b><span>Es ist bei Alle auswählen von vornherein ausgenommen.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Open Source, signierte Updates</b><span>Der komplette Code liegt offen auf GitHub. Die App installiert nur Updates, die ich signiert habe.</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="story">
   <div class="wrap story">
-    <h2>Es fing ganz klein an</h2>
-    <p class="sub">Ein schlichtes kleines Werkzeug für einen PC: meinen.</p>
+    <h2>Angefangen hat alles ganz klein</h2>
+    <p class="sub">Ein simples Werkzeug für genau einen PC: meinen.</p>
     <div class="then-now">
-      <div><img src="../v09-icon.png" alt="Das erste Symbol: ein blau gezeichneter Geist mit Lenkrad">RemoveGhosts</div>
+      <div><img src="../v09-icon.png" alt="Das erste Symbol: ein Geist mit Lenkrad, in blauen Linien gezeichnet">RemoveGhosts</div>
       <div class="arrow">→</div>
-      <div><img src="../ghost.svg" alt="Das heutige Symbol: ein roter Glas-Geist mit Lenkrad">Ghost Drivers</div>
+      <div><img src="../ghost.svg" alt="Das heutige Symbol: ein roter Glas-Geist am Lenkrad">Ghost Drivers</div>
     </div>
-    <p>Ich tausche ständig PC-Teile, und der Geräte-Manager füllte sich mit Geräten, die ich gar nicht mehr hatte. Also baute ich mir ein kleines Werkzeug und nannte es RemoveGhosts. Es hatte ein gezeichnetes Symbol und eine 166 KB große exe und war nur für meinen eigenen PC gedacht.</p>
-    <p>Dann habe ich einfach weitergemacht.</p>
+    <p>Ich baue ständig an meinem PC herum, und jedes Mal sammelten sich im Geräte-Manager Geräte, die ich längst nicht mehr hatte. Also habe ich mir ein kleines Werkzeug gebaut und es RemoveGhosts genannt. Ein gezeichnetes Symbol, eine 166 KB große exe, gedacht nur für meinen eigenen PC.</p>
+    <p>Tja, und dann konnte ich nicht mehr aufhören.</p>
     <ol class="steps">
-      <li><b>v0.9 · RemoveGhosts</b><span>Die erste Version. Geräte, Apps und Treiberpakete in einem Fenster.</span></li>
-      <li><b>v1.0 · Ghost Drivers</b><span>Ein richtiger Name, ein Geist mit Lenkrad, ein Wiederherstellungspunkt und ein Protokoll.</span></li>
-      <li><b>v1.1</b><span>Zehn Sprachen, ein Startbildschirm, und Geräte und Treiber werden zusammen entfernt.</span></li>
-      <li><b>v1.2</b><span>Die Tabs Start, Nummerierte Namen und Spuren, Treibersicherungen und von mir signierte Updates.</span></li>
+      <li><b>v0.9 · RemoveGhosts</b><span>Die erste Version. Geräte, Apps und Treiberpakete in einem Fenster aufräumen.</span></li>
+      <li><b>v1.0 · Ghost Drivers</b><span>Ein richtiger Name, ein Geist am Lenkrad, dazu Wiederherstellungspunkt und Protokoll.</span></li>
+      <li><b>v1.1</b><span>Zehn Sprachen, ein Startbildschirm, und Geräte samt Treibern auf einen Rutsch löschen.</span></li>
+      <li><b>v1.2</b><span>Die Tabs Start, Nummerierte Namen und Spuren, Treibersicherung und von mir signierte Updates.</span></li>
     </ol>
-    <p>Es ist kostenlos und bleibt kostenlos. Wenn es dir hilft, macht ein <a href="https://ko-fi.com/donghyunlim86">Kaffee</a> den Geist sehr glücklich.</p>
+    <p>Kostet nichts und bleibt auch so. Wenn sie dir geholfen hat, freut sich der Geist riesig über einen <a href="https://ko-fi.com/donghyunlim86">Kaffee</a>.</p>
   </div>
 </section>
 
 <section class="end">
   <div class="wrap">
-    <h2>Gönn deinem PC einen Neuanfang</h2>
+    <h2>Zeit für einen aufgeräumten PC</h2>
     <p class="sub">English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어, 简体中文, 繁體中文</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">Für Windows herunterladen</a>
-    <p class="small">Die App ist noch nicht codesigniert, daher warnt Windows eventuell vor einem unbekannten Herausgeber. Das Entfernen von Geräten lässt sich nicht rückgängig machen; wenn du Hardware wieder anschließt, installiert Windows Update ihren Treiber meist neu.</p>
+    <p class="small">Die App ist noch nicht codesigniert, deshalb warnt Windows eventuell vor einem unbekannten Herausgeber. Gelöschte Geräte lassen sich nicht zurückholen, aber steckst du die Hardware wieder an, installiert Windows Update den Treiber meistens von selbst.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Ghost Drivers ist kostenlos unter der MIT-Lizenz und ohne Gewährleistung.</span>
+    <span>Ghost Drivers ist kostenlos, steht unter der MIT-Lizenz und kommt ohne Gewähr.</span>
     <span><a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a><a href="https://github.com/donghyunlim86/GhostDrivers/issues">Problem melden</a><a href="https://github.com/donghyunlim86/GhostDrivers/blob/main/CHANGELOG.md">Änderungen</a></span>
   </div>
 </footer>

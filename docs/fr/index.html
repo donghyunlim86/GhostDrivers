@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Drivers : nettoyez les périphériques débranchés et les pilotes restants</title>
-<meta name="description" content="Une petite application Windows gratuite qui trouve les périphériques débranchés depuis longtemps, et les pilotes et applications qu'ils ont laissés, et vous aide à les supprimer.">
+<title>Ghost Drivers : faites le ménage dans les anciens périphériques et pilotes, gratuitement</title>
+<meta name="description" content="Une petite application Windows gratuite qui retrouve les périphériques débranchés depuis longtemps, ainsi que les pilotes et restes d'applications qu'ils ont laissés, et fait le ménage.">
 <link rel="alternate" hreflang="en" href="https://donghyunlim86.github.io/GhostDrivers/">
 <link rel="alternate" hreflang="de" href="https://donghyunlim86.github.io/GhostDrivers/de/">
 <link rel="alternate" hreflang="es" href="https://donghyunlim86.github.io/GhostDrivers/es/">
@@ -135,8 +135,8 @@
     <nav>
       <a class="brand" href="./"><img src="../ghost.svg" alt="">Ghost Drivers</a>
       <div class="links">
-        <a href="#tour">Un coup d'œil à l'intérieur</a>
-        <a href="#safe">Pourquoi c'est sûr</a>
+        <a href="#tour">Aperçu</a>
+        <a href="#safe">Pourquoi lui faire confiance</a>
         <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
         <details class="lang"><summary aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Français</summary><div class="menu"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
       </div>
@@ -146,88 +146,88 @@
       <div class="gd-body"><img src="../ghost-body.webp" alt=""><img class="gd-pupils" src="../ghost-pupils.webp" alt=""></div>
       <img class="gd-steer" src="../ghost-wheel.webp" alt="">
     </div>
-    <h1>Votre PC se souvient de chaque appareil <br>que vous avez branché. <br><em>Même après l'avoir débranché.</em></h1>
-    <p class="lead">Ghost Drivers trouve les périphériques, pilotes et traces d'applications qu'ils ont laissés, et les supprime en quelques clics.</p>
+    <h1>Votre PC n'oublie aucun appareil <br>que vous avez branché. <br><em>Même ceux que vous avez retirés.</em></h1>
+    <p class="lead">Ghost Drivers déniche les pilotes et restes d'applications laissés par vos anciens appareils, et les fait disparaître en quelques clics.</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
       Télécharger pour Windows
     </a>
-    <p class="meta">Gratuit · Open source · Un seul fichier de 870 Ko, sans installation</p>
+    <p class="meta">Gratuit · Open source · Un seul fichier de 870 Ko, rien à installer</p>
 
-    <div class="shot"><img src="../screens/home.webp" alt="L'écran d'accueil de Ghost Drivers après une analyse, avec le nombre pour chaque onglet"></div>
+    <div class="shot"><img src="../screens/fr/home.webp" alt="L'écran d'accueil de Ghost Drivers après l'analyse, avec ce qui a été trouvé dans chaque onglet"></div>
   </div>
 </header>
 
 <section id="tour">
   <div class="wrap">
-    <h2>Un coup d'œil à l'intérieur</h2>
-    <p class="sub">Une analyse, cinq onglets. Chaque onglet nettoie un type de reste.</p>
+    <h2>Aperçu</h2>
+    <p class="sub">Une analyse, cinq onglets. Chacun s'occupe d'un type de reste.</p>
     <div class="tabs">
-      <div class="tab"><img src="../screens/devices.webp" alt="L'onglet Périphériques avec des périphériques qui ne sont plus connectés">
-        <div><h3>Périphériques</h3><p>Les périphériques qui ne sont plus connectés, regroupés par type comme dans le Gestionnaire de périphériques.</p>
-        <ul><li>Indique quand chacun a été connecté pour la dernière fois</li><li><b>Sélectionner plus de 1 an</b> choisit ceux que vous n'utilisez probablement plus</li><li>Le Bluetooth reste hors de Tout sélectionner, donc il reste associé</li></ul></div></div>
-      <div class="tab"><img src="../screens/apps.webp" alt="L'onglet Applications avec des applications qui ont laissé des traces">
-        <div><h3>Applications</h3><p>Les applications qui ont installé des pilotes que vous n'utilisez plus. Celles dont un périphérique connecté utilise encore les pilotes ne sont pas listées.</p></div></div>
-      <div class="tab"><img src="../screens/drivers.webp" alt="L'onglet Packages de pilotes avec les tailles">
-        <div><h3>Packages de pilotes</h3><p>Les packages de pilotes tiers (oem*.inf) qu'aucun périphérique n'utilise, y compris les anciennes versions remplacées par des plus récentes.</p>
-        <ul><li>Indique la place prise par chacun</li><li>Un pilote utilisé par un périphérique connecté n'est jamais touché</li><li>Peut les sauvegarder d'abord et les restaurer plus tard</li></ul></div></div>
-      <div class="tab"><img src="../screens/renumber.webp" alt="L'onglet Noms numérotés">
-        <div><h3>Noms numérotés</h3><p>Le "#2" que Windows ajoute à un périphérique quand un ancien est resté, et "Ethernet 2" ou "Réseau 2" dans les noms de vos réseaux. Choisissez-en un, et il retrouve son nom sans numéro.</p></div></div>
-      <div class="tab"><img src="../screens/traces.webp" alt="L'onglet Traces">
-        <div><h3>Traces</h3><p>Les filtres de périphérique restants dont le pilote a disparu, qui peuvent empêcher un périphérique de fonctionner (comme le code 39 sur un lecteur DVD), et les numéros de port COM réservés pour rien.</p>
-        <ul><li>Les filtres sont toujours sauvegardés d'abord</li><li>Les filtres de Windows lui-même ne sont jamais touchés</li></ul></div></div>
+      <div class="tab"><img src="../screens/fr/devices.webp" alt="L'onglet Périphériques avec ceux qui ne sont pas branchés en ce moment">
+        <div><h3>Périphériques</h3><p>Les périphériques qui ne sont pas branchés en ce moment, classés par type comme dans le Gestionnaire de périphériques.</p>
+        <ul><li>Pour chacun, vous voyez quand il a été branché pour la dernière fois</li><li><b>Sélectionner plus de 1 an</b> coche seulement ceux que vous n'utilisez sans doute plus</li><li>Le Bluetooth est exclu de Tout sélectionner, vos appareils restent associés</li></ul></div></div>
+      <div class="tab"><img src="../screens/fr/apps.webp" alt="L'onglet Applications avec celles qui ont laissé des restes">
+        <div><h3>Applications</h3><p>Les applications qui ont installé des pilotes dont vous n'avez plus besoin. Si un périphérique branché utilise encore ce pilote, l'application n'apparaît même pas.</p></div></div>
+      <div class="tab"><img src="../screens/fr/drivers.webp" alt="L'onglet Packages de pilotes avec la taille de chacun">
+        <div><h3>Packages de pilotes</h3><p>Les packages de pilotes tiers (oem*.inf) que plus aucun périphérique n'utilise. Les vieilles versions remplacées par des plus récentes s'accumulent aussi ici.</p>
+        <ul><li>Vous voyez combien de place prend chaque package</li><li>Un pilote utilisé par un périphérique branché n'est jamais touché</li><li>Vous pouvez les sauvegarder avant et les récupérer plus tard</li></ul></div></div>
+      <div class="tab"><img src="../screens/fr/renumber.webp" alt="L'onglet Noms numérotés">
+        <div><h3>Noms numérotés</h3><p>Quand un ancien périphérique traîne encore, Windows ajoute "#2" au nom du nouveau. Pareil pour les noms de réseau comme "Ethernet 2" ou "Réseau 2". Vous le choisissez, vous faites le ménage, et il retrouve son nom sans numéro.</p></div></div>
+      <div class="tab"><img src="../screens/fr/traces.webp" alt="L'onglet Traces">
+        <div><h3>Traces</h3><p>Le pilote a disparu, mais son filtre de périphérique est resté. Ça peut suffire à bloquer un périphérique (comme le code 39 sur un lecteur DVD). Les numéros de port COM réservés pour rien se nettoient ici aussi.</p>
+        <ul><li>Les filtres sont toujours sauvegardés avant d'être supprimés</li><li>Les filtres de Windows lui-même ne sont jamais touchés</li></ul></div></div>
     </div>
   </div>
 </section>
 
 <section id="safe" class="safe">
   <div class="wrap">
-    <h2>Pourquoi c'est sûr</h2>
-    <p class="sub">Il ne supprime que ce que vous choisissez, et garde un moyen de revenir en arrière.</p>
+    <h2>Pourquoi lui faire confiance</h2>
+    <p class="sub">Elle ne supprime que ce que vous choisissez, et garde toujours une porte de sortie.</p>
     <div class="safe-grid">
-      <div class="safe-item"><i>✓</i><div><b>Rien n'est sélectionné au départ</b><span>La fenêtre de confirmation liste tout ce qui part avec votre choix.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Les pilotes utilisés ne sont jamais touchés</b><span>Si un périphérique connecté utilise un pilote, il reste.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Sauvegarde des pilotes d'abord</b><span>Restaurez-les plus tard si vous changez d'avis.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Un point de restauration, si vous voulez</b><span>Activez-le dans Paramètres et un point est créé avant chaque suppression.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Le Bluetooth reste associé</b><span>Il est exclu de Tout sélectionner par défaut.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Open source, mises à jour signées</b><span>Tout le code est sur GitHub. L'application n'installe que des mises à jour signées par l'auteur.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Rien n'est coché au départ</b><span>Avant de supprimer, elle vous montre tout ce qui part avec votre choix.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Ce qui sert reste en place</b><span>Si un périphérique branché utilise un pilote, on n'y touche pas.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Les pilotes sont sauvegardés d'abord</b><span>Vous changez d'avis ? Il suffit de les restaurer.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Un point de restauration si vous voulez</b><span>Activez-le dans Paramètres, et un point est créé avant chaque suppression.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Le Bluetooth reste associé</b><span>Il est exclu de Tout sélectionner d'office.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Open source et mises à jour signées</b><span>Tout le code est en accès libre sur GitHub. L'application n'installe que des mises à jour signées par moi.</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="story">
   <div class="wrap story">
-    <h2>Tout a commencé tout petit</h2>
-    <p class="sub">Un petit outil tout simple, fait pour un seul PC : le mien.</p>
+    <h2>Au début, c'était tout petit</h2>
+    <p class="sub">Un outil tout simple pour un seul PC : le mien.</p>
     <div class="then-now">
-      <div><img src="../v09-icon.png" alt="La première icône : un fantôme et un volant dessinés en bleu">RemoveGhosts</div>
+      <div><img src="../v09-icon.png" alt="La première icône : un fantôme et un volant dessinés au trait bleu">RemoveGhosts</div>
       <div class="arrow">→</div>
-      <div><img src="../ghost.svg" alt="L'icône actuelle : un fantôme en verre rouge tenant un volant">Ghost Drivers</div>
+      <div><img src="../ghost.svg" alt="L'icône d'aujourd'hui : un fantôme en verre rouge au volant">Ghost Drivers</div>
     </div>
-    <p>Je change sans arrêt des pièces de mon PC, et le Gestionnaire de périphériques se remplissait de périphériques que je n'avais plus. Alors j'ai fait un petit outil pour moi et je l'ai appelé RemoveGhosts. Il avait une icône dessinée au trait et un exe de 166 Ko, et il ne devait servir que sur mon PC.</p>
-    <p>Puis j'ai continué.</p>
+    <p>Je change sans arrêt des pièces sur mon PC, et à chaque fois le Gestionnaire de périphériques se remplissait d'appareils que je n'avais plus. Alors je me suis fait un petit outil, que j'ai appelé RemoveGhosts. Une icône dessinée au trait, un exe de 166 Ko, et l'idée de ne m'en servir que sur mon PC.</p>
+    <p>Et puis je n'ai plus pu m'arrêter.</p>
     <ol class="steps">
-      <li><b>v0.9 · RemoveGhosts</b><span>La première version. Périphériques, applications et packages de pilotes dans une fenêtre.</span></li>
-      <li><b>v1.0 · Ghost Drivers</b><span>Un vrai nom, un fantôme au volant, un point de restauration et un journal des suppressions.</span></li>
-      <li><b>v1.1</b><span>Dix langues, un écran de démarrage, et périphériques et pilotes supprimés ensemble.</span></li>
+      <li><b>v0.9 · RemoveGhosts</b><span>La première version. Périphériques, applications et packages de pilotes dans une seule fenêtre.</span></li>
+      <li><b>v1.0 · Ghost Drivers</b><span>Un vrai nom, un fantôme au volant, un point de restauration et un journal du ménage.</span></li>
+      <li><b>v1.1</b><span>Dix langues, un écran de démarrage, et périphériques et pilotes supprimés d'un coup.</span></li>
       <li><b>v1.2</b><span>Les onglets Accueil, Noms numérotés et Traces, la sauvegarde des pilotes et des mises à jour signées par moi.</span></li>
     </ol>
-    <p>C'est gratuit, et ça le restera. S'il vous aide, un <a href="https://ko-fi.com/donghyunlim86">café</a> rend le fantôme très heureux.</p>
+    <p>C'est gratuit, et ça le restera. Si elle vous a rendu service, un <a href="https://ko-fi.com/donghyunlim86">café</a> fera très plaisir au fantôme.</p>
   </div>
 </section>
 
 <section class="end">
   <div class="wrap">
-    <h2>Offrez un nouveau départ à votre PC</h2>
+    <h2>Faites le grand ménage dans votre PC</h2>
     <p class="sub">English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어, 简体中文, 繁體中文</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">Télécharger pour Windows</a>
-    <p class="small">L'application n'a pas encore de signature de code, donc Windows peut avertir d'un éditeur inconnu. La suppression de périphériques est irréversible ; quand vous rebranchez le matériel, Windows Update réinstalle généralement son pilote.</p>
+    <p class="small">L'application n'a pas encore de signature de code, Windows peut donc vous avertir d'un éditeur inconnu. Ce qui est supprimé ne peut pas être annulé, mais si vous rebranchez le matériel, Windows Update réinstalle en général son pilote tout seul.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Ghost Drivers est gratuit sous licence MIT et fourni sans aucune garantie.</span>
+    <span>Ghost Drivers est gratuit, sous licence MIT, et fourni sans garantie.</span>
     <span><a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a><a href="https://github.com/donghyunlim86/GhostDrivers/issues">Signaler un problème</a><a href="https://github.com/donghyunlim86/GhostDrivers/blob/main/CHANGELOG.md">Nouveautés</a></span>
   </div>
 </footer>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Drivers: limpia dispositivos desconectados y controladores sobrantes</title>
-<meta name="description" content="Una pequeña app gratuita para Windows que encuentra los dispositivos que desconectaste hace tiempo, y los controladores y apps que dejaron, y te ayuda a quitarlos.">
+<title>Ghost Drivers: limpia dispositivos viejos y restos de controladores, gratis</title>
+<meta name="description" content="Una pequeña app gratuita para Windows que encuentra los dispositivos que desconectaste hace tiempo, junto con los controladores y restos de apps que dejaron, y los limpia.">
 <link rel="alternate" hreflang="en" href="https://donghyunlim86.github.io/GhostDrivers/">
 <link rel="alternate" hreflang="de" href="https://donghyunlim86.github.io/GhostDrivers/de/">
 <link rel="alternate" hreflang="es" href="https://donghyunlim86.github.io/GhostDrivers/es/">
@@ -135,8 +135,8 @@
     <nav>
       <a class="brand" href="./"><img src="../ghost.svg" alt="">Ghost Drivers</a>
       <div class="links">
-        <a href="#tour">Un vistazo por dentro</a>
-        <a href="#safe">Por qué es seguro</a>
+        <a href="#tour">Échale un vistazo</a>
+        <a href="#safe">Por qué puedes fiarte</a>
         <a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a>
         <details class="lang"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Español</summary><div class="menu"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div></details>
       </div>
@@ -146,89 +146,89 @@
       <div class="gd-body"><img src="../ghost-body.webp" alt=""><img class="gd-pupils" src="../ghost-pupils.webp" alt=""></div>
       <img class="gd-steer" src="../ghost-wheel.webp" alt="">
     </div>
-    <h1>Tu PC recuerda cada dispositivo <br>que has conectado. <br><em>Incluso después de desconectarlo.</em></h1>
-    <p class="lead">Ghost Drivers encuentra los dispositivos, controladores y rastros de apps que dejaron, y los quita en unos pocos clics.</p>
+    <h1>Tu PC no olvida ningún dispositivo <br>que hayas conectado. <br><em>Ni siquiera los que ya quitaste.</em></h1>
+    <p class="lead">Ghost Drivers encuentra los controladores y restos de apps que dejan los dispositivos que ya no usas, y los borra en un par de clics.</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
       Descargar para Windows
     </a>
-    <p class="meta">Gratis · Código abierto · Un solo archivo de 870 KB, sin instalación</p>
+    <p class="meta">Gratis · Código abierto · Un solo archivo de 870 KB, sin instalar nada</p>
 
-    <div class="shot"><img src="../screens/home.webp" alt="La pantalla de inicio de Ghost Drivers tras un análisis, con el recuento de cada pestaña"></div>
+    <div class="shot"><img src="../screens/es/home.webp" alt="La pantalla de inicio de Ghost Drivers al terminar el análisis, con lo encontrado en cada pestaña"></div>
   </div>
 </header>
 
 <section id="tour">
   <div class="wrap">
-    <h2>Un vistazo por dentro</h2>
-    <p class="sub">Un análisis, cinco pestañas. Cada pestaña limpia un tipo de sobrante.</p>
+    <h2>Échale un vistazo</h2>
+    <p class="sub">Un análisis, cinco pestañas. Cada una se encarga de un tipo de resto.</p>
     <div class="tabs">
-      <div class="tab"><img src="../screens/devices.webp" alt="La pestaña Dispositivos con dispositivos que ya no están conectados">
-        <div><h3>Dispositivos</h3><p>Dispositivos que ya no están conectados, agrupados por tipo como en el Administrador de dispositivos.</p>
-        <ul><li>Muestra cuándo se conectó cada uno por última vez</li><li><b>Seleccionar más de 1 año</b> elige los que probablemente ya no usas</li><li>Bluetooth queda fuera de Seleccionar todo, así que sigue emparejado</li></ul></div></div>
-      <div class="tab"><img src="../screens/apps.webp" alt="La pestaña Aplicaciones con apps que dejaron rastros">
-        <div><h3>Aplicaciones</h3><p>Apps que instalaron controladores que ya no usas. No aparecen las apps cuyos controladores aún necesita un dispositivo conectado.</p></div></div>
-      <div class="tab"><img src="../screens/drivers.webp" alt="La pestaña Paquetes de controladores con tamaños">
-        <div><h3>Paquetes de controladores</h3><p>Paquetes de controladores de terceros (oem*.inf) que ningún dispositivo usa, incluidas versiones antiguas sustituidas por otras más nuevas.</p>
-        <ul><li>Muestra cuánto espacio ocupa cada uno</li><li>Nunca se toca un controlador que use un dispositivo conectado</li><li>Puede hacer una copia de seguridad primero y restaurarlos después</li></ul></div></div>
-      <div class="tab"><img src="../screens/renumber.webp" alt="La pestaña Nombres numerados">
-        <div><h3>Nombres numerados</h3><p>El "#2" que Windows añade a un dispositivo cuando quedó uno antiguo, y "Ethernet 2" o "Red 2" en los nombres de tus redes. Elige uno y recupera su nombre sin número.</p></div></div>
-      <div class="tab"><img src="../screens/traces.webp" alt="La pestaña Rastros">
-        <div><h3>Rastros</h3><p>Filtros de dispositivo sobrantes cuyo controlador ya no existe, que pueden impedir que un dispositivo funcione (como el código 39 en una unidad de DVD), y números de puerto COM reservados para nada.</p>
-        <ul><li>Siempre se hace primero una copia de seguridad de los filtros</li><li>Nunca se tocan los filtros propios de Windows</li></ul></div></div>
+      <div class="tab"><img src="../screens/es/devices.webp" alt="La pestaña Dispositivos con los que ahora no están conectados">
+        <div><h3>Dispositivos</h3><p>Los dispositivos que ahora no están conectados, ordenados por tipo como en el Administrador de dispositivos.</p>
+        <ul><li>Cada uno muestra cuándo lo conectaste por última vez</li><li><b>Seleccionar más de 1 año</b> marca solo los que seguramente ya no usas</li><li>Bluetooth no entra en Seleccionar todo, así que no pierdes el emparejamiento</li></ul></div></div>
+      <div class="tab"><img src="../screens/es/apps.webp" alt="La pestaña Aplicaciones con las apps que dejaron restos">
+        <div><h3>Aplicaciones</h3><p>Apps que instalaron controladores que ya no te sirven. Si un dispositivo conectado todavía usa ese controlador, la app ni aparece.</p></div></div>
+      <div class="tab"><img src="../screens/es/drivers.webp" alt="La pestaña Paquetes de controladores con el tamaño de cada uno">
+        <div><h3>Paquetes de controladores</h3><p>Paquetes de controladores de terceros (oem*.inf) que ya no usa ningún dispositivo. Aquí también se acumulan las versiones viejas que quedaron al instalar otras más nuevas.</p>
+        <ul><li>Ves cuánto espacio ocupa cada paquete</li><li>Los controladores que usa un dispositivo conectado no se tocan</li><li>Puedes guardar una copia antes y recuperarlos cuando quieras</li></ul></div></div>
+      <div class="tab"><img src="../screens/es/renumber.webp" alt="La pestaña Nombres numerados">
+        <div><h3>Nombres numerados</h3><p>Si queda un dispositivo viejo, Windows le pone "#2" al nombre del nuevo. Con los nombres de red como "Ethernet 2" o "Red 2" pasa lo mismo. Lo eliges, lo limpias y vuelve a su nombre sin número.</p></div></div>
+      <div class="tab"><img src="../screens/es/traces.webp" alt="La pestaña Rastros">
+        <div><h3>Rastros</h3><p>El controlador ya no está, pero su filtro de dispositivo se quedó. Eso puede dejar un dispositivo sin funcionar (como el código 39 en una unidad de DVD). También limpia los números de puerto COM que siguen reservados sin que nadie los use.</p>
+        <ul><li>Antes de borrar un filtro, siempre se guarda una copia</li><li>Los filtros propios de Windows nunca se tocan</li></ul></div></div>
     </div>
   </div>
 </section>
 
 <section id="safe" class="safe">
   <div class="wrap">
-    <h2>Por qué es seguro</h2>
-    <p class="sub">Solo quita lo que eliges y deja un camino de vuelta.</p>
+    <h2>Por qué puedes fiarte</h2>
+    <p class="sub">Solo borra lo que eliges, y siempre deja una forma de volver atrás.</p>
     <div class="safe-grid">
-      <div class="safe-item"><i>✓</i><div><b>Al empezar no hay nada seleccionado</b><span>El cuadro de confirmación muestra todo lo que se va con tu elección.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Nunca toca los controladores en uso</b><span>Si un dispositivo conectado usa un controlador, se queda.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Copia de seguridad de los controladores primero</b><span>Restáuralos después si cambias de idea.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Punto de restauración, si quieres</b><span>Actívalo en Configuración y se crea uno antes de cada eliminación.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Bluetooth sigue emparejado</b><span>Por defecto queda fuera de Seleccionar todo.</span></div></div>
-      <div class="safe-item"><i>✓</i><div><b>Código abierto, actualizaciones firmadas</b><span>Todo el código está en GitHub. La app solo instala actualizaciones firmadas por el autor.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Al principio no hay nada marcado</b><span>Antes de borrar, te enseña todo lo que se va con tu elección.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Lo que está en uso, se queda</b><span>Si un dispositivo conectado usa un controlador, no se toca.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Primero, copia de los controladores</b><span>Si cambias de idea, los recuperas y listo.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Punto de restauración, si quieres</b><span>Actívalo en Configuración y se crea uno antes de cada borrado.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Bluetooth sigue emparejado</b><span>De entrada no entra en Seleccionar todo.</span></div></div>
+      <div class="safe-item"><i>✓</i><div><b>Código abierto y actualizaciones firmadas</b><span>Todo el código está a la vista en GitHub. La app solo instala actualizaciones firmadas por mí.</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="story">
   <div class="wrap story">
-    <h2>Empezó siendo muy pequeño</h2>
-    <p class="sub">Una herramienta sencilla, hecha para un solo PC: el mío.</p>
+    <h2>Todo empezó en pequeño</h2>
+    <p class="sub">Una herramienta sencilla para un solo PC: el mío.</p>
     <div class="then-now">
-      <div><img src="../v09-icon.png" alt="El primer icono: un fantasma y un volante dibujados con líneas azules">RemoveGhosts</div>
+      <div><img src="../v09-icon.png" alt="El primer icono: un fantasma con volante, dibujado en líneas azules">RemoveGhosts</div>
       <div class="arrow">→</div>
-      <div><img src="../ghost.svg" alt="El icono de hoy: un fantasma de cristal rojo sujetando un volante">Ghost Drivers</div>
+      <div><img src="../ghost.svg" alt="El icono de ahora: un fantasma de cristal rojo al volante">Ghost Drivers</div>
     </div>
-    <p>Cambio piezas del PC todo el tiempo, y el Administrador de dispositivos se llenaba de dispositivos que ya no tenía. Así que hice una pequeña herramienta para mí y la llamé RemoveGhosts. Tenía un icono dibujado con líneas y un exe de 166 KB, y solo iba a usarla en mi propio PC.</p>
-    <p>Luego seguí adelante.</p>
+    <p>Cambio piezas del PC cada dos por tres, y cada vez el Administrador de dispositivos se llenaba de cosas que ya no tenía. Así que me hice una pequeña herramienta y la llamé RemoveGhosts. Un icono dibujado a mano, un exe de 166 KB, y la idea de usarla solo en mi PC.</p>
+    <p>Pero luego ya no pude parar.</p>
     <ol class="steps">
-      <li><b>v0.9 · RemoveGhosts</b><span>La primera versión. Dispositivos, apps y paquetes de controladores en una ventana.</span></li>
-      <li><b>v1.0 · Ghost Drivers</b><span>Un nombre de verdad, un fantasma con volante, un punto de restauración y un registro de eliminaciones.</span></li>
-      <li><b>v1.1</b><span>Diez idiomas, una pantalla de inicio, y dispositivos y controladores quitados a la vez.</span></li>
+      <li><b>v0.9 · RemoveGhosts</b><span>La primera versión. Dispositivos, apps y paquetes de controladores en una sola ventana.</span></li>
+      <li><b>v1.0 · Ghost Drivers</b><span>Un nombre de verdad, un fantasma al volante, punto de restauración y registro de lo borrado.</span></li>
+      <li><b>v1.1</b><span>Diez idiomas, pantalla de inicio y dispositivos y controladores borrados de una vez.</span></li>
       <li><b>v1.2</b><span>Las pestañas Inicio, Nombres numerados y Rastros, copias de controladores y actualizaciones firmadas por mí.</span></li>
     </ol>
-    <p>Es gratis y seguirá siéndolo. Si te ayuda, un <a href="https://ko-fi.com/donghyunlim86">café</a> hace muy feliz al fantasma.</p>
+    <p>Es gratis y lo seguirá siendo. Si te ha servido, un <a href="https://ko-fi.com/donghyunlim86">café</a> hace muy feliz al fantasma.</p>
   </div>
 </section>
 
 <section class="end">
   <div class="wrap">
-    <h2>Dale a tu PC un nuevo comienzo</h2>
+    <h2>Dale un buen repaso a tu PC</h2>
     <p class="sub">English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어, 简体中文, 繁體中文</p>
     <a class="btn" href="https://github.com/donghyunlim86/GhostDrivers/releases/latest/download/GhostDrivers.exe">Descargar para Windows</a>
-    <p class="small">La app aún no tiene firma de código, así que Windows puede avisarte de un editor desconocido. Quitar dispositivos no se puede deshacer; cuando vuelves a conectar el hardware, Windows Update suele reinstalar su controlador.</p>
+    <p class="small">La app todavía no tiene firma de código, así que Windows puede avisarte de un editor desconocido. Lo que borres no se puede deshacer, pero si vuelves a conectar el hardware, Windows Update suele reinstalar el controlador solo.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Ghost Drivers es gratis bajo la licencia MIT y no ofrece ninguna garantía.</span>
-    <span><a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a><a href="https://github.com/donghyunlim86/GhostDrivers/issues">Informar de un problema</a><a href="https://github.com/donghyunlim86/GhostDrivers/blob/main/CHANGELOG.md">Cambios</a></span>
+    <span>Ghost Drivers es gratis, tiene licencia MIT y no ofrece garantía.</span>
+    <span><a href="https://github.com/donghyunlim86/GhostDrivers">GitHub</a><a href="https://github.com/donghyunlim86/GhostDrivers/issues">Avisar de un problema</a><a href="https://github.com/donghyunlim86/GhostDrivers/blob/main/CHANGELOG.md">Novedades</a></span>
   </div>
 </footer>
 
