@@ -20,6 +20,41 @@ REDIRECT = ("<script>(function(){try{if(localStorage.getItem('gd-lang'))return;"
             "var d=/^zh-(tw|hk|mo|hant)/.test(l)?'zh-hant':/^zh/.test(l)?'zh-hans':m[l.split('-')[0]];"
             "if(d)location.replace(d+'/');}catch(e){}})();</script>\n")
 
+LOCALES = {"en": "en_US", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "pt-BR": "pt_BR", "ru": "ru_RU",
+           "ja": "ja_JP", "ko": "ko_KR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
+
+def meta(url, lang, strings):
+    # Address search engines should use, the preview shown when the link is shared, and what the app is
+    title, text = html.escape(strings["title"]), html.escape(strings["description"])
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ghost Drivers",
+           "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication",
+           "description": strings["description"], "url": url, "inLanguage": lang, "image": SITE + "screens/home.webp",
+           "downloadUrl": "https://github.com/donghyunlim86/GhostDrivers/releases/latest",
+           "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": True,
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    return "\n".join([
+        '<link rel="canonical" href="%s">' % url,
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Ghost Drivers">',
+        '<meta property="og:title" content="%s">' % title,
+        '<meta property="og:description" content="%s">' % text,
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:image" content="%sbanner.png">' % SITE,
+        '<meta property="og:locale" content="%s">' % LOCALES[lang],
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<script type="application/ld+json">%s</script>' % json.dumps(app, ensure_ascii=False).replace("</", "<\\/"),
+    ])
+
+def sitemap():
+    # One entry per language, each listing the others, so search engines show the right page for each language
+    links = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, f + "/" if f else "")
+                    for _, l, f, _ in LANGUAGES)
+    urls = "".join("\n  <url>\n    <loc>%s%s</loc>%s\n  </url>" % (SITE, f + "/" if f else "", links) for _, _, f, _ in LANGUAGES)
+    with open(os.path.join(ROOT, "docs", "sitemap.xml"), "w", encoding="utf-8", newline="\n") as out:
+        out.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                  'xmlns:xhtml="http://www.w3.org/1999/xhtml">%s\n</urlset>\n' % urls)
+    print("docs/sitemap.xml")
+
 def main():
     page = open(os.path.join(ROOT, "site", "page.html"), encoding="utf-8").read()
     english = json.load(open(os.path.join(ROOT, "site", "strings", "en.json"), encoding="utf-8"))
@@ -42,6 +77,8 @@ def main():
         values["alternates"] = "\n".join(
             '<link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, f + "/" if f else "") for _, l, f, _ in LANGUAGES
         ) + '\n<link rel="alternate" hreflang="x-default" href="%s">' % SITE
+        url = SITE + (folder + "/" if folder else "")
+        values["alternates"] += "\n" + meta(url, lang, strings)
         links = "".join(
             '<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
                 root + (f + "/" if f else ""), l, l, ' aria-current="page"' if f == folder else "", names[n])
@@ -56,3 +93,4 @@ def main():
         print("docs/%sindex.html" % (folder + "/" if folder else ""))
 
 main()
+sitemap()
